@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tây Tứ Xuyên & Thâm Quyến • 02–10/01/2027</title>
-  <meta name="description" content="Lịch trình du lịch Trung Quốc 9 ngày 8 đêm (02–10/01/2027) cho nhóm 6 người: Đô Giang Yển, Tất Bằng Câu, Tùng Phan, Cửu Trại Câu, Thành Đô và Thâm Quyến." />
+  <title>Tứ Xuyên &amp; Thâm Quyến • 02–10/01/2027</title>
+  <meta name="description" content="Lịch trình du lịch Trung Quốc 9 ngày 8 đêm (02–10/01/2027) cho nhóm 6 người: Đô Giang Yển, Tất Bằng Câu, Tùng Phan, Cửu Trại Câu, Thành Đô và Thâm Quyến. Kèm 42 điểm ảnh và 26 câu giao tiếp có phát âm tiếng Trung." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FAF8F4;
@@ -26,7 +26,7 @@
       --amber-ink: #7A4B08;
       --border: #E6E0D4;
       --shadow-sm: 0 1px 3px rgba(17, 34, 30, 0.05), 0 1px 2px rgba(17, 34, 30, 0.03);
-      --shadow-md: 0 8px 24px rgba(17, 34, 30, 0.07);
+      --shadow-md: 0 8px 24px rgba(17, 34, 30, 0.08);
       --radius: 16px;
       --radius-sm: 10px;
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -60,22 +60,26 @@
       pointer-events: none;
     }
     .hero-inner {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
     }
     .hero-kicker {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.75);
+      color: rgba(255,255,255,0.78);
       margin-bottom: 6px;
     }
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -84,10 +88,10 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
-      font-size: 13px;
-      color: rgba(255,255,255,0.9);
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.92);
     }
     .meta-chip {
       background: rgba(255,255,255,0.13);
@@ -97,18 +101,31 @@
       font-weight: 500;
       backdrop-filter: blur(4px);
     }
+    .hero-covers {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 8px;
+    }
+    .hero-covers img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.28);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    }
 
     /* Sticky Top Nav */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 248, 244, 0.92);
+      background: rgba(250, 248, 244, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-tabs {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       gap: 4px;
@@ -125,7 +142,7 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -142,7 +159,7 @@
 
     /* Main Container */
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 18px 14px 28px;
     }
@@ -214,13 +231,13 @@
     }
 
     /* Overview Grid */
-    .overview-list { display: flex; flex-direction: column; gap: 8px; }
+    .overview-list { display: flex; flex-direction: column; gap: 9px; }
     .overview-item {
       display: grid;
-      grid-template-columns: 62px 1fr auto;
+      grid-template-columns: 60px 60px 1fr auto;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -235,12 +252,19 @@
       transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
     }
+    .ov-thumb {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
     .ov-date {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--terracotta);
       background: var(--terracotta-soft);
-      padding: 6px 8px;
+      padding: 6px 6px;
       border-radius: 8px;
       text-align: center;
     }
@@ -277,7 +301,7 @@
       cursor: pointer;
       font-family: inherit;
       text-align: center;
-      min-width: 72px;
+      min-width: 76px;
       transition: all 0.15s;
     }
     .day-pill .dp-date { font-size: 12.5px; font-weight: 700; color: var(--terracotta); }
@@ -314,6 +338,109 @@
     .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-ghost:not(:disabled):hover { background: var(--surface-soft); }
 
+    /* Day Photo Strip */
+    .spot-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .spot-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+    }
+    .spot-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--pine);
+      box-shadow: var(--shadow-sm);
+    }
+    .spot-tile img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .spot-tile-label {
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .spot-tile-count {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--pine);
+      margin-top: 2px;
+    }
+
+    /* Timeline Sections */
+    .tl-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .tl-section:first-of-type {
+      margin-top: 4px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .tl-section-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--pine-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tl-section-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+    }
+    .tl-mini-card {
+      flex: 0 0 auto;
+      width: 110px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+    }
+    .tl-mini-card img {
+      width: 110px;
+      height: 76px;
+      object-fit: cover;
+      display: block;
+    }
+    .tl-mini-card span {
+      display: block;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* Timeline */
     .timeline { position: relative; padding-left: 18px; }
     .timeline::before {
@@ -325,7 +452,7 @@
       width: 2px;
       background: var(--border);
     }
-    .tl-item { position: relative; padding-bottom: 16px; }
+    .tl-item { position: relative; padding-bottom: 13px; }
     .tl-item:last-child { padding-bottom: 0; }
     .tl-dot {
       position: absolute;
@@ -342,18 +469,18 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--terracotta);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .tl-desc { font-size: 14px; color: var(--ink); }
 
-    /* Action Buttons (Amap, Trip.com, Copy) */
+    /* Action Buttons */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-top: 8px;
     }
-    .btn-amap, .btn-trip, .btn-copy, .btn-show {
+    .btn-amap, .btn-trip, .btn-copy, .btn-show, .btn-speak {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -391,6 +518,56 @@
       border-color: rgba(194, 81, 45, 0.2);
     }
     .btn-show:hover { background: var(--terracotta); color: #fff; }
+    .btn-speak {
+      background: #EAF6F0;
+      color: #0F5C44;
+      border-color: rgba(15, 92, 68, 0.22);
+    }
+    .btn-speak:hover { background: #0F5C44; color: #fff; }
+    .btn-speak.speaking {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+      animation: pulseSpeak 1s infinite ease-in-out;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Stop row with thumbnail */
+    .stop-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stop-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stop-row:first-child { padding-top: 0; }
+    .stop-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .stop-thumb-placeholder {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--pine);
+    }
+    .stop-body { flex: 1; min-width: 0; }
 
     /* Place / Food Item Row */
     .item-row {
@@ -421,6 +598,12 @@
       color: var(--ink-muted);
       margin-top: 2px;
     }
+    .item-pinyin {
+      font-size: 12.5px;
+      color: var(--pine);
+      font-style: italic;
+      margin-top: 2px;
+    }
     .item-note { font-size: 13.5px; color: var(--ink); margin-top: 4px; }
 
     /* Hotel Strip inside Day */
@@ -436,6 +619,73 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+
+    /* Gallery Grid (42 spots) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-img-wrap {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+    }
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-card:hover .gallery-img-wrap img { transform: scale(1.04); }
+    .gallery-idx {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(9, 53, 47, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .gallery-date-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255,255,255,0.92);
+      color: var(--terracotta);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .gallery-body {
+      padding: 10px 12px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-name { font-weight: 700; font-size: 14px; color: var(--ink); line-height: 1.3; }
+    .gallery-zh { font-family: 'Noto Sans SC', sans-serif; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .gallery-tip { font-size: 12px; color: var(--ink-muted); margin-top: 5px; flex: 1; line-height: 1.4; }
 
     /* Checklist */
     .check-item {
@@ -489,6 +739,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
+      transition: all 0.15s;
     }
     .chip.active {
       background: var(--pine);
@@ -496,7 +747,51 @@
       border-color: var(--pine);
     }
 
-    /* Fullscreen Show Modal for Chinese Phrases */
+    /* Phrase Card */
+    .phrase-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .phrase-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .phrase-row:first-child { padding-top: 0; }
+    .phrase-main { flex: 1; min-width: 0; }
+    .phrase-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .speaker-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 76, 67, 0.22);
+      background: var(--pine-soft);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .speaker-circle:hover { background: var(--pine); color: #fff; }
+    .speaker-circle.speaking {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+      animation: pulseSpeak 0.9s infinite ease-in-out;
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -505,26 +800,78 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: #fff;
       border-radius: 20px;
-      padding: 28px 24px;
-      max-width: 520px;
+      padding: 26px 22px;
+      max-width: 540px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      max-height: 92vh;
+      overflow-y: auto;
     }
-    .modal-vi { font-size: 15px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+    .modal-vi { font-size: 15px; color: var(--ink-muted); margin-bottom: 10px; font-weight: 600; }
     .modal-zh {
       font-family: 'Noto Sans SC', sans-serif;
-      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-size: clamp(1.7rem, 6vw, 2.45rem);
       font-weight: 600;
       color: var(--ink);
       line-height: 1.35;
-      margin-bottom: 22px;
+      margin-bottom: 8px;
+    }
+    .modal-pinyin {
+      font-size: 15px;
+      color: var(--pine);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    /* Lightbox Gallery Modal */
+    .lightbox-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .lightbox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lightbox-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: zoom-in;
+      border: 2px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .lightbox-grid img.selected { border-color: var(--terracotta); }
+    .lightbox-main {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #141c1a;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: block;
     }
 
     /* Toast */
@@ -544,6 +891,8 @@
       transition: all 0.2s ease;
       z-index: 120;
       box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -553,9 +902,15 @@
       gap: 12px;
     }
 
-    @media (max-width: 600px) {
-      .overview-item { grid-template-columns: 54px 1fr auto; gap: 10px; padding: 10px 12px; }
-      .card { padding: 15px; }
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-covers { grid-template-columns: repeat(3, 1fr); }
+      .hero-covers img { width: 100%; height: 76px; }
+      .overview-item { grid-template-columns: 52px 48px 1fr auto; gap: 9px; padding: 9px 10px; }
+      .ov-thumb { width: 48px; height: 48px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .lightbox-grid { grid-template-columns: repeat(3, 1fr); }
+      .card { padding: 14px; }
     }
   </style>
 </head>
@@ -563,13 +918,20 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-kicker">Trung Quốc • Lịch trình nhóm</div>
-      <h1>Tây Tứ Xuyên &amp; Thâm Quyến</h1>
-      <div class="hero-meta">
-        <span class="meta-chip">📅 02–10/01/2027</span>
-        <span class="meta-chip">9 ngày • 8 đêm</span>
-        <span class="meta-chip">👥 6 người • 3 phòng</span>
-        <span class="meta-chip">🕒 Giờ TQ = VN + 1h</span>
+      <div>
+        <div class="hero-kicker">02 – 10 tháng 01 / 2027 • Hà Nội khứ hồi</div>
+        <h1>Tứ Xuyên &amp; Thâm Quyến</h1>
+        <div class="hero-meta">
+          <span class="meta-chip">9 ngày • 8 đêm</span>
+          <span class="meta-chip">👥 6 người • 3 phòng</span>
+          <span class="meta-chip">📸 42 điểm ảnh</span>
+          <span class="meta-chip">🕒 Giờ TQ = VN + 1h</span>
+        </div>
+      </div>
+      <div class="hero-covers" aria-hidden="true">
+        <img src="images/cover-1.jpg" alt="Cửu Trại Câu" />
+        <img src="images/cover-2.jpg" alt="Cầu An Thuận Thành Đô" />
+        <img src="images/cover-3.jpg" alt="Vịnh Thâm Quyến" />
       </div>
     </div>
   </header>
@@ -578,9 +940,10 @@
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="overview">🗺️ Tổng quan</button>
       <button class="nav-tab" data-tab="itinerary">📅 Lịch trình 9 ngày</button>
+      <button class="nav-tab" data-tab="gallery">🖼️ 42 điểm ảnh</button>
       <button class="nav-tab" data-tab="food">🍜 Ăn &amp; Chụp</button>
-      <button class="nav-tab" data-tab="hotels">🏨 Khách sạn &amp; Checklist</button>
-      <button class="nav-tab" data-tab="phrases">💬 Câu giao tiếp</button>
+      <button class="nav-tab" data-tab="hotels">🏨 Khách sạn &amp; Vé</button>
+      <button class="nav-tab" data-tab="phrases">🔊 Câu giao tiếp (26)</button>
     </div>
   </nav>
 
@@ -589,10 +952,10 @@
     <section id="tab-overview" class="tab-panel active">
       <div class="card">
         <h2 class="section-title">Tóm tắt 9 ngày</h2>
-        <p class="section-sub">Chạm vào từng ngày để xem chi tiết giờ giấc, góc chụp, quán ăn và link Amap.</p>
+        <p class="section-sub">Chạm vào từng ngày để xem chi tiết giờ giấc, hình ảnh địa điểm, góc chụp, quán ăn và link Amap.</p>
         <div class="overview-list" id="overview-list"></div>
         <div class="alert-box">
-          <strong>Lưu ý chung:</strong> Giờ Trung Quốc nhanh hơn Việt Nam <strong>1 giờ</strong>. Giờ xe dự kiến có thể điều chỉnh theo đường mùa đông. Luôn đối chiếu giờ bay &amp; sân bay trên vé.
+          <strong>Lưu ý chung:</strong> Giờ địa phương, Trung Quốc nhanh hơn Việt Nam <strong>1 giờ</strong>. Giờ di chuyển là dự trù, có thể điều chỉnh theo đường mùa đông. Kiểm tra vé, tình trạng mở cửa và thời tiết trước khi đi.
         </div>
       </div>
 
@@ -603,7 +966,6 @@
           <svg viewBox="0 0 540 240" width="100%" height="auto" style="max-height:240px;display:block;margin:0 auto;">
             <path d="M 355 210 L 290 175 L 185 155 L 115 110 L 250 92 L 195 45 L 250 18 L 290 175"
                   fill="none" stroke="#0F4C43" stroke-width="2" stroke-dasharray="5 5" opacity="0.7" />
-            <!-- Nodes -->
             <g font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#172321">
               <circle cx="250" cy="18" r="6" fill="#C2512D"/><text x="262" y="22">Cửu Trại Câu (04–06/01)</text>
               <circle cx="195" cy="45" r="5.5" fill="#0F4C43"/><text x="115" y="49">Tùng Phan</text>
@@ -616,8 +978,10 @@
           </svg>
         </div>
         <div class="btn-row">
-          <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tra cứu Tàu 12306</a>
-          <a class="btn-amap" href="https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01" target="_blank" rel="noopener">🏔️ Lịch mùa đông Cửu Trại Câu</a>
+          <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
+          <a class="btn-amap" href="https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01" target="_blank" rel="noopener">🏔️ Cửu Trại Câu ↗</a>
+          <a class="btn-copy" href="https://www.panda.org.cn/en/" target="_blank" rel="noopener">🐼 Xe Panda Base ↗</a>
+          <button class="btn-show" id="ov-jump-gallery">🖼️ Xem tất cả 42 điểm ảnh</button>
         </div>
       </div>
     </section>
@@ -628,11 +992,36 @@
       <div id="day-detail"></div>
     </section>
 
-    <!-- TAB 3: FOOD & CHECK-IN -->
+    <!-- TAB 3: 42 PHOTO SPOTS -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="card" style="padding-bottom:14px;">
+        <h2 class="section-title">42 điểm qua ảnh</h2>
+        <p class="section-sub">Mỗi điểm gồm <strong>6 ảnh thực tế</strong> từ PDF lịch trình, tên tiếng Trung, gợi ý chụp và nút mở bản đồ Amap.</p>
+        <div class="search-box" style="margin-bottom:10px;">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="gallery-search" class="search-input" placeholder="Tìm địa điểm (VD: Ngũ Hoa Hải, Vũ Hầu Từ, gấu trúc, Hoa Cường Bắc)..." />
+        </div>
+        <div class="filter-chips" id="gallery-filters" style="margin-bottom:0;">
+          <button class="chip active" data-day="all">Tất cả (42)</button>
+          <button class="chip" data-day="02/01">02/01</button>
+          <button class="chip" data-day="03/01">03/01</button>
+          <button class="chip" data-day="04/01">04/01</button>
+          <button class="chip" data-day="05/01">05/01</button>
+          <button class="chip" data-day="06/01">06/01</button>
+          <button class="chip" data-day="07/01">07/01</button>
+          <button class="chip" data-day="08/01">08/01</button>
+          <button class="chip" data-day="09/01">09/01</button>
+          <button class="chip" data-day="10/01">10/01</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- TAB 4: FOOD & CHECK-IN -->
     <section id="tab-food" class="tab-panel">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="food-search" class="search-input" placeholder="Tìm món ăn, tên quán, địa điểm (VD: bò yak, vịt da ngọt, Thành Đô)..." />
+        <input type="text" id="food-search" class="search-input" placeholder="Tìm món ăn, tên quán, địa điểm (VD: bò yak, vịt da ngọt, dim sum, Thành Đô)..." />
       </div>
       <div class="filter-chips" id="food-filters">
         <button class="chip active" data-area="all">Tất cả</button>
@@ -644,41 +1033,91 @@
       <div id="food-list"></div>
     </section>
 
-    <!-- TAB 4: HOTELS & CHECKLIST -->
+    <!-- TAB 5: HOTELS & TICKETS CHECKLIST -->
     <section id="tab-hotels" class="tab-panel">
       <div class="card">
-        <h2 class="section-title">Danh sách cần xác nhận (Checklist)</h2>
-        <p class="section-sub">Đánh dấu trực tiếp trên máy của bạn sau khi nhận vé hoặc chốt dịch vụ (tự động lưu).</p>
+        <h2 class="section-title">Vé và xe cần kiểm tra (Checklist)</h2>
+        <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu trực tiếp trên máy của bạn (tự động lưu). Bảng này dùng để soát vé và xe, không xác nhận dịch vụ đã thanh toán.</p>
         <div id="checklist-status" style="font-size:13px;font-weight:700;color:var(--pine);"></div>
         <div class="progress-bar-bg"><div class="progress-bar-fill" id="checklist-bar" style="width:0%"></div></div>
         <div id="checklist-items"></div>
+        <div class="btn-row" style="margin-top:14px;">
+          <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
+          <a class="btn-amap" href="https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01" target="_blank" rel="noopener">🏔️ Cửu Trại Câu ↗</a>
+          <a class="btn-copy" href="https://www.panda.org.cn/en/" target="_blank" rel="noopener">🐼 Xe Panda Base ↗</a>
+        </div>
       </div>
 
       <div class="card">
-        <h2 class="section-title">Năm nơi lưu trú (02–10/01)</h2>
-        <p class="section-sub">Mỗi đêm 3 phòng • Ưu tiên phòng không hút thuốc, phòng tắm riêng và tránh bồn tắm sát giường.</p>
+        <h2 class="section-title">8 đêm tại 5 khách sạn (02–10/01)</h2>
+        <p class="section-sub">6 người • Dự kiến 3 phòng mỗi đêm. Kiểm tra đúng chi nhánh, địa chỉ, tình trạng giữ phòng và giờ nhận phòng trên đơn. Gửi định vị cho tài xế trước khi đón.</p>
         <div id="hotels-list"></div>
       </div>
     </section>
 
-    <!-- TAB 5: PHRASES -->
+    <!-- TAB 6: PHRASES WITH AUDIO -->
     <section id="tab-phrases" class="tab-panel">
       <div class="card">
-        <h2 class="section-title">Câu giao tiếp khi đi cùng nhóm</h2>
-        <p class="section-sub">Bấm <strong>Phóng to</strong> để đưa màn hình cho tài xế hoặc nhân viên quán xem, hoặc <strong>Copy</strong>.</p>
+        <h2 class="section-title">26 câu giao tiếp du lịch thông dụng</h2>
+        <p class="section-sub">Bấm biểu tượng <strong>loa 🔊</strong> để phát giọng tiếng Trung phổ thông (Mandarin), bấm <strong>Phóng to</strong> để đưa màn hình cho tài xế hoặc nhân viên quán xem, hoặc <strong>Copy</strong>.</p>
+        <div class="search-box" style="margin-bottom:10px;">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="phrase-search" class="search-input" placeholder="Tìm câu tiếng Việt, chữ Trung hoặc pinyin..." />
+        </div>
+        <div class="filter-chips" id="phrase-filters">
+          <button class="chip active" data-cat="all">Tất cả (26)</button>
+          <button class="chip" data-cat="Di chuyển & Xe">Di chuyển &amp; Xe</button>
+          <button class="chip" data-cat="Ăn uống">Ăn uống</button>
+          <button class="chip" data-cat="Khách sạn">Khách sạn</button>
+          <button class="chip" data-cat="Mua sắm">Mua sắm</button>
+          <button class="chip" data-cat="Sân bay & Tàu">Sân bay &amp; Tàu</button>
+          <button class="chip" data-cat="Khẩn cấp & Sức khỏe">Khẩn cấp &amp; Sức khỏe</button>
+          <button class="chip" data-cat="Giao tiếp chung">Giao tiếp chung</button>
+        </div>
         <div id="phrases-list"></div>
+        <div class="alert-box">
+          <strong>Mẹo phát âm:</strong> Tính năng loa sử dụng giọng đọc tiếng Trung tích hợp sẵn trên điện thoại/trình duyệt (không cần mạng). Nếu máy chưa có giọng tiếng Trung, bạn hãy bật chế độ <strong>Phóng to</strong> để đưa chữ Hán trực tiếp cho người bản địa xem nhé.
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Fullscreen Phrase Modal -->
-  <div class="modal-backdrop" id="phrase-modal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="phrase-modal" role="dialog" aria-modal="true" aria-label="Phóng to câu giao tiếp">
     <div class="modal-card">
       <div class="modal-vi" id="modal-vi"></div>
       <div class="modal-zh" id="modal-zh"></div>
+      <div class="modal-pinyin" id="modal-pinyin"></div>
       <div class="btn-row" style="justify-content:center;">
+        <button class="btn-speak" id="modal-speak">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          Nghe phát âm
+        </button>
         <button class="btn-copy" id="modal-copy">📋 Copy chữ Trung</button>
         <button class="btn-amap" id="modal-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spot 6-Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="spot-modal" role="dialog" aria-modal="true" aria-label="Xem bộ ảnh địa điểm">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <div>
+          <div id="spot-modal-meta" style="font-size:11.5px;font-weight:700;color:var(--terracotta);text-transform:uppercase;letter-spacing:0.06em;"></div>
+          <h3 id="spot-modal-title" class="section-title" style="margin-top:2px;"></h3>
+          <div id="spot-modal-zh" class="item-zh"></div>
+        </div>
+        <button class="btn-ghost" id="spot-modal-close">✕ Đóng</button>
+      </div>
+      <img id="spot-modal-main" class="lightbox-main" src="" alt="" />
+      <div class="lightbox-grid" id="spot-modal-thumbs"></div>
+      <div id="spot-modal-tip" class="alert-box" style="margin-top:0;"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <a id="spot-modal-amap" class="btn-amap" href="#" target="_blank" rel="noopener">📍 Mở Amap</a>
+        <button id="spot-modal-copy" class="btn-copy">📋 Copy tên tiếng Trung</button>
+        <button id="spot-modal-prev" class="btn-ghost">← Điểm trước</button>
+        <button id="spot-modal-next" class="btn-ghost">Điểm sau →</button>
       </div>
     </div>
   </div>
@@ -688,37 +1127,86 @@
   <script>
     const amapUrl = (kw) => `https://uri.amap.com/search?keyword=${encodeURIComponent(kw)}&callnative=1&src=ChinaTrip`;
 
+    // 42 photo spots extracted from PDF pages 27–68
+    const PHOTO_SPOTS = [
+      { id: 1, date: "02/01", name: "Khu thủy lợi Đô Giang Yển", zh: "都江堰景区离堆大门", tip: "Nếu đến sớm, hỏi giờ vào cổng Ly Đôi. Ưu tiên góc nhìn dòng sông trên tuyến ngắn, không cố đi hết hệ thống đập." },
+      { id: 2, date: "02/01", name: "Gấu trúc selfie", zh: "都江堰仰天窝广场", tip: "Quảng trường Ngưỡng Thiên Oa. Hạ máy thấp để lấy trọn tượng gấu trúc, điện thoại và cả nhóm." },
+      { id: 3, date: "02/01", name: "Phố cổ Quán Huyện", zh: "都江堰灌县古城", tip: "Chụp cổng thành từ quảng trường, sau đó đi vào các phố nhỏ. Hẹn chỗ gặp trước khi tách nhóm." },
+      { id: 4, date: "02/01", name: "Tây Nhai", zh: "都江堰灌县古城西街", tip: "Chọn đoạn có đường lát đá và cửa gỗ. Ánh sáng chạng vạng giúp giữ được chi tiết mái nhà và đèn lồng." },
+      { id: 5, date: "02/01", name: "Nam Kiều", zh: "都江堰南桥", tip: "Chụp mái cầu từ bờ trước khi vào bên trong. Phân biệt Nam Kiều với cầu Thiên Phủ Nguyên ở chặng sau." },
+      { id: 6, date: "02/01", name: "Thiên Phủ Nguyên & Blue Tears", zh: "都江堰天府源廊桥", tip: "Ảnh dọc đoạn sông giữa hai cầu. Đứng sau lan can và giảm sáng nhẹ để giữ màu nước khi đèn bật." },
+      { id: 7, date: "03/01", name: "Long Vương Hải", zh: "毕棚沟龙王海", tip: "Đi theo xe nội khu. Tìm góc phản chiếu đỉnh núi nếu hồ chưa đóng băng. Bộ ảnh có cả mùa khác." },
+      { id: 8, date: "03/01", name: "Thượng Hải Tử", zh: "毕棚沟上海子", tip: "Cảnh dọc tuyến núi tuyết quanh trạm trung chuyển. Hỏi giờ xe điện về trước khi đi tiếp." },
+      { id: 9, date: "03/01", name: "Bàn Dương Hồ", zh: "毕棚沟磐羊湖", tip: "Chụp từ đường gỗ nhìn về đỉnh núi. Ảnh gồm cả mùa thu, mặt hồ tháng 1 có thể phủ băng." },
+      { id: 10, date: "03/01", name: "Yến Tử Nham Oa", zh: "毕棚沟燕子岩窝", tip: "Điểm tùy sức trên tuyến cao. Chỉ đi nếu chặng xe điện hoạt động và còn đủ thời gian quay xuống." },
+      { id: 11, date: "04/01", name: "Tùng Châu Môn", zh: "松潘古城松州门", tip: "Chụp chính diện cổng Bắc. Bộ ảnh gồm các góc tường và cổng thành Tùng Phan nhìn từ hai phía." },
+      { id: 12, date: "04/01", name: "Phố cổ Tùng Phan", zh: "四川松潘古城", tip: "Đi một vòng ngắn qua phố chính và bờ sông. Bỏ đoạn ra cầu nếu đến muộn, trở lại điểm hẹn lúc 15:00." },
+      { id: 13, date: "04/01", name: "Bianbian & khu cửa ngõ", zh: "九寨沟边边街", tip: "Ảnh phố Bianbian và vùng lân cận cửa ngõ Cửu Trại Câu. Dạo gần khách sạn, mua đồ ăn nhẹ cho ngày vào khu." },
+      { id: 14, date: "05/01", name: "Ngũ Hoa Hải", zh: "九寨沟五花海", tip: "Từ lan can, chụp chếch xuống mặt nước để thấy các thân cây chìm. Chỉ đi theo lối đang mở." },
+      { id: 15, date: "05/01", name: "Trân Châu Than", zh: "九寨沟珍珠滩", tip: "Ảnh bãi nước và thác trên tuyến Trân Châu. Mùa đông có thể đóng một phần đường gỗ, tuân theo biển chỉ dẫn." },
+      { id: 16, date: "05/01", name: "Thác Nặc Nhật Lãng", zh: "九寨沟诺日朗瀑布", tip: "Chụp rộng cả tầng thác, sau đó phóng gần chi tiết băng. Thác và khu ăn trưa là hai điểm khác nhau." },
+      { id: 17, date: "05/01", name: "Thụ Chính Quần Hải", zh: "九寨沟树正群海", tip: "Cụm hồ và lối ven thung lũng. Một số ảnh chụp từ cao và vào mùa thu, dùng để hình dung hình dáng các hồ." },
+      { id: 18, date: "06/01", name: "Vũ Hầu Từ", zh: "成都武侯祠博物馆", tip: "Ưu tiên lối tường đỏ dưới rặng trúc, cổng tròn và sân đền. Đến trước 17:00 để kịp vào." },
+      { id: 19, date: "06/01", name: "Phố cổ Cẩm Lý", zh: "成都锦里古街", tip: "Từ Vũ Hầu Từ đi bộ sang. Chụp các dãy đèn lồng lúc phố vừa lên đèn, tranh thủ ăn nhẹ." },
+      { id: 20, date: "06/01", name: "Ngõ Rộng Ngõ Hẹp", zh: "成都宽窄巷子", tip: "Chỉ ghé khi đủ giờ. Chọn một đoạn ngõ, tính cả thời gian ăn tối và đến nhà hát trước buổi diễn." },
+      { id: 21, date: "06/01", name: "Shufeng Yayun", zh: "成都蜀风雅韵川剧院", tip: "Đối chiếu cửa vào với vé. Hỏi quy định quay phim trước khi chụp, các tiết mục có thể khác theo suất." },
+      { id: 22, date: "06/01", name: "Cầu An Thuận", zh: "成都安顺廊桥", tip: "Từ bờ gần Hợp Giang Đình, lấy trọn vòm cầu và bóng đèn trên nước. Không cần mua vé thuyền." },
+      { id: 23, date: "06/01", name: "Hợp Giang Đình", zh: "成都合江亭", tip: "Đi bộ dọc bờ, chọn góc có mái đình giữa hàng cây. Dừng tại đây nếu cả nhóm muốn gọi xe về sớm." },
+      { id: 24, date: "06/01", name: "Bến Đông Môn", zh: "成都东门码头", tip: "Điểm đi bộ tùy sức. Ảnh gồm bến và đoạn sông Cẩm Giang về đêm. Ánh đèn và giờ thuyền chạy có thể thay đổi." },
+      { id: 25, date: "06/01", name: "Phố bar Cửu Nhãn Kiều", zh: "成都九眼桥酒吧街", tip: "Nếu thích nhạc sống, ghé trước cầu An Thuận rồi rút ngắn đoạn về bến. Không cần đi hết khu phố." },
+      { id: 26, date: "07/01", name: "Panda Base", zh: "成都大熊猫繁育研究基地南大门", tip: "Hẹn nhau tại cổng đã chọn. Giữ im lặng, tắt đèn flash và dùng tiêu cự dài. Vị trí gấu thay đổi theo ngày." },
+      { id: 27, date: "07/01", name: "Chùa Văn Thù", zh: "成都文殊院", tip: "Đi một vòng sân chùa, chú ý chi tiết mái và bảng chữ. Tôn trọng biển hạn chế chụp trong điện." },
+      { id: 28, date: "07/01", name: "Văn Thù Phường", zh: "成都文殊坊", tip: "Từ chùa bước ra khu phố, ghé cổng và các cửa hàng. Chọn quán ăn gần điểm đón xe để kịp đi Thảo đường." },
+      { id: 29, date: "07/01", name: "Thảo đường Đỗ Phủ", zh: "成都杜甫草堂博物馆北门", tip: "Từ cổng Bắc đi về nhà tranh, vườn và hồ. Tán cây có thể thưa hơn ảnh vào tháng 1." },
+      { id: 30, date: "07/01", name: "Gấu trúc IFS", zh: "成都IFS国际金融中心", tip: "Góc ngoài phố thấy thân gấu leo tường. Chỉ lên tầng thượng nhìn mặt gấu khi hàng chờ ngắn." },
+      { id: 31, date: "07/01", name: "Phố Xuân Hy", zh: "成都春熙路", tip: "Dạo phố mua sắm, tìm góc nhìn màn hình lớn mà không chắn dòng người. Ảnh có cả cảnh buổi tối." },
+      { id: 32, date: "07/01", name: "Taikoo Li", zh: "成都太古里", tip: "Tìm góc nhìn qua mái ngói về những tòa nhà hiện đại. Kiểm tra thời gian đi xe trước khi rời khu." },
+      { id: 33, date: "07/01", name: "Hong Ding Yan", zh: "成都红鼎艳美璟中心", tip: "Có mặt lúc 18:00 theo kế hoạch. Kiểm tra đúng chi nhánh trên vé và báo nhu cầu ăn ít cay khi nhận chỗ." },
+      { id: 34, date: "07/01", name: "Tháp nước SKP", zh: "成都SKP生机之塔", tip: "Chỉ ghé nhanh sau tiệc. Lịch phun nước, ánh sáng và màu sắc có thể thay đổi. Về sớm nếu nhóm mệt." },
+      { id: 35, date: "08/01", name: "Ping An Free Sky", zh: "深圳平安金融中心云际观光层", tip: "Ưu tiên chiều 08/01 khi đã xong việc và trời quang. Nếu chưa đi, dùng phương án B ngày 09/01." },
+      { id: 36, date: "08/01", name: "Civic Center", zh: "深圳市民中心", tip: "Ngắm đường chân trời Phúc Điền từ quảng trường. Ảnh tham khảo có cả dịp đặc biệt, không bảo đảm có show ánh sáng." },
+      { id: 37, date: "09/01", name: "Hoa Cường Bắc", zh: "深圳华强北步行街", tip: "Chụp biển phố và dãy cửa hàng điện tử. Xin phép trước khi quay trong quầy hàng." },
+      { id: 38, date: "09/01", name: "Shenzhen Bay MixC", zh: "深圳湾万象城", tip: "Chọn đúng khu Shenzhen Bay tại Nam Sơn. Ăn trưa và nghỉ ở đây trước khi ra Công viên Nhân Tài." },
+      { id: 39, date: "09/01", name: "Công viên Nhân Tài", zh: "深圳南山区人才公园", tip: "Dạo ven hồ ngắm tháp Spring Bamboo. Nếu muốn thử giao hàng bằng drone, kiểm tra tủ nhận trên Meituan trước." },
+      { id: 40, date: "09/01", name: "Cầu Ánh Sao", zh: "深圳人才公园星光桥", tip: "Phương án A trong Công viên Nhân Tài. Chụp từ lối đi trên cầu về phía đường chân trời khi đèn bật." },
+      { id: 41, date: "09/01", name: "Vịnh Hoan Lạc", zh: "深圳欢乐港湾湾区之光摩天轮", tip: "Chỉ đi tiếp nếu còn sức. Vòng quay ở Bảo An, cần một chặng xe riêng. Có thể chụp từ ngoài." },
+      { id: 42, date: "10/01", name: "Liên Hoa Sơn", zh: "深圳莲花山公园", tip: "Ảnh toàn công viên gồm cả góc trên cao. Sáng về nước chỉ dạo lối thấp nếu còn giờ, tránh leo đỉnh." }
+    ];
+
+    const spotImg = (id, idx = 1) => `images/spot-${String(id).padStart(2, '0')}-${idx}.jpg`;
+    const getSpot = (id) => PHOTO_SPOTS.find(s => s.id === id);
+
     const HOTELS = [
       {
-        dates: "02–03/01",
-        name: "YunTu Hotel",
+        dates: "02 → 03/01",
+        name: "YunTu · Đô Giang Yển",
         zh: "云途酒店(都江堰景区南桥店)",
         trip: "https://vn.trip.com/hotels/dujiangyan-hotel-detail-125751345/yuntuhotel/",
         note: "Đô Giang Yển • Gần Nam Kiều"
       },
       {
-        dates: "03–04/01",
-        name: "RelaxC Likuan · Hidden World Hot Spring Hotel",
+        dates: "03 → 04/01",
+        name: "RelaxC · Tất Bằng Câu",
         zh: "RelaxC丽宽·隐世汤泉酒店(毕棚沟理小路店)",
         trip: "https://www.trip.com/hotels/li-county-hotel-detail-131557164/relaxc-likuan-hidden-world-hot-spring-hotel-bipenggou-scenic-area-branch/",
         note: "Khu Tất Bằng Câu • Có tắm khoáng nếu hoạt động"
       },
       {
-        dates: "04–06/01",
-        name: "Atour S Hotel · Bianbian Street",
+        dates: "04 → 06/01",
+        name: "Atour S · Bianbian",
         zh: "九寨沟景区游客中心边边街亚朵S酒店",
         trip: "https://sg.trip.com/hotels/jiuzhaigou-hotel-detail-134858463/atour-s-hotel-bianbian-street-tourist-center-of-jiuzhaigou-scenic-area/",
         note: "Phố Bianbian, gần trung tâm du khách Cửu Trại Câu"
       },
       {
-        dates: "06–08/01",
-        name: "Atour Hotel Chengdu Taikoo Li Dacisi",
+        dates: "06 → 08/01",
+        name: "Atour · Taikoo Li Dacisi",
         zh: "成都太古里大慈寺亚朵酒店",
         trip: "https://www.trip.com/hotels/chengdu-hotel-detail-134303908/atour-hotel/",
         note: "Thành Đô • Gần Thái Cổ Lý & IFS"
       },
       {
-        dates: "08–10/01",
+        dates: "08 → 10/01",
         name: "Four Points by Sheraton Shenzhen Futian CBD",
         zh: "深圳福田CBD福朋喜来登酒店",
         trip: "https://www.trip.com/hotels/shenzhen-hotel-detail-136366059/four-points-by-sheraton-shenzhen-futian-cbd/",
@@ -732,32 +1220,45 @@
         date: "02/01",
         weekday: "Thứ bảy",
         shortCity: "Đô Giang Yển",
-        route: "Hà Nội → Thiên Phủ → Đô Giang Yển",
-        summary: "3U3906 • 09:00–11:55 / YunTu",
+        thumb: spotImg(6, 1),
+        route: "Hà Nội → Đô Giang Yển",
+        summary: "Đô Giang Yển bên dòng Mân Giang • 3U3906 (09:00–11:55)",
         hotelIdx: 0,
-        hotelLabel: "Nghỉ tại YunTu Hotel",
+        hotelLabel: "Nghỉ tại YunTu · Đô Giang Yển",
+        spotIds: [1, 2, 3, 4, 5, 6],
         alert: "Nam Kiều và Thiên Phủ Nguyên là hai cầu riêng. Nếu nhập cảnh lâu, bỏ khu thủy lợi và giữ buổi tối ở phố cổ.",
-        timeline: [
-          { time: "09:00–11:55", text: "Bay 3U3906 từ Nội Bài T2 đến Thiên Phủ T1. Nhập cảnh và lấy đủ hành lý." },
-          { time: "13:15–16:00", text: "Xe riêng đón tại sân bay, đi thẳng tới YunTu. Nếu đến sớm và còn giờ vào cổng, đi tuyến ngắn khu thủy lợi trước." },
-          { time: "Chiều", text: "Chụp tượng gấu trúc selfie, dạo phố cổ Quán Huyện và Tây Nhai." },
-          { time: "Tối", text: "Ăn gần Nam Kiều, đi bộ sang cầu Thiên Phủ Nguyên khi đèn xanh bật. Về YunTu nghỉ." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 1)",
+            items: [
+              { time: "06:00–08:20", text: "Có mặt tại Nội Bài T2. Làm thủ tục cho nhóm 6 người, gửi vali và qua cửa xuất cảnh." },
+              { time: "09:00–11:55", text: "Bay 3U3906 tới Thiên Phủ T1. Khởi hành theo giờ Hà Nội, hạ cánh theo giờ Trung Quốc." },
+              { time: "11:55–13:15", text: "Nhập cảnh, lấy hành lý và gặp tài xế ở sảnh đến." },
+              { time: "13:15–16:00", text: "Xe riêng đến YunTu. Gửi hành lý, hỏi giờ vào khu thủy lợi ngay khi đến." },
+              { time: "16:00–17:00", text: "Nếu còn nhận khách, đi tuyến ngắn từ cổng Ly Đôi. Nếu muộn, sang thẳng quảng trường gấu trúc." },
+              { time: "17:00–17:35", text: "Chụp tượng gấu trúc selfie tại Ngưỡng Thiên Oa." },
+              { time: "17:35–18:30", text: "Dạo phố cổ Quán Huyện và Tây Nhai." },
+              { time: "18:30–19:30", text: "Ăn gần Nam Kiều, mua bữa sáng mang đi." },
+              { time: "19:30–20:45", text: "Ngắm Nam Kiều, đi bộ dọc sông về cầu Thiên Phủ Nguyên để xem dòng nước xanh nếu đèn bật." },
+              { time: "20:45–21:15", text: "Về YunTu, xác nhận giờ đón sáng hôm sau." }
+            ]
+          }
         ],
         photos: [
           { spot: "Quảng trường Yangtianwo", tip: "Hạ máy thấp, lùi đủ để lấy toàn thân gấu trúc và điện thoại. Nếu vào khu thủy lợi, ưu tiên góc sông trên lối thấp." },
           { spot: "Tây Nhai", tip: "Đặt đường đá ở giữa khung, lấy cửa gỗ hai bên. Tới Nam Kiều lúc chạng vạng để còn thấy mái cầu." },
-          { spot: "Blue Tears (Cầu Thiên Phủ Nguyên)", tip: "Từ lối ven sông có lan can gần cầu Thiên Phủ Nguyên, hướng máy dọc dòng nước. Giảm sáng nhẹ để đèn không bị trắng." }
+          { spot: "Blue Tears", tip: "Từ lối ven sông có lan can gần cầu Thiên Phủ Nguyên, hướng máy dọc dòng nước. Giảm sáng nhẹ để đèn không bị trắng." }
         ],
         foodNote: "Quán Huyện • Ăn sớm với vịt da ngọt 甜皮鸭, mì ngọt 甜水面 hoặc hoành thánh nước trong 原汤抄手. Mua đồ ăn sáng mang đi cho hôm sau.",
         stops: [
           { name: "Thiên Phủ T1", zh: "成都天府国际机场T1航站楼" },
-          { name: "YunTu Hotel", zh: "云途酒店(都江堰景区南桥店)" },
-          { name: "Khu thủy lợi • nếu kịp", zh: "都江堰景区离堆大门" },
-          { name: "Gấu trúc selfie", zh: "都江堰仰天窝广场" },
-          { name: "Phố cổ Quán Huyện", zh: "都江堰灌县古城" },
-          { name: "Tây Nhai", zh: "都江堰灌县古城西街" },
-          { name: "Nam Kiều", zh: "都江堰南桥" },
-          { name: "Cầu Thiên Phủ Nguyên", zh: "都江堰天府源廊桥" }
+          { name: "YunTu · Đô Giang Yển", zh: "云途酒店(都江堰景区南桥店)" },
+          { name: "Khu thủy lợi • nếu kịp", zh: "都江堰景区离堆大门", spotId: 1 },
+          { name: "Gấu trúc selfie", zh: "都江堰仰天窝广场", spotId: 2 },
+          { name: "Phố cổ Quán Huyện", zh: "都江堰灌县古城", spotId: 3 },
+          { name: "Tây Nhai", zh: "都江堰灌县古城西街", spotId: 4 },
+          { name: "Nam Kiều", zh: "都江堰南桥", spotId: 5 },
+          { name: "Cầu Thiên Phủ Nguyên", zh: "都江堰天府源廊桥", spotId: 6 }
         ]
       },
       {
@@ -765,16 +1266,30 @@
         date: "03/01",
         weekday: "Chủ nhật",
         shortCity: "Tất Bằng Câu",
+        thumb: spotImg(9, 1),
         route: "Đô Giang Yển → Tất Bằng Câu",
-        summary: "Xe riêng • 07:30–08:00 / RelaxC",
+        summary: "Tuyết ở Tất Bằng Câu • Xe riêng rời YunTu 07:30",
         hotelIdx: 1,
-        hotelLabel: "Nghỉ tại RelaxC Likuan · Hidden World Hot Spring Hotel",
+        hotelLabel: "Nghỉ tại RelaxC · Tất Bằng Câu",
+        spotIds: [7, 8, 9, 10],
         alert: "Đối chiếu vé có xe buýt và hai chặng xe điện khứ hồi. Hỏi giờ xe cuối ngay khi vào cổng. RelaxC nằm ở khu Tất Bằng Câu.",
-        timeline: [
-          { time: "07:30–08:00", text: "Trả phòng, xe riêng đón cả đoàn và hành lý. Chuẩn bị bữa sáng từ tối trước." },
-          { time: "10:30–12:30", text: "Đến trung tâm du khách, đi xe nội khu tới Long Vương Hải và Thượng Hải Tử theo tuyến mở." },
-          { time: "12:30–16:30", text: "Ăn nhẹ, đi Bàn Dương Hồ. Chỉ thêm Yến Tử Nham Oa nếu còn xe về và mọi người đủ sức." },
-          { time: "Chiều-tối", text: "Về RelaxC, ăn tối, nghỉ ngơi hoặc tắm khoáng nếu dịch vụ hoạt động." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 2)",
+            items: [
+              { time: "06:45–07:30", text: "Ăn sáng, xếp hành lý, kiểm tra găng tay và giày bám đường." },
+              { time: "07:30–08:00", text: "Trả phòng YunTu, lên xe riêng cùng hành lý." },
+              { time: "08:00–10:30", text: "Đi đến trung tâm du khách Tất Bằng Câu. Có thể nghỉ ngắn ở Vấn Xuyên nếu đường thuận lợi." },
+              { time: "10:30–11:00", text: "Đối chiếu vé, hỏi giờ xe về ở từng trạm. Gửi vali theo thỏa thuận trước với tài xế." },
+              { time: "11:00–12:30", text: "Xe tham quan tới Long Vương Hải, sau đó đến Thượng Hải Tử theo tuyến mở." },
+              { time: "12:30–13:00", text: "Ăn trưa gọn và nghỉ tại khu dịch vụ." },
+              { time: "13:00–14:15", text: "Đi xe điện tới Bàn Dương Hồ, dạo trên lối gỗ." },
+              { time: "14:15–15:00", text: "Nếu còn xe về và cả nhóm khỏe, đi tiếp Yến Tử Nham Oa. Bỏ chặng này trước nếu muộn." },
+              { time: "15:00–16:30", text: "Đi xe điện rồi xe buýt nội khu ra cổng. Giờ xe cuối tại chỗ quyết định giờ quay lại." },
+              { time: "16:30–18:00", text: "Gặp xe, về RelaxC, nhận phòng và nghỉ." },
+              { time: "18:00–20:00", text: "Ăn tối, hỏi dịch vụ tắm khoáng và xác nhận xe đi ga lúc 07:00." }
+            ]
+          }
         ],
         photos: [
           { spot: "Long Vương Hải", tip: "Chọn lối ven hồ, đưa một nhánh cây vào góc trên. Khi mặt nước lặng, đặt đường bờ giữa ảnh để lấy bóng núi." },
@@ -783,14 +1298,14 @@
         ],
         foodNote: "Mang bữa trưa gọn. Tối chọn canh gà nấm 菌菇鸡汤 hoặc lẩu bò yak 牦牛肉火锅 gần khách sạn. Không cần vòng về thị trấn.",
         stops: [
-          { name: "YunTu Hotel", zh: "云途酒店(都江堰景区南桥店)" },
+          { name: "YunTu · Đô Giang Yển", zh: "云途酒店(都江堰景区南桥店)" },
           { name: "Vấn Xuyên • nghỉ nếu tiện", zh: "四川汶川县" },
           { name: "Cổng Tất Bằng Câu", zh: "理县毕棚沟游客中心" },
-          { name: "Long Vương Hải", zh: "毕棚沟龙王海" },
-          { name: "Thượng Hải Tử", zh: "毕棚沟上海子" },
-          { name: "Bàn Dương Hồ", zh: "毕棚沟磐羊湖" },
-          { name: "Yến Tử Nham Oa • tùy giờ", zh: "毕棚沟燕子岩窝" },
-          { name: "RelaxC Likuan", zh: "RelaxC丽宽·隐世汤泉酒店(毕棚沟理小路店)" }
+          { name: "Long Vương Hải", zh: "毕棚沟龙王海", spotId: 7 },
+          { name: "Thượng Hải Tử", zh: "毕棚沟上海子", spotId: 8 },
+          { name: "Bàn Dương Hồ", zh: "毕棚沟磐羊湖", spotId: 9 },
+          { name: "Yến Tử Nham Oa • tùy giờ", zh: "毕棚沟燕子岩窝", spotId: 10 },
+          { name: "RelaxC · Tất Bằng Câu", zh: "RelaxC丽宽·隐世汤泉酒店(毕棚沟理小路店)" }
         ]
       },
       {
@@ -798,16 +1313,29 @@
         date: "04/01",
         weekday: "Thứ hai",
         shortCity: "Tùng Phan",
-        route: "Tất Bằng Câu → Tùng Phan → Cửu Trại Câu",
-        summary: "K6131 dự kiến • 11:45–12:31 / Atour S",
+        thumb: spotImg(11, 1),
+        route: "Tùng Phan → Cửu Trại Câu",
+        summary: "Tùng Phan & Bianbian • K6131 (11:45–12:31)",
         hotelIdx: 2,
-        hotelLabel: "Nghỉ tại Atour S Hotel · Bianbian Street",
+        hotelLabel: "Nghỉ tại Atour S · Bianbian",
+        spotIds: [11, 12, 13],
         alert: "K6131 đến ga Hoàng Long Cửu Trại. Báo tài xế đúng ga trên vé. Nếu chậm, rút ngắn hoặc bỏ phố cổ để tránh đi đường núi muộn.",
-        timeline: [
-          { time: "07:00", text: "Rời RelaxC bằng xe riêng. Mục tiêu có mặt tại ga Mậu Huyện trước 10:45, kiểm tra tuyến đường với lái xe từ tối hôm trước." },
-          { time: "11:45–12:31", text: "Dự kiến K6131 từ Mậu Huyện đến Hoàng Long Cửu Trại. Xe đón tại ga đưa về thành cổ." },
-          { time: "13:00–15:00", text: "Ăn trưa, dạo cổng thành, phố chính và cầu. Hẹn điểm đón trước khi tách nhóm." },
-          { time: "15:00–18:00", text: "Xe đi Cửu Trại Câu, nhận phòng Atour S ở phố Bianbian." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 3)",
+            items: [
+              { time: "06:15–07:00", text: "Ăn sáng, trả phòng RelaxC, kiểm tra đường núi với tài xế." },
+              { time: "07:00–10:45", text: "Xe riêng đi ga Mậu Huyện. Không ghé điểm xa trên đường tới ga." },
+              { time: "10:45–11:25", text: "Kiểm tra hộ chiếu, qua an ninh và xem cửa lên tàu." },
+              { time: "11:25–11:45", text: "Tập trung tại cửa theo thông báo của ga." },
+              { time: "11:45–12:31", text: "Dự kiến đi K6131 đến Hoàng Long Cửu Trại. Hẹn tài xế tại ga này theo vé đã chọn." },
+              { time: "12:31–13:10", text: "Ra ga và đi xe về thành cổ Tùng Phan." },
+              { time: "13:10–13:50", text: "Ăn trưa gần cổng Bắc, thống nhất chỗ đón xe." },
+              { time: "13:50–15:00", text: "Chụp Tùng Châu Môn, dạo phố chính và ra cầu nếu còn giờ. Trở lại xe trước 15:00." },
+              { time: "15:00–18:00", text: "Xe riêng đi Cửu Trại Câu, nhận phòng Atour S ở Bianbian." },
+              { time: "18:00–20:00", text: "Dạo phố Bianbian, ăn tối và chuẩn bị hộ chiếu, nước, đồ ăn cho ngày mai." }
+            ]
+          }
         ],
         photos: [
           { spot: "Tùng Châu Môn", tip: "Đứng ngoài cổng, chụp chính diện để thấy cả mái và tường thành. Chụp một ảnh nhóm trước khi đi sâu vào phố." },
@@ -816,13 +1344,13 @@
         ],
         foodNote: "Ăn trưa gần cổng thành với mì bò 牛肉面 hoặc sủi cảo 水饺. Buổi tối trên phố Bianbian có thể tìm lẩu Tạng 藏式土火锅.",
         stops: [
-          { name: "RelaxC Likuan", zh: "RelaxC丽宽·隐世汤泉酒店(毕棚沟理小路店)" },
+          { name: "RelaxC · Tất Bằng Câu", zh: "RelaxC丽宽·隐世汤泉酒店(毕棚沟理小路店)" },
           { name: "Ga Mậu Huyện • lên tàu", zh: "茂县站" },
-          { name: "Ga Hoàng Long Cửu Trại • xuống tàu", zh: "黄龙九寨站" },
-          { name: "Thành cổ Tùng Phan", zh: "四川松潘古城" },
-          { name: "Cổng Bắc • Tùng Châu Môn", zh: "松潘古城松州门" },
-          { name: "Phố Bianbian", zh: "九寨沟边边街" },
-          { name: "Atour S Hotel · Bianbian", zh: "九寨沟景区游客中心边边街亚朵S酒店" }
+          { name: "Ga Hoàng Long Cửu Trại • xuống tàu", zh: "黄龙九寨站", img: "images/transit-huanglong.jpg" },
+          { name: "Thành cổ Tùng Phan", zh: "四川松潘古城", spotId: 12 },
+          { name: "Cổng Bắc • Tùng Châu Môn", zh: "松潘古城松州门", spotId: 11 },
+          { name: "Phố Bianbian", zh: "九寨沟边边街", spotId: 13 },
+          { name: "Atour S · Bianbian", zh: "九寨沟景区游客中心边边街亚朵S酒店" }
         ]
       },
       {
@@ -830,16 +1358,29 @@
         date: "05/01",
         weekday: "Thứ ba",
         shortCity: "Cửu Trại Câu",
-        route: "Một ngày trong Cửu Trại Câu",
-        summary: "Xe nội khu • 08:30–17:00 / Atour S",
+        thumb: spotImg(14, 1),
+        route: "Một ngày ở Cửu Trại Câu",
+        summary: "Hồ và thác Cửu Trại Câu • Vé + xe mùa thấp điểm 80+80 CNY",
         hotelIdx: 2,
-        hotelLabel: "Nghỉ tại Atour S Hotel · Bianbian Street",
+        hotelLabel: "Nghỉ tại Atour S · Bianbian",
+        spotIds: [14, 15, 16, 17],
         alert: "Mùa đông vào cổng 08:30–14:00, đóng 18:00. Một số lối đi nghỉ theo mùa. Thứ tự trong danh sách thay đổi theo điều phối xe.",
-        timeline: [
-          { time: "07:00–08:15", text: "Ăn sáng, mang hộ chiếu và vé, đi tới trung tâm du khách." },
-          { time: "08:30–12:00", text: "Vào cổng, theo xe điều phối. Ưu tiên Ngũ Hoa Hải và Trân Châu Than nếu tuyến Nhật Tắc mở." },
-          { time: "12:00–13:00", text: "Nghỉ và ăn trưa tại cụm Nặc Nhật Lãng khi xe tới điểm trung chuyển." },
-          { time: "13:00–17:00", text: "Thác Nặc Nhật Lãng, Thụ Chính Quần Hải và các điểm mở trên đường về. Ra cổng, về Atour S." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 4)",
+            items: [
+              { time: "07:00–07:45", text: "Ăn sáng tại Atour S, chuẩn bị hộ chiếu gốc, đồ ấm và vé." },
+              { time: "07:45–08:30", text: "Tới cổng, xếp hàng và kiểm tra các nhánh mở trong ngày." },
+              { time: "08:30–09:30", text: "Qua cổng và lên xe theo điều phối. Đổi thứ tự dưới đây nếu xe đi nhánh khác." },
+              { time: "09:30–10:30", text: "Ưu tiên Ngũ Hoa Hải khi tuyến Nhật Tắc mở." },
+              { time: "10:30–12:00", text: "Tới Trân Châu Than, đi lối gỗ đang mở rồi ra trạm xe." },
+              { time: "12:00–13:00", text: "Ăn trưa và hẹn nhau ở trung tâm dịch vụ Nặc Nhật Lãng." },
+              { time: "13:00–14:15", text: "Thăm thác Nặc Nhật Lãng theo lối được phép." },
+              { time: "14:15–15:45", text: "Đi xe xuống thung lũng Thụ Chính, dừng ở cụm hồ nếu có trạm mở." },
+              { time: "15:45–17:00", text: "Lên xe ra cổng, trở về Atour S. Khu đóng lúc 18:00 theo lịch mùa thấp điểm." },
+              { time: "17:30–20:00", text: "Ăn tối ở Bianbian, thu xếp vali và xác nhận xe đón lúc 08:15." }
+            ]
+          }
         ],
         photos: [
           { spot: "Ngũ Hoa Hải", tip: "Chọn đoạn lan can nhìn chếch xuống để thấy màu nước và thân cây chìm. Chụp thêm một khung rộng có rừng phía xa." },
@@ -848,13 +1389,13 @@
         ],
         foodNote: "Mang đồ ăn nhẹ và nước. Hẹn nhau ở trung tâm dịch vụ Nặc Nhật Lãng 诺日朗服务中心. Tối ăn ở Bianbian, thử mì bò yak 牦牛肉面.",
         stops: [
-          { name: "Atour S Hotel · Bianbian", zh: "九寨沟景区游客中心边边街亚朵S酒店" },
+          { name: "Atour S · Bianbian", zh: "九寨沟景区游客中心边边街亚朵S酒店" },
           { name: "Cổng và trung tâm du khách", zh: "九寨沟景区沟口游客中心" },
-          { name: "Ngũ Hoa Hải", zh: "九寨沟五花海" },
-          { name: "Trân Châu Than", zh: "九寨沟珍珠滩" },
+          { name: "Ngũ Hoa Hải", zh: "九寨沟五花海", spotId: 14 },
+          { name: "Trân Châu Than", zh: "九寨沟珍珠滩", spotId: 15 },
           { name: "Trung tâm Nặc Nhật Lãng", zh: "九寨沟诺日朗服务中心" },
-          { name: "Thác Nặc Nhật Lãng", zh: "九寨沟诺日朗瀑布" },
-          { name: "Thụ Chính Quần Hải", zh: "九寨沟树正群海" }
+          { name: "Thác Nặc Nhật Lãng", zh: "九寨沟诺日朗瀑布", spotId: 16 },
+          { name: "Thụ Chính Quần Hải", zh: "九寨沟树正群海", spotId: 17 }
         ]
       },
       {
@@ -862,32 +1403,88 @@
         date: "06/01",
         weekday: "Thứ tư",
         shortCity: "Thành Đô",
-        route: "Cửu Trại Câu → Thành Đô Đông",
-        summary: "K6144 dự kiến • 12:14–14:15 / Atour Dacisi",
+        thumb: spotImg(22, 1),
+        route: "Cửu Trại Câu → Thành Đô",
+        summary: "Phố cổ & biến diện • K6144 → Vũ Hầu Từ → Cẩm Lý → Shufeng Yayun → Cầu An Thuận",
         hotelIdx: 3,
-        hotelLabel: "Nghỉ tại Atour Hotel Chengdu Taikoo Li Dacisi",
-        alert: "Ga về là Thành Đô Đông, kiểm tra chữ 成都东 trên vé. Nếu tàu muộn, giữ cụm IFS và Thái Cổ Lý.",
-        timeline: [
-          { time: "08:15", text: "Xe riêng đón tại Atour S đi ga Hoàng Long Cửu Trại. Dự trù 2–2,5 giờ và thời gian vào ga." },
-          { time: "12:14–14:15", text: "Ưu tiên K6144 về Thành Đô Đông. Kiểm tra đủ 6 vé và đúng ga đến." },
-          { time: "Chiều", text: "Nhận phòng Atour Dacisi. Đi bộ theo cụm IFS, Xuân Hy Lộ và Thái Cổ Lý." },
-          { time: "Tối", text: "Ăn gần khách sạn. Cẩm Lý là điểm thêm nếu còn thời gian và sức." }
+        hotelLabel: "Nghỉ tại Atour · Taikoo Li Dacisi",
+        spotIds: [18, 19, 20, 21, 22, 23, 24, 25],
+        alert: "Vũ Hầu Từ ngừng đón khách lúc 17:00. Nếu trễ hoặc muốn ăn thong thả, bỏ Ngõ Rộng Ngõ Hẹp, ăn ở Cẩm Lý rồi đi thẳng đến nhà hát lúc 19:05. Phố bar Cửu Nhãn Kiều là lựa chọn thêm.",
+        sections: [
+          {
+            title: "Chặng 1 • Cửu Trại Câu → Thành Đô Đông",
+            thumbs: [
+              { label: "Hoàng Long Cửu Trại", img: "images/transit-huanglong.jpg" },
+              { label: "Thành Đô Đông", img: "images/transit-chengdu-east.jpg" }
+            ],
+            items: [
+              { time: "06:45–07:15", text: "Chuẩn bị hành lý tại Atour S, Cửu Trại Câu." },
+              { time: "07:15–07:50", text: "Ăn sáng tại khách sạn." },
+              { time: "07:50–08:10", text: "Trả phòng, kiểm đủ 6 vali và hộ chiếu." },
+              { time: "08:15–10:45", text: "Xe riêng đến ga Hoàng Long Cửu Trại." },
+              { time: "10:45–11:30", text: "Vào ga, kiểm tra hộ chiếu và an ninh." },
+              { time: "11:30–11:55", text: "Mua đồ ăn trưa, kiểm tra cửa lên tàu." },
+              { time: "11:55–12:14", text: "Chờ lên tàu theo bảng điện tử." },
+              { time: "12:14–14:15", text: "K6144 đến ga Thành Đô Đông." },
+              { time: "14:15–14:35", text: "Xuống tàu, tập trung tại điểm đón xe." }
+            ]
+          },
+          {
+            title: "Chặng 2 • Vũ Hầu Từ & phố cổ",
+            spotIds: [18, 19, 20],
+            items: [
+              { time: "14:35–15:05", text: "Xe từ ga Thành Đô Đông về Atour Dacisi." },
+              { time: "15:05–15:20", text: "Gửi hành lý tại khách sạn, nhận phòng nếu kịp." },
+              { time: "15:20–15:50", text: "Đi xe đến Vũ Hầu Từ." },
+              { time: "15:50–17:05", text: "Thăm đền, chụp tường đỏ và lối đi dưới rặng trúc." },
+              { time: "17:05–17:10", text: "Đi bộ sang phố cổ Cẩm Lý." },
+              { time: "17:10–18:05", text: "Dạo phố đèn lồng, ăn nhẹ tại Cẩm Lý." },
+              { time: "18:05–18:30", text: "Đi xe đến Ngõ Rộng Ngõ Hẹp nếu còn giờ." },
+              { time: "18:30–19:15", text: "Dạo một đoạn ngõ và ăn tối nhanh." },
+              { time: "19:15–19:40", text: "Tới nhà hát Shufeng Yayun theo địa chỉ trên vé." }
+            ]
+          },
+          {
+            title: "Chặng 3 • Biến diện & cầu An Thuận",
+            spotIds: [21, 22],
+            items: [
+              { time: "19:40–20:00", text: "Nhận vé và ổn định chỗ ngồi." },
+              { time: "20:00–21:30", text: "Xem biến diện Tứ Xuyên tại Shufeng Yayun." },
+              { time: "21:30–21:40", text: "Ra khỏi nhà hát, tập trung và gọi xe." },
+              { time: "21:40–22:05", text: "Đi xe đến Hợp Giang Đình bên sông Cẩm Giang." },
+              { time: "22:05–22:30", text: "Ngắm cầu An Thuận từ bờ và chụp ảnh phản chiếu." }
+            ]
+          },
+          {
+            title: "Chặng 4 • Dạo ven sông về Atour",
+            spotIds: [23, 24, 25],
+            items: [
+              { time: "22:30–22:40", text: "Dừng ở Hợp Giang Đình, ngắm hai bờ sông." },
+              { time: "22:40–22:55", text: "Đi bộ về hướng Bến Đông Môn nếu còn sức." },
+              { time: "22:55–23:10", text: "Từ bến đi bộ về khách sạn Atour Dacisi." },
+              { time: "23:10", text: "Nghỉ đêm tại Atour Dacisi, phòng ngày 06–08/01." }
+            ]
+          }
         ],
         photos: [
-          { spot: "IFS", tip: "Chụp gấu trúc leo tường từ vỉa hè đối diện. Lùi đủ xa để lấy cả mặt đứng, giữ máy thẳng." },
-          { spot: "Xuân Hy Lộ và Thái Cổ Lý", tip: "Từ lối đi bộ, tìm góc đặt mái ngói thấp trước các tòa nhà cao tầng. Chụp thêm lúc biển hiệu vừa sáng." },
-          { spot: "Cẩm Lý", tip: "Nếu còn sức, chọn một đoạn đèn lồng gần cổng để chụp thay vì đi hết phố." }
+          { spot: "Vũ Hầu Từ", tip: "Ưu tiên lối tường đỏ dưới rặng trúc, cổng tròn và sân đền. Đến trước 17:00 để kịp vào." },
+          { spot: "Cẩm Lý & Ngõ Rộng Ngõ Hẹp", tip: "Chụp các dãy đèn lồng lúc phố vừa lên đèn. Chỉ ghé Ngõ Rộng Ngõ Hẹp nếu còn giờ." },
+          { spot: "Cầu An Thuận & Hợp Giang Đình", tip: "Từ bờ gần Hợp Giang Đình, lấy trọn vòm cầu và bóng đèn trên nước. Không cần mua vé thuyền." }
         ],
-        foodNote: "Ăn nhẹ trước khi lên tàu. Tối chọn Long Sao Thủ cho bữa nhanh hoặc lẩu hai ngăn 鸳鸯锅, một bên nước trong 清汤.",
+        foodNote: "Ăn nhẹ tại ga hoặc Cẩm Lý. Tối có thể ăn nhanh gần Ngõ Rộng Ngõ Hẹp hoặc thử Long Sao Thủ / lẩu hai ngăn 鸳鸯锅 gần khách sạn.",
         stops: [
-          { name: "Atour S Hotel · Bianbian", zh: "九寨沟景区游客中心边边街亚朵S酒店" },
-          { name: "Ga Hoàng Long Cửu Trại", zh: "黄龙九寨站" },
-          { name: "Ga Thành Đô Đông", zh: "成都东站" },
-          { name: "Atour Hotel Taikoo Li Dacisi", zh: "成都太古里大慈寺亚朵酒店" },
-          { name: "IFS • gấu trúc leo tường", zh: "成都国际金融中心IFS" },
-          { name: "Xuân Hy Lộ", zh: "成都春熙路" },
-          { name: "Thái Cổ Lý", zh: "成都太古里" },
-          { name: "Cẩm Lý • tùy chọn", zh: "成都锦里古街" }
+          { name: "Atour S Cửu Trại Câu", zh: "九寨沟景区游客中心边边街亚朵S酒店" },
+          { name: "Hoàng Long Cửu Trại", zh: "黄龙九寨站", img: "images/transit-huanglong.jpg" },
+          { name: "Thành Đô Đông", zh: "成都东站", img: "images/transit-chengdu-east.jpg" },
+          { name: "Atour Dacisi", zh: "成都太古里大慈寺亚朵酒店" },
+          { name: "Vũ Hầu Từ", zh: "成都武侯祠博物馆", spotId: 18 },
+          { name: "Cẩm Lý", zh: "成都锦里古街", spotId: 19 },
+          { name: "Ngõ Rộng Ngõ Hẹp", zh: "成都宽窄巷子", spotId: 20 },
+          { name: "Shufeng Yayun", zh: "成都蜀风雅韵川剧院", spotId: 21 },
+          { name: "Hợp Giang Đình", zh: "成都合江亭", spotId: 23 },
+          { name: "Cầu An Thuận", zh: "成都安顺廊桥", spotId: 22 },
+          { name: "Cửu Nhãn Kiều", zh: "成都九眼桥酒吧街", spotId: 25 },
+          { name: "Bến Đông Môn", zh: "成都东门码头", spotId: 24 }
         ]
       },
       {
@@ -895,66 +1492,131 @@
         date: "07/01",
         weekday: "Thứ năm",
         shortCity: "Gấu trúc",
-        route: "Thành Đô • chọn một lịch chiều",
-        summary: "Chọn một tuyến chiều / Atour Dacisi",
+        thumb: spotImg(26, 1),
+        route: "Thành Đô • Gấu trúc và đại tiệc",
+        summary: "Panda Base → Văn Thù Phường → Thảo đường Đỗ Phủ → IFS/Xuân Hy → Hong Ding Yan → SKP",
         hotelIdx: 3,
-        hotelLabel: "Nghỉ tại Atour Hotel Chengdu Taikoo Li Dacisi",
-        alert: "Ưu tiên gấu trúc buổi sáng. Giữ buổi chiều linh hoạt để bù lịch nếu đường núi hôm trước bị chậm.",
-        timeline: [
-          { time: "08:30–11:30", text: "Đi cơ sở gấu trúc. Chọn một cụm gần bến xe điện để giảm đi bộ." },
-          { time: "12:00", text: "Ăn trưa, nghỉ. Cả nhóm thống nhất một trong hai hướng buổi chiều." },
-          { time: "13:30–16:00", text: "Hướng A: Đông Giao Ký Ức, đầu tàu, tường chữ và cà phê. Hướng B: Công viên Nhân Dân, trà Hạc Minh và Ngõ Rộng Ngõ Hẹp." },
-          { time: "16:30–20:00", text: "Ăn sớm, về xếp hành lý. SKP chỉ ghé nếu tiện và còn sức." }
+        hotelLabel: "Nghỉ tại Atour · Taikoo Li Dacisi",
+        spotIds: [26, 27, 28, 29, 30, 31, 32, 33, 34],
+        alert: "Xe điện Panda Base có vé riêng, tham khảo 30 tệ/người (180 tệ/6 người). Nếu xếp hàng lâu, bỏ tầng thượng IFS. SKP là điểm linh hoạt vì chưa có lịch bật đèn tối 07/01.",
+        sections: [
+          {
+            title: "Sáng • Gấu trúc & Văn Thù Phường",
+            spotIds: [26, 27, 28],
+            items: [
+              { time: "06:30–06:45", text: "Thức dậy, chuẩn bị đồ dùng trong ngày." },
+              { time: "06:45–07:15", text: "Ăn sáng tại Atour hoặc mang theo đồ ăn nhẹ." },
+              { time: "07:15–08:00", text: "Đi xe đến cổng Nam Panda Base." },
+              { time: "08:00–08:15", text: "Vào cổng, xếp hàng lên xe điện nội khu." },
+              { time: "08:15–09:30", text: "Xem gấu trúc, ưu tiên cụm gần trạm xe điện." },
+              { time: "09:30–10:00", text: "Chụp ảnh rừng trúc, không dùng đèn flash." },
+              { time: "10:00–10:15", text: "Ra cổng, hẹn điểm đón với tài xế." },
+              { time: "10:15–11:00", text: "Đi xe đến chùa Văn Thù." },
+              { time: "11:00–11:40", text: "Thăm chùa và các sân trong." },
+              { time: "11:40–12:00", text: "Đi bộ qua khu phố Văn Thù Phường." },
+              { time: "12:00–12:45", text: "Ăn trưa gần chùa." }
+            ]
+          },
+          {
+            title: "Chiều • Thảo đường & phố Xuân Hy",
+            spotIds: [29, 30, 31],
+            items: [
+              { time: "12:45–13:20", text: "Đi xe đến cổng Bắc Thảo đường Đỗ Phủ." },
+              { time: "13:20–14:50", text: "Tham quan nhà tranh, vườn trúc và hồ nước." },
+              { time: "14:50–15:25", text: "Đi xe về khu mua sắm IFS." },
+              { time: "15:25–16:00", text: "Chụp gấu trúc leo tường từ phía đối diện IFS." },
+              { time: "16:00–16:30", text: "Đi bộ dọc phố Xuân Hy, xem màn hình 3D." },
+              { time: "16:30–17:00", text: "Dạo Taikoo Li, chụp mái ngói giữa phố hiện đại." },
+              { time: "17:00–18:00", text: "Đi xe đến Hong Ding Yan, dự phòng giờ cao điểm." }
+            ]
+          },
+          {
+            title: "Tối • Đại tiệc & SKP lên đèn",
+            spotIds: [32, 33, 34],
+            items: [
+              { time: "18:00–18:30", text: "Đến Hong Ding Yan, kiểm tra vé và nhận chỗ." },
+              { time: "18:30–20:10", text: "Dùng tiệc lẩu kết hợp biểu diễn nghệ thuật." },
+              { time: "20:10–20:30", text: "Đi xe đến khu tháp nước ngoài trời của SKP." },
+              { time: "20:30–21:00", text: "Chụp ảnh tháp nước nếu đèn đang hoạt động." },
+              { time: "21:00–21:40", text: "Đi xe về Atour Dacisi." },
+              { time: "21:40–22:15", text: "Đóng vali, kiểm tra hộ chiếu và hẹn xe sáng mai." },
+              { time: "22:15", text: "Nghỉ đêm tại Atour Dacisi." }
+            ]
+          }
         ],
         photos: [
-          { spot: "Cơ sở Gấu trúc", tip: "Dùng 2× khi gấu ở xa, tắt flash. Chọn một khu có tầm nhìn thoáng để cả nhóm cùng xem." },
-          { spot: "Hướng A • Đông Giao Ký Ức", tip: "Đông Giao Ký Ức có đầu tàu và tường chữ 成都. Đặt người ở một bên khung để không che chữ." },
-          { spot: "Hướng B • Hạc Minh & Ngõ Rộng Ngõ Hẹp", tip: "Ở Hạc Minh, chụp góc bàn trà và ghế tre. Đi tiếp Ngõ Rộng Ngõ Hẹp để chụp cổng sân và ngõ nhỏ." }
+          { spot: "Panda Base", tip: "Giữ im lặng, tắt đèn flash và dùng tiêu cự dài. Nếu đông, rút ngắn phần chụp để kịp rời khu lúc 10:15." },
+          { spot: "IFS, Xuân Hy & Taikoo Li", tip: "Góc ngoài phố thấy thân gấu leo tường. Tìm góc nhìn qua mái ngói Taikoo Li về các tòa nhà hiện đại." },
+          { spot: "Hong Ding Yan & SKP", tip: "Có mặt tại Hong Ding Yan lúc 18:00, báo nhu cầu ăn ít cay khi nhận chỗ. SKP chỉ ghé nhanh nếu còn sức." }
         ],
-        foodNote: "Hướng B có trà hoa nhài 茉莉花茶 và sủi cảo 钟水饺. Nếu đi hướng A, ăn gần Đông Giao rồi về khách sạn sớm.",
+        foodNote: "Trưa ăn gần chùa Văn Thù / Văn Thù Phường. Tối dùng tiệc lẩu kết hợp biểu diễn tại Hong Ding Yan 红鼎艳美璟中心.",
         stops: [
-          { name: "Atour Hotel Taikoo Li Dacisi", zh: "成都太古里大慈寺亚朵酒店" },
-          { name: "Cơ sở gấu trúc", zh: "成都大熊猫繁育研究基地" },
-          { name: "A • Đông Giao Ký Ức", zh: "成都东郊记忆" },
-          { name: "B • Công viên Nhân Dân", zh: "成都人民公园" },
-          { name: "B • Trà Hạc Minh", zh: "成都人民公园鹤鸣茶社" },
-          { name: "B • Ngõ Rộng Ngõ Hẹp", zh: "成都宽窄巷子" },
-          { name: "SKP • nếu còn giờ", zh: "成都SKP" }
+          { name: "Panda Base", zh: "成都大熊猫繁育研究基地南大门", spotId: 26 },
+          { name: "Chùa Văn Thù", zh: "成都文殊院", spotId: 27 },
+          { name: "Văn Thù Phường", zh: "成都文殊坊", spotId: 28 },
+          { name: "Thảo đường Đỗ Phủ", zh: "成都杜甫草堂博物馆北门", spotId: 29 },
+          { name: "IFS", zh: "成都IFS国际金融中心", spotId: 30 },
+          { name: "Xuân Hy", zh: "成都春熙路", spotId: 31 },
+          { name: "Taikoo Li", zh: "成都太古里", spotId: 32 },
+          { name: "Hong Ding Yan", zh: "成都红鼎艳美璟中心", spotId: 33 },
+          { name: "SKP", zh: "成都SKP生机之塔", spotId: 34 }
         ]
       },
       {
         id: 6,
         date: "08/01",
         weekday: "Thứ sáu",
-        shortCity: "Đông Quản & TQ",
-        route: "Thành Đô → Đông Quản (Làm việc) → Thâm Quyến",
-        summary: "Bay sáng • Thăm xưởng/IFEC Hậu Nhai → Chiều về Four Points",
+        shortCity: "Thâm Quyến",
+        thumb: spotImg(35, 1),
+        route: "Thành Đô → Thâm Quyến",
+        summary: "TV9901 • 08:30–11:05 (Song Lưu T2 → Bảo An T3) / Phúc Điền",
         hotelIdx: 4,
         hotelLabel: "Nghỉ tại Four Points by Sheraton Shenzhen Futian CBD",
-        alert: "CTU và TFU là hai sân bay khác nhau. Từ Sân bay Bảo An (SZX) đi thẳng lên Hậu Nhai, Đông Quản (~45–60 phút) thuận đường hơn vào Phúc Điền trước — nhớ đặt xe đủ chỗ cho 6 người + vali mang theo. Khách sạn ở số 3 Fuhua 3rd Road, gần Gangxia.",
-        timeline: [
-          { time: "08:00–11:30", text: "Ưu tiên chuyến bay thẳng Thành Đô → Bảo An (SZX) cất cánh 08:00–09:00 (~2,5 giờ bay). Có mặt trước giờ bay ít nhất 2 giờ." },
-          { time: "11:30–13:00", text: "Lấy hành lý tại Bảo An, lên xe đi thẳng Hậu Nhai, Đông Quản (~45–60 phút). Ăn trưa nhanh dọc đường hoặc tại khu IFEC." },
-          { time: "13:00–16:30", text: "Làm việc tại Royaux1 Home Furnishings — Gian hàng MD12-13, Phố Boutique, Trung tâm Triển lãm Nội thất Quốc tế (IFEC), Đại lộ Nội thất, Hậu Nhai, Đông Quản." },
-          { time: "16:30–18:00", text: "Rời Đông Quản về Phúc Điền, Thâm Quyến (~60–75 phút giờ tan tầm). Nhận phòng tại Four Points Futian CBD, cất hành lý." },
-          { time: "18:30–21:00", text: "Ăn tối gần khách sạn khu Phúc Điền. Nếu còn sức & trời quang thì dạo Civic Center hoặc lên Ping An Free Sky (nếu mệt chuyển Ping An sang chiều 09/01)." }
+        spotIds: [35, 36],
+        alert: "Theo gói vé đã chọn, mỗi người có 1 kiện xách tay 7 kg và ký gửi 20 kg. Đặt xe đủ chỗ cho 6 khách và 6 vali. Chiều ưu tiên công việc, không mặc định có trình diễn ánh sáng ở Civic Center.",
+        sections: [
+          {
+            title: "Sáng • Song Lưu → Bảo An (TV9901)",
+            thumbs: [
+              { label: "Song Lưu • CTU", img: "images/transit-ctu.jpg" },
+              { label: "Bảo An • SZX", img: "images/transit-szx.jpg" }
+            ],
+            items: [
+              { time: "04:45–05:15", text: "Thức dậy, kiểm tra đồ dùng và hộ chiếu." },
+              { time: "05:15–05:30", text: "Trả phòng, tập trung đủ 6 vali tại sảnh." },
+              { time: "05:30–06:30", text: "Xe đặt trước đến Song Lưu, CTU nhà ga T2." },
+              { time: "06:30–07:30", text: "Làm thủ tục, ký gửi hành lý và qua an ninh." },
+              { time: "07:30–08:00", text: "Ăn sáng gần cửa ra máy bay nếu còn giờ." },
+              { time: "08:00", text: "Có mặt tại cửa theo giờ ghi trên thẻ lên máy bay." },
+              { time: "08:30–11:05", text: "Tibet Airlines TV9901 bay thẳng CTU → SZX." },
+              { time: "11:05–11:45", text: "Hạ cánh Bảo An T3, nhận hành lý và đón xe." },
+              { time: "11:45–12:45", text: "Xe về Four Points by Sheraton Shenzhen Futian CBD." },
+              { time: "12:45–14:00", text: "Gửi vali nếu chưa có phòng, ăn trưa gần nơi hẹn." }
+            ]
+          },
+          {
+            title: "Chiều & tối • Phúc Điền",
+            spotIds: [35, 36],
+            items: [
+              { time: "14:00–16:00", text: "Ưu tiên công việc và lịch hẹn của nhóm." },
+              { time: "16:30", text: "Nếu xong sớm và trời quang, lên Ping An Free Sky." },
+              { time: "18:30", text: "Ăn tối tại Phúc Điền." },
+              { time: "19:30", text: "Nếu thuận tiện, dạo quanh Civic Center." },
+              { time: "Buổi tối", text: "Về Four Points by Sheraton Shenzhen Futian CBD." }
+            ]
+          }
         ],
         photos: [
-          { spot: "Royaux1 • IFEC Hậu Nhai", tip: "Chụp biển hiệu gian hàng MD12-13 (Phố Boutique) và mẫu sản phẩm cần đối chiếu. Xin phép trước khi quay/chụp chi tiết xưởng." },
-          { spot: "Ping An Free Sky", tip: "Đưa điện thoại gần kính, che phản xạ bằng áo tối màu. Chụp cùng một góc trước và sau khi thành phố lên đèn." },
-          { spot: "Civic Center", tip: "Lấy mái rộng của trung tâm làm khung ngang. Đứng ở quảng trường, quay máy về cụm cao ốc Phúc Điền." }
+          { spot: "Ping An Free Sky", tip: "Ưu tiên chiều 08/01 khi đã xong việc và trời quang. Đưa máy gần kính để tránh phản xạ." },
+          { spot: "Civic Center", tip: "Ngắm đường chân trời Phúc Điền từ quảng trường. Ảnh tham khảo có cả dịp đặc biệt, không bảo đảm có show ánh sáng." }
         ],
-        foodNote: "Trưa ăn nhanh tại khu Hậu Nhai / IFEC (gần 名家居世博园). Tối về Phúc Điền tìm cơm thịt quay 烧味饭, canh hầm 炖汤 hoặc cháo 粥 gần khách sạn.",
+        foodNote: "Ăn trưa gần nơi hẹn. Tối về Phúc Điền tìm cơm thịt quay 烧味饭, canh hầm 炖汤 hoặc cháo 粥 gần khách sạn.",
         stops: [
-          { name: "Atour Hotel Taikoo Li Dacisi", zh: "成都太古里大慈寺亚朵酒店" },
-          { name: "Song Lưu • nếu vé CTU", zh: "成都双流国际机场" },
-          { name: "Thiên Phủ • nếu vé TFU", zh: "成都天府国际机场" },
-          { name: "Bảo An • SZX", zh: "深圳宝安国际机场" },
-          { name: "Royaux1 • IFEC Hậu Nhai, Đông Quản (MD12-13)", zh: "广东现代国际展览中心名家居世博园" },
+          { name: "Song Lưu • CTU", zh: "成都双流国际机场T2航站楼", img: "images/transit-ctu.jpg" },
+          { name: "Bảo An • SZX", zh: "深圳宝安国际机场T3航站楼", img: "images/transit-szx.jpg" },
           { name: "Four Points Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
-          { name: "Metro Gangxia", zh: "深圳岗厦地铁站" },
-          { name: "Ping An Free Sky", zh: "深圳平安金融中心云际观光层" },
-          { name: "Civic Center", zh: "深圳市民中心" }
+          { name: "Ping An Free Sky", zh: "深圳平安金融中心云际观光层", spotId: 35 },
+          { name: "Civic Center", zh: "深圳市民中心", spotId: 36 }
         ]
       },
       {
@@ -962,16 +1624,29 @@
         date: "09/01",
         weekday: "Thứ bảy",
         shortCity: "Hoa Cường Bắc",
+        thumb: spotImg(39, 1),
         route: "Hoa Cường Bắc → vịnh Thâm Quyến",
-        summary: "Chọn một hướng cuối ngày / Four Points",
+        summary: "Phố công nghệ • MixC • Công viên Nhân Tài • Phương án A/B",
         hotelIdx: 4,
         hotelLabel: "Nghỉ tại Four Points by Sheraton Shenzhen Futian CBD",
+        spotIds: [37, 38, 39, 40, 41, 35],
         alert: "Chọn nhánh A ven vịnh hoặc B về Ping An. Tránh đặt cả hai vào cùng buổi tối.",
-        timeline: [
-          { time: "08:30–11:30", text: "Ăn dim sum, từ 09:30 dạo phố công nghệ Hoa Cường Bắc." },
-          { time: "12:00–14:00", text: "Ăn trưa và nghỉ ở Shenzhen Bay MixC, quận Nam Sơn." },
-          { time: "14:30–15:30", text: "Công viên Nhân Tài. Xem Meituan có nhận đơn drone đến đúng tủ hay không." },
-          { time: "Sau 15:30", text: "Đã đi Ping An thì ở lại ven hồ, ăn tối, tùy sức ghé Vịnh Hoan Lạc. Nếu chưa đi, về Phúc Điền và dành cuối ngày cho Ping An." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 8)",
+            items: [
+              { time: "08:30–09:30", text: "Ăn dim sum gần khách sạn rồi đi xe hoặc metro tới Hoa Cường Bắc." },
+              { time: "09:30–11:30", text: "Dạo phố công nghệ, xem cửa hàng đã mở. Hỏi trước khi quay phim trong quầy." },
+              { time: "11:30–12:15", text: "Đi xe đến Shenzhen Bay MixC, quận Nam Sơn." },
+              { time: "12:15–14:00", text: "Ăn trưa tại trung tâm thương mại, tìm bàn cho 6 người và nghỉ." },
+              { time: "14:00–14:30", text: "Đi bộ hoặc gọi xe ngắn đến Công viên Nhân Tài." },
+              { time: "14:30–15:30", text: "Dạo hồ. Trên Meituan, tìm 美团无人机 và xem đúng tủ nhận có hoạt động trước khi đặt." },
+              { time: "15:30–17:30", text: "A • Nếu đã lên Ping An, ở lại ven hồ, đi Cầu Ánh Sao và chụp đường chân trời." },
+              { time: "17:30–20:30", text: "A • Ăn tối. Nếu còn sức, đi xe tới Vịnh Hoan Lạc ở Bảo An, xem vòng quay rồi về khách sạn." },
+              { time: "15:30–18:30", text: "B • Nếu chưa lên Ping An, về Phúc Điền. Chỉ mua vé đài quan sát khi còn giờ và trời quang." },
+              { time: "18:30–20:30", text: "B • Ăn gần khách sạn, về sớm thu xếp hành lý. Cả hai phương án đều nghỉ tại Four Points." }
+            ]
+          }
         ],
         photos: [
           { spot: "Hoa Cường Bắc", tip: "Chụp biển phố và các dãy cửa hiệu từ lối đi bộ. Xin phép trước khi quay trong cửa hàng." },
@@ -980,13 +1655,13 @@
         ],
         foodNote: "Dim sum với há cảo 虾饺 và bánh cuốn 肠粉. Trưa chọn quán có bàn sáu người trong MixC. Nếu drone nghỉ, mua đồ uống trực tiếp.",
         stops: [
-          { name: "Four Points Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
-          { name: "Phố Hoa Cường Bắc", zh: "深圳华强北步行街" },
-          { name: "Shenzhen Bay MixC", zh: "深圳湾万象城" },
-          { name: "Công viên Nhân Tài", zh: "深圳南山区人才公园" },
-          { name: "A • Cầu Ánh Sao", zh: "深圳人才公园星光桥" },
-          { name: "A • Vòng quay Vịnh Hoan Lạc", zh: "深圳欢乐港湾湾区之光摩天轮" },
-          { name: "B • Ping An Free Sky", zh: "深圳平安金融中心云际观光层" }
+          { name: "Four Points by Sheraton Shenzhen Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
+          { name: "Phố Hoa Cường Bắc", zh: "深圳华强北步行街", spotId: 37 },
+          { name: "Shenzhen Bay MixC", zh: "深圳湾万象城", spotId: 38 },
+          { name: "Công viên Nhân Tài", zh: "深圳南山区人才公园", spotId: 39 },
+          { name: "A • Cầu Ánh Sao", zh: "深圳人才公园星光桥", spotId: 40 },
+          { name: "A • Vòng quay Vịnh Hoan Lạc", zh: "深圳欢乐港湾湾区之光摩天轮", spotId: 41 },
+          { name: "B • Ping An Free Sky", zh: "深圳平安金融中心云际观光层", spotId: 35 }
         ]
       },
       {
@@ -994,16 +1669,28 @@
         date: "10/01",
         weekday: "Chủ nhật",
         shortCity: "Về Hà Nội",
+        thumb: spotImg(42, 1),
         route: "Thâm Quyến → Hà Nội",
         summary: "CZ8469 • 13:55–15:10 / giờ địa phương",
         hotelIdx: 4,
         hotelLabel: "Trả phòng tại Four Points by Sheraton Shenzhen Futian CBD",
+        spotIds: [42],
         alert: "Không xếp thêm điểm xa. Nếu giao thông chậm, chủ động trả phòng sớm hơn. Kết thúc tại Nội Bài T2.",
-        timeline: [
-          { time: "07:30–08:30", text: "Ăn sáng, chụp ảnh nhóm quanh Four Points. Chỉ dạo công viên nếu dư thời gian." },
-          { time: "09:15", text: "Trả phòng. Kiểm đủ 6 hộ chiếu, điện thoại, hành lý và giấy tờ trước khi lên xe." },
-          { time: "Trước 10:55", text: "Có mặt tại Bảo An T3. Kiểm tra quầy làm thủ tục và cửa lên máy bay." },
-          { time: "13:55–15:10", text: "CZ8469 từ Thâm Quyến về Nội Bài T2. Giờ hạ cánh theo giờ Việt Nam." }
+        sections: [
+          {
+            title: "Lịch trình chi tiết (Ngày 9)",
+            items: [
+              { time: "07:30–08:00", text: "Ăn sáng gần Four Points. Kiểm tra chuyến CZ8469 và thời gian ra sân bay." },
+              { time: "08:00–08:30", text: "Chụp ảnh nhóm quanh khách sạn. Liên Hoa Sơn chỉ dành cho nhóm dậy sớm hơn, nếu kịp về trước 08:30." },
+              { time: "08:30–09:00", text: "Kiểm phòng, gom vali, hộ chiếu, điện thoại, bộ sạc và thẻ nhớ." },
+              { time: "09:00–09:15", text: "Trả phòng và gặp tài xế. Rời sớm hơn nếu bản đồ báo tắc đường." },
+              { time: "09:15–10:45", text: "Xe tới Bảo An T3. Mục tiêu có mặt trước 10:55 cho chặng quốc tế." },
+              { time: "10:45–12:30", text: "Làm thủ tục, ký gửi vali, xuất cảnh và kiểm tra an ninh." },
+              { time: "12:30–13:15", text: "Ăn nhẹ gần cửa khởi hành nếu còn giờ. Theo dõi giờ lên máy bay trên thẻ." },
+              { time: "13:55–15:10", text: "CZ8469 về Nội Bài T2. Hạ cánh theo giờ Việt Nam, chậm hơn Trung Quốc một giờ." },
+              { time: "Sau 15:10", text: "Nhập cảnh, nhận hành lý, kiểm đủ người và kết thúc hành trình." }
+            ]
+          }
         ],
         photos: [
           { spot: "Ảnh cả nhóm", tip: "Chụp ở sảnh hoặc lối đi trước khách sạn trước khi lấy vali. Đặt hẹn giờ để đủ sáu người." },
@@ -1012,9 +1699,9 @@
         ],
         foodNote: "Cháo trứng bắc thảo 皮蛋瘦肉粥 hoặc bánh bao 包子 gần Four Points. Ăn sớm để đủ giờ ra sân bay.",
         stops: [
-          { name: "Four Points Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
-          { name: "Liên Hoa Sơn • chỉ khi dư giờ", zh: "深圳莲花山公园" },
-          { name: "Bảo An T3 • quốc tế", zh: "深圳宝安国际机场T3航站楼" },
+          { name: "Four Points by Sheraton Shenzhen Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
+          { name: "Liên Hoa Sơn • chỉ khi dư giờ", zh: "深圳莲花山公园", spotId: 42 },
+          { name: "Bảo An T3 • quốc tế", zh: "深圳宝安国际机场T3航站楼", img: "images/transit-szx.jpg" },
           { name: "Nội Bài T2", zh: "Noi Bai International Airport Terminal 2 Vietnam", google: true }
         ]
       }
@@ -1035,12 +1722,13 @@
       { area: "Thành Đô", date: "06–07/01", name: "Thục Đại Hiệp", price: "91 CNY", zh: "蜀大侠火锅(春熙路店)", amapKw: "成都蜀大侠火锅(春熙路店)", dishes: "Tôm quết 虾滑, bánh gạo đường đỏ 红糖糍粑" },
       { area: "Thành Đô", date: "06–07/01", name: "Mã Vượng Tử", price: "117 CNY", zh: "马旺子·川小馆(锦江店)", amapKw: "成都马旺子·川小馆(锦江店)", dishes: "Tôm cà tím 宫保茄香虾球, ngỗng 乐山甜皮鹅" },
       { area: "Thành Đô", date: "06–07/01", name: "Trần Ma Bà", price: "70 CNY", zh: "陈麻婆豆腐(旗舰店)", amapKw: "成都陈麻婆豆腐(旗舰店)", dishes: "Đậu phụ 麻婆豆腐, thịt hồi oa 回锅肉" },
-      { area: "Thành Đô", date: "07/01 • Hướng B", name: "Chung Thủy Giảo", price: "32 CNY", zh: "钟水饺(人民公园总店)", amapKw: "成都钟水饺(人民公园总店)", dishes: "Sủi cảo 钟水饺, bánh trứng 蛋烘糕" },
-      { area: "Thành Đô", date: "07/01 • Hướng B", name: "Trà quán Hạc Minh", price: "48 CNY", zh: "人民公园鹤鸣茶社", amapKw: "成都人民公园鹤鸣茶社", dishes: "Trà chén 盖碗茶, trà hoa nhài 碧潭飘雪" },
+      { area: "Thành Đô", date: "07/01 • Tối 18:00", name: "Hong Ding Yan", price: "Tiệc + Show", zh: "成都红鼎艳美璟中心", amapKw: "成都红鼎艳美璟中心", dishes: "Tiệc lẩu kết hợp biểu diễn nghệ thuật (báo ít cay khi nhận chỗ)" },
+      { area: "Thành Đô", date: "07/01 • Gợi ý thêm", name: "Chung Thủy Giảo", price: "32 CNY", zh: "钟水饺(人民公园总店)", amapKw: "成都钟水饺(人民公园总店)", dishes: "Sủi cảo 钟水饺, bánh trứng 蛋烘糕" },
+      { area: "Thành Đô", date: "07/01 • Gợi ý thêm", name: "Trà quán Hạc Minh", price: "48 CNY", zh: "人民公园鹤鸣茶社", amapKw: "成都人民公园鹤鸣茶社", dishes: "Trà chén 盖碗茶, trà hoa nhài 碧潭飘雪" },
 
-      { area: "Ăn dọc đường", date: "04/01", name: "Mì bò ở Tùng Phan", price: "Tìm theo từ khóa", zh: "松潘古城 牛肉面", amapKw: "松潘古城 牛肉面", dishes: "Mì bò gần cổng thành Tùng Phan" },
-      { area: "Ăn dọc đường", date: "04–05/01", name: "Lẩu Tạng ở Bianbian", price: "Tìm theo từ khóa", zh: "九寨沟边边街 藏式火锅", amapKw: "九寨沟边边街 藏式火锅", dishes: "Lẩu Tạng trên phố Bianbian" },
-      { area: "Ăn dọc đường", date: "05/01", name: "Điểm nghỉ trưa Cửu Trại Câu", price: "Trung tâm dịch vụ", zh: "九寨沟诺日朗服务中心", amapKw: "九寨沟诺日朗服务中心", dishes: "Điểm hẹn ăn trưa & trung chuyển" },
+      { area: "Ăn dọc đường", date: "04/01", name: "Mì bò ở Tùng Phan", price: "Tìm theo từ khóa", zh: "松潘古城 牛肉面", amapKw: "松潘古城 牛肉面", dishes: "Mì bò gần cổng thành Tùng Phan hoặc sủi cảo 水饺" },
+      { area: "Ăn dọc đường", date: "04–05/01", name: "Lẩu Tạng ở Bianbian", price: "Tìm theo từ khóa", zh: "九寨沟边边街 藏式火锅", amapKw: "九寨沟边边街 藏式火锅", dishes: "Lẩu Tạng 藏式土火锅, mì bò yak 牦牛肉面 trên phố Bianbian" },
+      { area: "Ăn dọc đường", date: "05/01", name: "Điểm nghỉ trưa Cửu Trại Câu", price: "Trung tâm dịch vụ", zh: "九寨沟诺日朗服务中心", amapKw: "九寨沟诺日朗服务中心", dishes: "Điểm hẹn ăn trưa & trung chuyển trong khu" },
       { area: "Ăn dọc đường", date: "08/01", name: "Cơm thịt quay Thâm Quyến", price: "Tìm theo từ khóa", zh: "深圳岗厦 烧味饭", amapKw: "深圳岗厦 烧味饭", dishes: "Khu Gangxia gần khách sạn Four Points" },
       { area: "Ăn dọc đường", date: "09/01", name: "Dim sum sáng Thâm Quyến", price: "Tìm theo từ khóa", zh: "深圳岗厦 早茶", amapKw: "深圳岗厦 早茶", dishes: "Há cảo 虾饺, bánh cuốn 肠粉" },
       { area: "Ăn dọc đường", date: "09/01", name: "Ăn trưa tại MixC", price: "Tìm theo từ khóa", zh: "深圳湾万象城 餐厅", amapKw: "深圳湾万象城 餐厅", dishes: "Chọn quán có bàn đủ 6 người" },
@@ -1048,23 +1736,58 @@
     ];
 
     const CHECKLIST = [
-      "02/01 • Xác nhận xe Thiên Phủ T1 → YunTu, đủ chỗ cho 6 người và vali. Chỉ mua vé thủy lợi nếu kịp giờ.",
-      "03/01 • Vé Tất Bằng Câu kèm xe buýt. Kiểm tra hai chặng xe điện. Chốt xe tới RelaxC và bữa sáng mang đi.",
-      "04/01 • Kiểm tra 6 vé K6131 茂县 → 黄龙九寨. Hẹn xe ở cả hai đầu, xác nhận đường đến ga từ tối 03/01.",
-      "05/01 • Vé Cửu Trại Câu và xe tham quan. Giá người lớn mùa thấp điểm 80 + 80 CNY. Mang hộ chiếu gốc.",
-      "06/01 • Xe đón 08:15 và 6 vé K6144 黄龙九寨 → 成都东. Danh sách chờ chưa đảm bảo có vé.",
-      "07/01 • Kiểm tra vé gấu trúc, cổng vào và giờ xe điện.",
-      "08/01 • Xác nhận chuyến bay, CTU hoặc TFU, nhà ga, hành lý và xe đón SZX → IFEC Hậu Nhai (Đông Quản) → Four Points (đủ chỗ 6 người + vali). Mua vé Ping An khi chắc lịch.",
-      "09–10/01 • Kiểm tra tủ drone trên Meituan, xe ra Bảo An và giờ CZ8469."
+      "02/01 • 3U3906 • Nội Bài T2 → Thiên Phủ T1. Xác nhận xe đón cả nhóm và vali lúc 13:15.",
+      "03/01 • Bipeng Valley • Kiểm tra vé cổng, xe buýt và hai chặng xe điện khứ hồi. Hỏi chuyến xuống cuối.",
+      "04/01 • K6131 • Mậu Huyện → Hoàng Long Cửu Trại. Hẹn xe riêng hai đầu ga, xác nhận giờ rời RelaxC.",
+      "05/01 • Cửu Trại Câu • Vé mùa thấp điểm 80 tệ và xe 80 tệ mỗi người lớn. Cả nhóm 960 tệ nếu cùng giá. Mang hộ chiếu gốc.",
+      "06/01 • K6144 • Đối chiếu đủ 6 vé đã xuất. Vũ Hầu Từ trước 17:00, Shufeng Yayun dự kiến 20:00.",
+      "07/01 • Panda Base • Vé sáng, kiểm tra cổng và xe điện (30 tệ/người). Thảo đường buổi chiều. Có mặt ở Hong Ding Yan lúc 18:00.",
+      "08/01 • TV9901 • Xe đón 05:30 đi Song Lưu T2. Theo gói đã chọn, 7 kg xách tay và 20 kg ký gửi mỗi người.",
+      "09/01 • Chọn ven vịnh hoặc Ping An. Chỉ mua vé đài quan sát khi đã rõ lịch làm việc và tầm nhìn.",
+      "10/01 • CZ8469 • Xe đi Bảo An T3, dự kiến có mặt trước 10:55. Soát hộ chiếu và hành lý trước khi rời khách sạn."
     ];
 
+    // 26 practical travel phrases (original 6 + 20 new common phrases) with Mandarin Pinyin & TTS audio
     const PHRASES = [
-      { vi: "Có bàn cho sáu người không?", zh: "我们有六个人，请问有位子吗？" },
-      { vi: "Xin để ớt riêng.", zh: "辣椒请单独放。" },
-      { vi: "Có người đi bộ khó, xin đón ở cổng gần nhất.", zh: "有人走路不方便，请到最近的门接我们。" },
-      { vi: "Tủ nhận đồ drone ở đâu?", zh: "请问无人机取餐柜在哪里？" },
-      { vi: "Chuyến xe cuối về cổng lúc mấy giờ?", zh: "回景区门口的末班车是几点？" },
-      { vi: "Chúng tôi có sáu người và hành lý. Xe có đủ chỗ không?", zh: "我们有六个人，还带着行李，车能坐得下吗？" }
+      // Di chuyển & Xe
+      { cat: "Di chuyển & Xe", vi: "Chúng tôi có sáu người và hành lý. Xe có đủ chỗ không?", zh: "我们有六个人，还带着行李，车能坐得下吗？", pinyin: "Wǒmen yǒu liù ge rén, hái dài zhe xínglǐ, chē néng zuò de xià ma?" },
+      { cat: "Di chuyển & Xe", vi: "Có người đi bộ khó, xin đón ở cổng gần nhất.", zh: "有人走路不方便，请到最近的门接我们。", pinyin: "Yǒu rén zǒulù bù fāngbiàn, qǐng dào zuìjìn de mén jiē wǒmen." },
+      { cat: "Di chuyển & Xe", vi: "Chuyến xe cuối về cổng lúc mấy giờ?", zh: "回景区门口的末班车是几点？", pinyin: "Huí jǐngqū ménkǒu de mòbānchē shì jǐ diǎn?" },
+      { cat: "Di chuyển & Xe", vi: "Xin vui lòng đưa chúng tôi đến địa chỉ này.", zh: "请带我们去这个地址。", pinyin: "Qǐng dài wǒmen qù zhège dìzhǐ." },
+      { cat: "Di chuyển & Xe", vi: "Xin hãy dừng xe ở phía trước.", zh: "请在前面停车。", pinyin: "Qǐng zài qiánmiàn tíngchē." },
+      { cat: "Di chuyển & Xe", vi: "Xin mở cốp xe giúp tôi để lấy hành lý.", zh: "请帮我打开后备箱拿行李。", pinyin: "Qǐng bāng wǒ dǎkāi hòubèixiāng ná xínglǐ." },
+
+      // Ăn uống
+      { cat: "Ăn uống", vi: "Có bàn cho sáu người không?", zh: "我们有六个人，请问有位子吗？", pinyin: "Wǒmen yǒu liù ge rén, qǐngwèn yǒu wèizi ma?" },
+      { cat: "Ăn uống", vi: "Xin để ớt riêng.", zh: "辣椒请单独放。", pinyin: "Làjiāo qǐng dāndú fàng." },
+      { cat: "Ăn uống", vi: "Xin cho ít cay / không cay nhé.", zh: "请少放辣，或者不要辣。", pinyin: "Qǐng shǎo fàng là, huòzhě bù yào là." },
+      { cat: "Ăn uống", vi: "Cho chúng tôi xem thực đơn (hoặc quét mã gọi món).", zh: "请给我菜单，或者扫码点餐。", pinyin: "Qǐng gěi wǒ càidān, huòzhě sǎomǎ diǎncān." },
+      { cat: "Ăn uống", vi: "Xin cho thêm nước ấm nhé.", zh: "请帮我们加点温水。", pinyin: "Qǐng bāng wǒmen jiā diǎn wēnshuǐ." },
+      { cat: "Ăn uống", vi: "Tính tiền giúp tôi nhé.", zh: "服务员，买单！", pinyin: "Fúwùyuán, mǎidān!" },
+      { cat: "Ăn uống", vi: "Tủ nhận đồ drone ở đâu?", zh: "请问无人机取餐柜在哪里？", pinyin: "Qǐngwèn wúrénjī qǔcān guì zài nǎlǐ?" },
+
+      // Khách sạn
+      { cat: "Khách sạn", vi: "Chúng tôi đã đặt 3 phòng và muốn làm thủ tục nhận phòng.", zh: "我们预订了三间房，想办理入住。", pinyin: "Wǒmen yùdìng le sān jiān fáng, xiǎng bànlǐ rùzhù." },
+      { cat: "Khách sạn", vi: "Chúng tôi có thể gửi hành lý ở đây một lát không?", zh: "我们可以先在这里寄存行李吗？", pinyin: "Wǒmen kěyǐ xiān zài zhèlǐ jìcún xínglǐ ma?" },
+      { cat: "Khách sạn", vi: "Xin cho chúng tôi phòng không hút thuốc.", zh: "请给我们安排无烟房。", pinyin: "Qǐng gěi wǒmen ānpái wúyān fáng." },
+      { cat: "Khách sạn", vi: "Mật khẩu Wi-Fi là gì vậy?", zh: "请问Wi-Fi密码是多少？", pinyin: "Qǐngwèn Wi-Fi mìmǎ shì duōshao?" },
+
+      // Mua sắm & Thanh toán
+      { cat: "Mua sắm", vi: "Cái này bao nhiêu tiền?", zh: "请问这个多少钱？", pinyin: "Qǐngwèn zhège duōshao qián?" },
+      { cat: "Mua sắm", vi: "Có thể thanh toán bằng Alipay hoặc WeChat không?", zh: "可以用支付宝或者微信付款吗？", pinyin: "Kěyǐ yòng Zhīfùbǎo huòzhě Wēixìn fùkuǎn ma?" },
+      { cat: "Mua sắm", vi: "Có thể bớt chút được không?", zh: "可以便宜一点吗？", pinyin: "Kěyǐ piányi yìdiǎn ma?" },
+
+      // Sân bay & Tàu
+      { cat: "Sân bay & Tàu", vi: "Xin hỏi cửa kiểm tra vé / lên tàu ở đâu?", zh: "请问检票口在哪里？", pinyin: "Qǐngwèn jiǎnpiàokǒu zài nǎlǐ?" },
+      { cat: "Sân bay & Tàu", vi: "Chuyến bay / tàu của tôi có đúng giờ không?", zh: "请问这班车/航班准点吗？", pinyin: "Qǐngwèn zhè bānchē / hángbān zhǔndiǎn ma?" },
+
+      // Khẩn cấp & Sức khỏe
+      { cat: "Khẩn cấp & Sức khỏe", vi: "Xin hỏi nhà vệ sinh ở đâu?", zh: "请问洗手间在哪里？", pinyin: "Qǐngwèn xǐshǒujiān zài nǎlǐ?" },
+      { cat: "Khẩn cấp & Sức khỏe", vi: "Có bình oxy hoặc thuốc chống say độ cao không?", zh: "请问有氧气瓶或者抗高反的药吗？", pinyin: "Qǐngwèn yǒu yǎngqìpíng huòzhě kàng gāofǎn de yào ma?" },
+
+      // Giao tiếp chung
+      { cat: "Giao tiếp chung", vi: "Xin lỗi, tôi không hiểu. Bạn nói chậm lại một chút được không?", zh: "不好意思，我听不懂，请说慢一点。", pinyin: "Bù hǎoyìsi, wǒ tīng bù dǒng, qǐng shuō màn yìdiǎn." },
+      { cat: "Giao tiếp chung", vi: "Nhờ bạn chụp giúp cả nhóm một tấm ảnh được không?", zh: "麻烦帮我们拍一张合照，可以吗？", pinyin: "Máfan bāng wǒmen pāi yì zhāng hézhào, kěyǐ ma?" }
     ];
 
     // Toast & Copy
@@ -1074,7 +1797,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1090,6 +1813,58 @@
       }
     }
 
+    // Speech Synthesis (TTS) for Chinese phrases
+    let activeSpeakBtn = null;
+    function getChineseVoice() {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      return voices.find(v => v.lang === "zh-CN")
+        || voices.find(v => v.lang.toLowerCase().startsWith("zh-cn"))
+        || voices.find(v => v.lang.toLowerCase().startsWith("zh"))
+        || null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => getChineseVoice();
+    }
+    function clearSpeakingState() {
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove("speaking");
+        activeSpeakBtn = null;
+      }
+    }
+    window.speakZh = function(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Thiết bị này không hỗ trợ phát âm tự động. Hãy bấm Phóng to!");
+        return;
+      }
+      if (activeSpeakBtn && activeSpeakBtn === btnEl && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        clearSpeakingState();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      clearSpeakingState();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-CN";
+      utter.rate = 0.88;
+      utter.pitch = 1.0;
+      const zhVoice = getChineseVoice();
+      if (zhVoice) utter.voice = zhVoice;
+
+      utter.onstart = () => {
+        if (btnEl) {
+          btnEl.classList.add("speaking");
+          activeSpeakBtn = btnEl;
+        }
+      };
+      utter.onend = clearSpeakingState;
+      utter.onerror = () => {
+        clearSpeakingState();
+        showToast("Không phát được âm thanh tiếng Trung trên trình duyệt này.");
+      };
+      window.speechSynthesis.speak(utter);
+    };
+
     // Main Tab Switching
     const navTabs = document.querySelectorAll(".nav-tab");
     const panels = document.querySelectorAll(".tab-panel");
@@ -1099,6 +1874,54 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     navTabs.forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+    document.getElementById("ov-jump-gallery")?.addEventListener("click", () => switchTab("gallery"));
+
+    // Spot Lightbox Modal
+    const spotModal = document.getElementById("spot-modal");
+    const spotModalMeta = document.getElementById("spot-modal-meta");
+    const spotModalTitle = document.getElementById("spot-modal-title");
+    const spotModalZh = document.getElementById("spot-modal-zh");
+    const spotModalMain = document.getElementById("spot-modal-main");
+    const spotModalThumbs = document.getElementById("spot-modal-thumbs");
+    const spotModalTip = document.getElementById("spot-modal-tip");
+    const spotModalAmap = document.getElementById("spot-modal-amap");
+    const spotModalCopy = document.getElementById("spot-modal-copy");
+    let currentSpotId = 1;
+
+    window.openSpotModal = function(id) {
+      const s = getSpot(id);
+      if (!s) return;
+      currentSpotId = s.id;
+      spotModalMeta.textContent = `Ảnh ${String(s.id).padStart(2, '0')} / 42 • Ngày ${s.date}.2027`;
+      spotModalTitle.textContent = s.name;
+      spotModalZh.textContent = s.zh;
+      spotModalTip.innerHTML = `<strong>Gợi ý chụp:</strong> ${s.tip}`;
+      spotModalAmap.href = amapUrl(s.zh);
+      spotModalCopy.onclick = () => copyText(s.zh);
+
+      spotModalMain.src = spotImg(s.id, 1);
+      spotModalMain.alt = s.name;
+
+      spotModalThumbs.innerHTML = [1, 2, 3, 4, 5, 6].map(j => `
+        <img src="${spotImg(s.id, j)}" alt="${s.name} ảnh ${j}" class="${j === 1 ? 'selected' : ''}" data-idx="${j}" />
+      `).join("");
+
+      spotModalThumbs.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => {
+          spotModalThumbs.querySelectorAll("img").forEach(x => x.classList.remove("selected"));
+          img.classList.add("selected");
+          spotModalMain.src = img.src;
+        });
+      });
+
+      document.getElementById("spot-modal-prev").disabled = s.id <= 1;
+      document.getElementById("spot-modal-next").disabled = s.id >= PHOTO_SPOTS.length;
+      spotModal.classList.add("open");
+    };
+    document.getElementById("spot-modal-close").addEventListener("click", () => spotModal.classList.remove("open"));
+    document.getElementById("spot-modal-prev").addEventListener("click", () => { if (currentSpotId > 1) openSpotModal(currentSpotId - 1); });
+    document.getElementById("spot-modal-next").addEventListener("click", () => { if (currentSpotId < PHOTO_SPOTS.length) openSpotModal(currentSpotId + 1); });
+    spotModal.addEventListener("click", (e) => { if (e.target === spotModal) spotModal.classList.remove("open"); });
 
     // Render Overview
     const ovList = document.getElementById("overview-list");
@@ -1107,6 +1930,7 @@
       btn.className = "overview-item";
       btn.innerHTML = `
         <div class="ov-date">${d.date}</div>
+        <img class="ov-thumb" src="${d.thumb}" alt="${d.route}" loading="lazy" />
         <div>
           <div class="ov-title">${d.route}</div>
           <div class="ov-sub">${d.summary}</div>
@@ -1146,12 +1970,63 @@
       const d = DAYS[currentDay];
       const h = HOTELS[d.hotelIdx];
 
+      const sectionsHtml = d.sections.map(sec => {
+        let thumbsHtml = "";
+        if (sec.spotIds && sec.spotIds.length) {
+          thumbsHtml = `<div class="tl-section-thumbs">` + sec.spotIds.map(sid => {
+            const sp = getSpot(sid);
+            return `<button class="tl-mini-card" onclick="openSpotModal(${sp.id})">
+              <img src="${spotImg(sp.id, 1)}" alt="${sp.name}" loading="lazy" />
+              <span>${sp.name}</span>
+            </button>`;
+          }).join("") + `</div>`;
+        } else if (sec.thumbs && sec.thumbs.length) {
+          thumbsHtml = `<div class="tl-section-thumbs">` + sec.thumbs.map(t => `
+            <div class="tl-mini-card" style="cursor:default;">
+              <img src="${t.img}" alt="${t.label}" loading="lazy" />
+              <span>${t.label}</span>
+            </div>
+          `).join("") + `</div>`;
+        }
+        return `
+          <div class="tl-section">
+            <div class="tl-section-title">${sec.title}</div>
+            ${thumbsHtml}
+            <div class="timeline">
+              ${sec.items.map(item => `
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-time">${item.time}</div>
+                  <div class="tl-desc">${item.text}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const spotStripHtml = d.spotIds && d.spotIds.length ? `
+        <div class="card">
+          <h3 class="section-title" style="font-size:1.1rem;">🖼️ Ảnh các điểm trong ngày (${d.spotIds.length} điểm)</h3>
+          <p class="section-sub" style="margin-bottom:8px;">Chạm vào ảnh để mở bộ 6 ảnh thực tế và gợi ý góc chụp.</p>
+          <div class="spot-strip">
+            ${d.spotIds.map(sid => {
+              const sp = getSpot(sid);
+              return `<button class="spot-tile" onclick="openSpotModal(${sp.id})">
+                <img src="${spotImg(sp.id, 1)}" alt="${sp.name}" loading="lazy" />
+                <div class="spot-tile-label">${sp.name}<span class="spot-tile-count">Xem 6 ảnh ›</span></div>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
       detailEl.innerHTML = `
         <div class="card">
           <div class="day-header">
             <div>
               <div style="font-size:12.5px;font-weight:700;color:var(--terracotta);text-transform:uppercase;letter-spacing:0.06em;">
-                ${d.date} • ${d.weekday} • Giờ địa phương
+                ${d.date}.2027 • ${d.weekday} • Ngày ${d.id + 1} • Giờ địa phương
               </div>
               <h2 class="section-title" style="margin-top:2px;">${d.route}</h2>
             </div>
@@ -1161,15 +2036,7 @@
             </div>
           </div>
 
-          <div class="timeline">
-            ${d.timeline.map(item => `
-              <div class="tl-item">
-                <div class="tl-dot"></div>
-                <div class="tl-time">${item.time}</div>
-                <div class="tl-desc">${item.text}</div>
-              </div>
-            `).join("")}
-          </div>
+          ${sectionsHtml}
 
           <div class="hotel-strip">
             <div>
@@ -1187,6 +2054,8 @@
             <strong>Lưu ý ngày ${d.date}:</strong> ${d.alert}
           </div>
         </div>
+
+        ${spotStripHtml}
 
         <div class="grid-2">
           <div class="card">
@@ -1211,23 +2080,31 @@
         </div>
 
         <div class="card">
-          <h3 class="section-title" style="font-size:1.1rem;">📍 Các điểm trên bản đồ Amap (${d.date})</h3>
-          <p class="section-sub">Bấm <strong>Mở Amap</strong> để tìm vị trí hoặc <strong>Copy</strong> tên tiếng Trung dán vào DiDi/Amap.</p>
+          <h3 class="section-title" style="font-size:1.1rem;">📍 Điểm đón &amp; bản đồ Amap (${d.date})</h3>
+          <p class="section-sub">Chạm <strong>ảnh</strong> để xem bộ 6 ảnh, bấm <strong>Mở Amap</strong> hoặc <strong>Copy</strong> tên tiếng Trung dán vào DiDi/Amap.</p>
           <div>
             ${d.stops.map((s, idx) => {
               const mapHref = s.google
                 ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.zh)}`
                 : amapUrl(s.zh);
               const mapLabel = s.google ? "🌐 Google Maps" : "📍 Mở Amap";
+              let thumbHtml = `<div class="stop-thumb-placeholder">📍</div>`;
+              if (s.spotId) {
+                thumbHtml = `<img class="stop-thumb" src="${spotImg(s.spotId, 1)}" alt="${s.name}" loading="lazy" onclick="openSpotModal(${s.spotId})" />`;
+              } else if (s.img) {
+                thumbHtml = `<img class="stop-thumb" src="${s.img}" alt="${s.name}" loading="lazy" style="cursor:default;" />`;
+              }
               return `
-                <div class="item-row">
-                  <div class="item-head">
+                <div class="stop-row">
+                  ${thumbHtml}
+                  <div class="stop-body">
                     <div class="item-title"><span style="color:var(--terracotta);margin-right:6px;">${String(idx + 1).padStart(2, '0')}</span>${s.name}</div>
-                  </div>
-                  <div class="item-zh">${s.zh}</div>
-                  <div class="btn-row">
-                    <a class="btn-amap" href="${mapHref}" target="_blank" rel="noopener">${mapLabel}</a>
-                    <button class="btn-copy" onclick="copyText('${s.zh.replace(/'/g, "\\'")}')">📋 Copy tên</button>
+                    <div class="item-zh">${s.zh}</div>
+                    <div class="btn-row">
+                      <a class="btn-amap" href="${mapHref}" target="_blank" rel="noopener">${mapLabel}</a>
+                      ${s.spotId ? `<button class="btn-show" onclick="openSpotModal(${s.spotId})">🖼️ 6 ảnh</button>` : ""}
+                      <button class="btn-copy" onclick="copyText('${s.zh.replace(/'/g, "\\'")}')">📋 Copy</button>
+                    </div>
                   </div>
                 </div>
               `;
@@ -1241,6 +2118,52 @@
       document.getElementById("jump-food")?.addEventListener("click", () => switchTab("food"));
     }
     renderDay();
+
+    // Render 42 Photo Spots Gallery
+    let activeGalleryDay = "all";
+    const galleryGridEl = document.getElementById("gallery-grid");
+    const gallerySearchEl = document.getElementById("gallery-search");
+
+    function renderGallery() {
+      const q = gallerySearchEl.value.trim().toLowerCase();
+      const filtered = PHOTO_SPOTS.filter(s => {
+        const matchDay = activeGalleryDay === "all" || s.date === activeGalleryDay;
+        const matchQ = !q || (s.name + " " + s.zh + " " + s.tip + " " + s.date).toLowerCase().includes(q);
+        return matchDay && matchQ;
+      });
+      if (!filtered.length) {
+        galleryGridEl.innerHTML = `<div class="card" style="grid-column:1/-1;"><p style="color:var(--ink-muted);">Không tìm thấy địa điểm phù hợp.</p></div>`;
+        return;
+      }
+      galleryGridEl.innerHTML = filtered.map(s => `
+        <div class="gallery-card">
+          <div class="gallery-img-wrap" onclick="openSpotModal(${s.id})">
+            <img src="${spotImg(s.id, 1)}" alt="${s.name}" loading="lazy" />
+            <span class="gallery-idx">#${String(s.id).padStart(2, '0')}</span>
+            <span class="gallery-date-badge">${s.date}</span>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-name">${s.name}</div>
+            <div class="gallery-zh">${s.zh}</div>
+            <div class="gallery-tip">${s.tip}</div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn-show" style="padding:5px 9px;font-size:12px;" onclick="openSpotModal(${s.id})">🖼️ 6 ảnh</button>
+              <a class="btn-amap" style="padding:5px 9px;font-size:12px;" href="${amapUrl(s.zh)}" target="_blank" rel="noopener">Amap ↗</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll("#gallery-filters .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#gallery-filters .chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        activeGalleryDay = c.dataset.day;
+        renderGallery();
+      });
+    });
+    gallerySearchEl.addEventListener("input", renderGallery);
+    renderGallery();
 
     // Render Food & Search
     let activeArea = "all";
@@ -1287,7 +2210,7 @@
     renderFood();
 
     // Render Checklist (with localStorage)
-    const STORAGE_KEY = "tq_trip_checklist_2027_v1";
+    const STORAGE_KEY = "tq_trip_checklist_2027_v2";
     let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const checkItemsEl = document.getElementById("checklist-items");
     const checkStatusEl = document.getElementById("checklist-status");
@@ -1325,40 +2248,96 @@
         <div class="item-zh">${h.zh}</div>
         <div class="item-note" style="color:var(--ink-muted);font-size:13px;">${h.note}</div>
         <div class="btn-row">
-          <a class="btn-trip" href="${h.trip}" target="_blank" rel="noopener">🏨 Xem trên Trip.com</a>
-          <a class="btn-amap" href="${amapUrl(h.zh)}" target="_blank" rel="noopener">📍 Mở Amap</a>
+          <a class="btn-trip" href="${h.trip}" target="_blank" rel="noopener">🏨 Xem trên Trip.com ↗</a>
+          <a class="btn-amap" href="${amapUrl(h.zh)}" target="_blank" rel="noopener">📍 Tìm trên Amap ↗</a>
           <button class="btn-copy" onclick="copyText('${h.zh.replace(/'/g, "\\'")}')">📋 Copy địa chỉ</button>
         </div>
       </div>
     `).join("");
 
-    // Render Phrases & Modal
+    // Render Phrases with Audio & Category Filter
+    let activePhraseCat = "all";
+    const phrasesListEl = document.getElementById("phrases-list");
+    const phraseSearchEl = document.getElementById("phrase-search");
     const modal = document.getElementById("phrase-modal");
     const modalVi = document.getElementById("modal-vi");
     const modalZh = document.getElementById("modal-zh");
+    const modalPinyin = document.getElementById("modal-pinyin");
+    const modalSpeak = document.getElementById("modal-speak");
     let currentModalZh = "";
 
-    document.getElementById("phrases-list").innerHTML = PHRASES.map((p, i) => `
-      <div class="item-row">
-        <div class="item-title">${p.vi}</div>
-        <div class="item-zh" style="font-size:16px;color:var(--ink);margin-top:4px;">${p.zh}</div>
-        <div class="btn-row">
-          <button class="btn-show" onclick="openPhraseModal(${i})">🔍 Phóng to cho nhân viên xem</button>
-          <button class="btn-copy" onclick="copyText('${p.zh.replace(/'/g, "\\'")}')">📋 Copy</button>
+    const speakerSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+
+    function renderPhrases() {
+      const q = phraseSearchEl.value.trim().toLowerCase();
+      const filtered = PHRASES.map((p, idx) => ({ ...p, idx })).filter(p => {
+        const matchCat = activePhraseCat === "all" || p.cat === activePhraseCat;
+        const matchQ = !q || (p.vi + " " + p.zh + " " + p.pinyin + " " + p.cat).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        phrasesListEl.innerHTML = `<p style="color:var(--ink-muted);padding:12px 0;">Không tìm thấy câu phù hợp.</p>`;
+        return;
+      }
+
+      phrasesListEl.innerHTML = filtered.map(p => `
+        <div class="phrase-row">
+          <div class="phrase-main">
+            <span class="phrase-cat">${p.cat}</span>
+            <div class="item-title">${p.vi}</div>
+            <div class="item-zh" style="font-size:17px;color:var(--ink);margin-top:3px;">${p.zh}</div>
+            <div class="item-pinyin">${p.pinyin}</div>
+            <div class="btn-row">
+              <button class="btn-show" onclick="openPhraseModal(${p.idx})">🔍 Phóng to</button>
+              <button class="btn-copy" onclick="copyText('${p.zh.replace(/'/g, "\\'")}')">📋 Copy</button>
+            </div>
+          </div>
+          <button class="speaker-circle" title="Phát giọng tiếng Trung" aria-label="Phát âm: ${p.vi}" onclick="speakZh('${p.zh.replace(/'/g, "\\'")}', this)">
+            ${speakerSvg}
+          </button>
         </div>
-      </div>
-    `).join("");
+      `).join("");
+    }
+
+    document.querySelectorAll("#phrase-filters .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#phrase-filters .chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        activePhraseCat = c.dataset.cat;
+        renderPhrases();
+      });
+    });
+    phraseSearchEl.addEventListener("input", renderPhrases);
+    renderPhrases();
 
     window.openPhraseModal = function(i) {
       const p = PHRASES[i];
       modalVi.textContent = p.vi;
       modalZh.textContent = p.zh;
+      modalPinyin.textContent = p.pinyin;
       currentModalZh = p.zh;
       modal.classList.add("open");
     };
-    document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+    modalSpeak.addEventListener("click", () => speakZh(currentModalZh, modalSpeak));
+    document.getElementById("modal-close").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearSpeakingState();
+      modal.classList.remove("open");
+    });
     document.getElementById("modal-copy").addEventListener("click", () => copyText(currentModalZh));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Keyboard navigation for modals
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        modal.classList.remove("open");
+        spotModal.classList.remove("open");
+      } else if (spotModal.classList.contains("open")) {
+        if (e.key === "ArrowLeft" && currentSpotId > 1) openSpotModal(currentSpotId - 1);
+        if (e.key === "ArrowRight" && currentSpotId < PHOTO_SPOTS.length) openSpotModal(currentSpotId + 1);
+      }
+    });
   </script>
 </body>
 </html>
