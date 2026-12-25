@@ -2,14 +2,9 @@
   "entities": {
     "MemberChecklist": {
       "title": "MemberChecklist",
-      "description": "Shared real-time packing checklist for one of the 6 trip members (Thanh, Nghĩa, Trung, Trang, Huy, Huyền).",
+      "description": "Server-managed real-time packing checklist for one of the 6 trip members (Thanh, Nghĩa, Trung, Trang, Huy, Huyền).",
       "type": "object",
       "properties": {
-        "ownerId": {
-          "type": "string",
-          "description": "Immutable Firebase Auth UID of the member who claimed this checklist.",
-          "maxLength": 128
-        },
         "memberName": {
           "type": "string",
           "description": "Canonical display name of the group member.",
@@ -23,63 +18,48 @@
           "type": "array",
           "description": "List of custom packing items added for this member (max 30 items, each with id and text)."
         },
-        "updatedByUid": {
-          "type": "string",
-          "description": "Firebase Auth UID of the member who last updated this checklist.",
-          "maxLength": 128
-        },
         "updatedByName": {
           "type": "string",
           "description": "Short display label of who last updated this checklist.",
-          "maxLength": 80
+          "maxLength": 40
         },
         "updatedAt": {
           "type": "string",
           "description": "Server timestamp of the last update."
         }
       },
-      "required": ["ownerId", "memberName", "checked", "customItems", "updatedByUid", "updatedByName", "updatedAt"]
+      "required": ["memberName", "checked", "customItems", "updatedByName", "updatedAt"]
     },
     "GroupChecklist": {
       "title": "GroupChecklist",
-      "description": "Shared 9-item ticket, flight, train, and transport confirmation checklist for the whole 6-person group.",
+      "description": "Server-managed 9-item ticket, flight, train, and transport confirmation checklist for the whole 6-person group.",
       "type": "object",
       "properties": {
-        "ownerId": {
-          "type": "string",
-          "description": "Immutable Firebase Auth UID of the organizer who created the group checklist.",
-          "maxLength": 128
-        },
         "checked": {
           "type": "object",
-          "description": "Map of checklist item index string (0..8) to boolean checked state (max 20 entries)."
-        },
-        "updatedByUid": {
-          "type": "string",
-          "description": "Firebase Auth UID of the member who last updated the group checklist.",
-          "maxLength": 128
+          "description": "Map of checklist item index string (0..8) to boolean checked state."
         },
         "updatedByName": {
           "type": "string",
           "description": "Short display label of who last updated this checklist.",
-          "maxLength": 80
+          "maxLength": 40
         },
         "updatedAt": {
           "type": "string",
           "description": "Server timestamp of the last update."
         }
       },
-      "required": ["ownerId", "checked", "updatedByUid", "updatedByName", "updatedAt"]
+      "required": ["checked", "updatedByName", "updatedAt"]
     }
   },
   "firestore": {
     "/memberChecklists/{memberId}": {
       "schema": "MemberChecklist",
-      "description": "Real-time shared personal packing checklist documents keyed by memberId (thanh, nghia, trung, trang, huy, huyen)."
+      "description": "Real-time shared personal packing checklist documents keyed by memberId (thanh, nghia, trung, trang, huy, huyen). Writes are server-only via Admin SDK."
     },
     "/groupChecklists/{docId}": {
       "schema": "GroupChecklist",
-      "description": "Real-time shared group ticket and transport checklist document (docId: tickets)."
+      "description": "Real-time shared group ticket and transport checklist document (docId: tickets). Writes are server-only via Admin SDK."
     }
   }
 }

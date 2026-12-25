@@ -1448,11 +1448,10 @@
           <div class="sync-bar" id="pack-sync-bar">
             <div>
               <div class="sync-status"><span class="sync-dot pending" id="pack-sync-dot"></span><span id="pack-sync-label">Đang kết nối đồng bộ trực tiếp...</span></div>
-              <div class="sync-meta" id="pack-auth-meta">Ai mở web cũng xem được • Đăng nhập Google 1 lần để tích &amp; lưu chung</div>
+              <div class="sync-meta" id="pack-auth-meta">Không cần đăng nhập • Chọn tên rồi tích trực tiếp, 5 người còn lại thấy ngay</div>
             </div>
-            <button type="button" class="btn-amap" id="pack-auth-btn" style="min-height:36px;padding:6px 11px;">🔐 Đăng nhập Google</button>
+            <button type="button" class="btn-amap" id="pack-refresh-btn" style="min-height:36px;padding:6px 11px;">🔄 Làm mới</button>
           </div>
-          <div class="sync-fallback" id="pack-auth-fallback" role="alert"></div>
 
           <div class="member-grid" id="member-grid"></div>
 
@@ -1478,7 +1477,7 @@
           </form>
 
           <div class="alert-box">
-            <strong>Đồng bộ chung cho cả 6 người:</strong> Khi <strong>Thanh</strong> tích đồ xong, 5 thành viên còn lại mở link web sẽ thấy tiến độ của Thanh cập nhật ngay theo thời gian thực. Bấm <strong>Copy tiến độ gửi Zalo</strong> bất cứ lúc nào nếu muốn tóm tắt gửi vào nhóm chat.
+            <strong>Đồng bộ chung cho cả 6 người:</strong> Không cần đăng nhập! Khi <strong>Thanh</strong> tích đồ xong, 5 thành viên còn lại mở link web sẽ thấy tiến độ của Thanh cập nhật ngay theo thời gian thực. Bấm <strong>Copy tiến độ gửi Zalo</strong> bất cứ lúc nào nếu muốn tóm tắt gửi vào nhóm chat.
           </div>
         </div>
       </div>
@@ -1487,13 +1486,13 @@
       <div id="sub-tickets" class="sub-panel">
         <div class="card">
           <h2 class="section-title">Vé và xe cần kiểm tra (Checklist đoàn)</h2>
-          <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu sau khi nhận vé hoặc chốt xe với tài xế — <strong>tự động đồng bộ chung cho cả đoàn</strong>.</p>
+          <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu sau khi nhận vé hoặc chốt xe với tài xế — <strong>tự động đồng bộ chung cho cả đoàn, không cần đăng nhập</strong>.</p>
           <div class="sync-bar">
             <div>
               <div class="sync-status"><span class="sync-dot pending" id="ticket-sync-dot"></span><span id="ticket-sync-label">Đang kết nối đồng bộ trực tiếp...</span></div>
               <div class="sync-meta" id="ticket-updated-meta">Chưa có cập nhật nào</div>
             </div>
-            <button type="button" class="btn-amap" id="ticket-auth-btn" style="min-height:36px;padding:6px 11px;">🔐 Đăng nhập Google</button>
+            <button type="button" class="btn-amap" id="ticket-refresh-btn" style="min-height:36px;padding:6px 11px;">🔄 Làm mới</button>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div id="checklist-status" style="font-size:13.5px;font-weight:700;color:var(--pine);"></div>
@@ -3021,19 +3020,16 @@
     }
     prepSubTabs.forEach(t => t.addEventListener("click", () => switchPrepSub(t.dataset.sub)));
 
-    // 6-MEMBER PERSONAL PACKING CHECKLIST + GROUP TICKETS (REAL-TIME CLOUD SYNC)
+    // 6-MEMBER PERSONAL PACKING CHECKLIST + GROUP TICKETS (NO-LOGIN REAL-TIME SYNC)
     const ACTIVE_MEMBER_KEY = "tq_trip_active_member_2027_v1";
     let packData = {};
-    let ticketDoc = { ownerId: "", checked: {}, updatedByName: "", updatedAt: null };
+    let ticketDoc = { checked: {}, updatedByName: "", updatedAt: null };
     let activeMember = localStorage.getItem(ACTIVE_MEMBER_KEY) || MEMBERS[0];
     if (!MEMBERS.includes(activeMember)) activeMember = MEMBERS[0];
-    let currentAuthUser = null;
-    let packSyncReady = false;
-    let ticketSyncReady = false;
 
     function ensureMemberState(name) {
       if (!packData[name]) {
-        packData[name] = { ownerId: "", checked: {}, custom: [], updatedByName: "", updatedAt: null };
+        packData[name] = { checked: {}, custom: [], updatedByName: "", updatedAt: null };
       }
       if (!packData[name].checked || typeof packData[name].checked !== "object") packData[name].checked = {};
       if (!Array.isArray(packData[name].custom)) packData[name].custom = [];
@@ -3041,15 +3037,22 @@
     }
 
     function formatUpdatedMeta(docObj) {
-      if (!docObj || !docObj.updatedByName) return "Chưa có ai cập nhật";
-      let timeStr = "";
-      if (docObj.updatedAt && typeof docObj.updatedAt.toDate === "function") {
-        const dt = docObj.updatedAt.toDate();
-        timeStr = " • " + new Intl.DateTimeFormat("vi-VN", {
-          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
-        }).format(dt);
+      if (!docObj || !docObj.updatedByName) return "Chưa có cập nhật nào";
+      let dt = null;
+      if (docObj.updatedAt) {
+        if (typeof docObj.updatedAt.toDate === "function") {
+          dt = docObj.updatedAt.toDate();
+        } else {
+          const parsed = new Date(docObj.updatedAt);
+          if (!Number.isNaN(parsed.getTime())) dt = parsed;
+        }
       }
-      return `Cập nhật gần nhất bởi ${docObj.updatedByName}${timeStr}`;
+      const timeStr = dt
+        ? " • " + new Intl.DateTimeFormat("vi-VN", {
+            day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
+          }).format(dt)
+        : "";
+      return `Cập nhật gần nhất: ${docObj.updatedByName}${timeStr}`;
     }
 
     function getMemberProgress(name) {
@@ -3070,9 +3073,7 @@
     const quickPackStatEl = document.getElementById("quick-pack-stat");
     const packSyncDotEl = document.getElementById("pack-sync-dot");
     const packSyncLabelEl = document.getElementById("pack-sync-label");
-    const packAuthMetaEl = document.getElementById("pack-auth-meta");
-    const packAuthBtnEl = document.getElementById("pack-auth-btn");
-    const packAuthFallbackEl = document.getElementById("pack-auth-fallback");
+    const packRefreshBtnEl = document.getElementById("pack-refresh-btn");
 
     const checkItemsEl = document.getElementById("checklist-items");
     const checkStatusEl = document.getElementById("checklist-status");
@@ -3080,87 +3081,95 @@
     const ticketSyncDotEl = document.getElementById("ticket-sync-dot");
     const ticketSyncLabelEl = document.getElementById("ticket-sync-label");
     const ticketUpdatedMetaEl = document.getElementById("ticket-updated-meta");
-    const ticketAuthBtnEl = document.getElementById("ticket-auth-btn");
+    const ticketRefreshBtnEl = document.getElementById("ticket-refresh-btn");
 
-    function showAuthFallback(standaloneUrl, code) {
-      if (!packAuthFallbackEl) return;
-      const hint = code === "auth/unauthorized-domain"
-        ? "Tên miền đang khởi tạo xác thực (thử tải lại sau vài giây) hoặc mở trực tiếp trình duyệt:"
-        : "Trình duyệt đang chặn cửa sổ đăng nhập Google. Bấm mở trực tiếp trên trình duyệt để đăng nhập:";
-      packAuthFallbackEl.innerHTML = `${hint} <a href="${standaloneUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--pine);text-decoration:underline;">Mở trên trình duyệt để đăng nhập (Open in Browser to Sign In) ↗</a>`;
-      packAuthFallbackEl.classList.add("open");
-    }
-
-    function updateAuthUI() {
-      const label = currentAuthUser
-        ? `Đăng xuất (${(currentAuthUser.displayName || currentAuthUser.email || "Google").split(" ")[0]})`
-        : "🔐 Đăng nhập Google";
-      if (packAuthBtnEl) packAuthBtnEl.textContent = label;
-      if (ticketAuthBtnEl) ticketAuthBtnEl.textContent = label;
-      if (packAuthMetaEl) {
-        packAuthMetaEl.textContent = currentAuthUser
-          ? `Đã đăng nhập: ${currentAuthUser.displayName || currentAuthUser.email} • Mọi thay đổi tự động lưu chung cho cả 6 người`
-          : "Ai mở web cũng xem được • Bấm tích hoặc đăng nhập Google 1 lần để lưu chung";
-      }
-      if (currentAuthUser && packAuthFallbackEl) {
-        packAuthFallbackEl.classList.remove("open");
-      }
-    }
-
-    async function handleAuthButtonClick() {
-      if (!window.TripCloudSync) return;
-      if (currentAuthUser) {
-        await window.TripCloudSync.signOutUser();
-        showToast("Đã đăng xuất tài khoản Google");
-      } else {
-        try {
-          await window.TripCloudSync.signIn(showAuthFallback);
-          showToast("Đăng nhập thành công — giờ bạn có thể tích & đồng bộ trực tiếp!");
-        } catch (err) {
-          showToast("Chưa hoàn tất đăng nhập Google.");
+    function applyMemberDocs(docsById) {
+      MEMBER_PROFILES.forEach((m) => {
+        const d = docsById[m.id];
+        if (d) {
+          packData[m.name] = {
+            checked: d.checked && typeof d.checked === "object" ? d.checked : {},
+            custom: Array.isArray(d.customItems) ? d.customItems : [],
+            updatedByName: d.updatedByName || "",
+            updatedAt: d.updatedAt || null,
+          };
+        } else {
+          packData[m.name] = { checked: {}, custom: [], updatedByName: "", updatedAt: null };
         }
+      });
+      if (packSyncDotEl) packSyncDotEl.className = "sync-dot";
+      if (packSyncLabelEl) packSyncLabelEl.textContent = "Đang đồng bộ trực tiếp giữa cả 6 thành viên";
+      renderPacking();
+    }
+
+    function applyTicketDoc(docData) {
+      ticketDoc = docData
+        ? {
+            checked: docData.checked && typeof docData.checked === "object" ? docData.checked : {},
+            updatedByName: docData.updatedByName || "",
+            updatedAt: docData.updatedAt || null,
+          }
+        : { checked: {}, updatedByName: "", updatedAt: null };
+      if (ticketSyncDotEl) ticketSyncDotEl.className = "sync-dot";
+      if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Đang đồng bộ trực tiếp cho cả đoàn";
+      renderChecklist();
+    }
+
+    async function handleManualRefresh() {
+      if (!window.TripCloudSync) return;
+      try {
+        const data = await window.TripCloudSync.refreshAll();
+        if (data && data.members) applyMemberDocs(data.members);
+        if (data && data.tickets) applyTicketDoc(data.tickets);
+        showToast("Đã cập nhật dữ liệu mới nhất!");
+      } catch {
+        showToast("Không kết nối được máy chủ, thử lại sau nhé.");
       }
     }
-    packAuthBtnEl?.addEventListener("click", handleAuthButtonClick);
-    ticketAuthBtnEl?.addEventListener("click", handleAuthButtonClick);
+    packRefreshBtnEl?.addEventListener("click", handleManualRefresh);
+    ticketRefreshBtnEl?.addEventListener("click", handleManualRefresh);
 
     async function persistMemberState(name, nextChecked, nextCustom) {
       if (!window.TripCloudSync) return false;
       const memberId = MEMBER_ID_BY_NAME[name];
       if (!memberId) return false;
-      const st = ensureMemberState(name);
+      const prev = ensureMemberState(name);
+      const prevSnap = { checked: { ...prev.checked }, custom: [...prev.custom], updatedByName: prev.updatedByName, updatedAt: prev.updatedAt };
+      // Optimistic update for instant 1-tap feel
+      packData[name] = {
+        checked: nextChecked,
+        custom: nextCustom,
+        updatedByName: name,
+        updatedAt: new Date().toISOString(),
+      };
+      renderPacking();
       try {
-        const ok = await window.TripCloudSync.saveMemberChecklist(
-          memberId,
-          name,
-          nextChecked,
-          nextCustom,
-          st.ownerId || "",
-          showAuthFallback
-        );
-        return ok;
+        await window.TripCloudSync.saveMemberChecklist(memberId, name, nextChecked, nextCustom, name);
+        return true;
       } catch (err) {
-        const msg = err && err.message ? err.message : "";
-        if (msg.includes("permission") || msg.includes("insufficient")) {
-          showToast(`Danh sách của ${name} chỉ chủ sở hữu (${name}) hoặc trưởng nhóm mới chỉnh được!`);
-        } else {
-          showToast("Cần đăng nhập Google để lưu và đồng bộ cho cả nhóm!");
-        }
+        packData[name] = prevSnap;
+        renderPacking();
+        showToast("Lưu không thành công — kiểm tra lại kết nối mạng nhé!");
         return false;
       }
     }
 
     async function persistTicketState(nextChecked) {
       if (!window.TripCloudSync) return false;
+      const prevSnap = { checked: { ...ticketDoc.checked }, updatedByName: ticketDoc.updatedByName, updatedAt: ticketDoc.updatedAt };
+      ticketDoc = {
+        checked: nextChecked,
+        updatedByName: activeMember || "Thành viên đoàn",
+        updatedAt: new Date().toISOString(),
+      };
+      renderChecklist();
       try {
-        return await window.TripCloudSync.saveTicketChecklist(nextChecked, ticketDoc.ownerId || "", showAuthFallback);
+        await window.TripCloudSync.saveTicketChecklist(nextChecked, activeMember || "Thành viên đoàn");
+        return true;
       } catch (err) {
-        const msg = err && err.message ? err.message : "";
-        if (msg.includes("permission") || msg.includes("insufficient")) {
-          showToast("Chỉ trưởng nhóm hoặc người tạo mới chỉnh được checklist vé & xe!");
-        } else {
-          showToast("Cần đăng nhập Google để lưu checklist vé & xe cho cả đoàn!");
-        }
+        ticketDoc = prevSnap;
+        renderChecklist();
+        showToast("Lưu không thành công — kiểm tra lại kết nối mạng nhé!");
         return false;
       }
     }
@@ -3337,58 +3346,21 @@
     });
     renderChecklist();
 
-    // Attach Real-time Listeners via TripCloudSync
+    // Attach Real-time Listeners via TripCloudSync (no sign-in required)
     if (window.TripCloudSync) {
-      window.TripCloudSync.onAuthChange((user) => {
-        currentAuthUser = user || null;
-        updateAuthUI();
-      });
-
       window.TripCloudSync.subscribeMemberChecklists(
-        (docsById) => {
-          MEMBER_PROFILES.forEach((m) => {
-            const d = docsById[m.id];
-            if (d) {
-              packData[m.name] = {
-                ownerId: d.ownerId || "",
-                checked: d.checked && typeof d.checked === "object" ? d.checked : {},
-                custom: Array.isArray(d.customItems) ? d.customItems : [],
-                updatedByName: d.updatedByName || "",
-                updatedAt: d.updatedAt || null,
-              };
-            } else {
-              packData[m.name] = { ownerId: "", checked: {}, custom: [], updatedByName: "", updatedAt: null };
-            }
-          });
-          packSyncReady = true;
-          if (packSyncDotEl) packSyncDotEl.className = "sync-dot";
-          if (packSyncLabelEl) packSyncLabelEl.textContent = "Đang đồng bộ trực tiếp giữa cả 6 thành viên";
-          renderPacking();
-        },
+        (docsById) => applyMemberDocs(docsById),
         () => {
           if (packSyncDotEl) packSyncDotEl.className = "sync-dot error";
-          if (packSyncLabelEl) packSyncLabelEl.textContent = "Tạm mất kết nối đồng bộ — thử tải lại trang";
+          if (packSyncLabelEl) packSyncLabelEl.textContent = "Đang dùng chế độ đồng bộ dự phòng — bấm Làm mới nếu cần";
         }
       );
 
       window.TripCloudSync.subscribeTicketChecklist(
-        (docData) => {
-          ticketDoc = docData
-            ? {
-                ownerId: docData.ownerId || "",
-                checked: docData.checked && typeof docData.checked === "object" ? docData.checked : {},
-                updatedByName: docData.updatedByName || "",
-                updatedAt: docData.updatedAt || null,
-              }
-            : { ownerId: "", checked: {}, updatedByName: "", updatedAt: null };
-          ticketSyncReady = true;
-          if (ticketSyncDotEl) ticketSyncDotEl.className = "sync-dot";
-          if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Đang đồng bộ trực tiếp cho cả đoàn";
-          renderChecklist();
-        },
+        (docData) => applyTicketDoc(docData),
         () => {
           if (ticketSyncDotEl) ticketSyncDotEl.className = "sync-dot error";
-          if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Tạm mất kết nối đồng bộ — thử tải lại trang";
+          if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Đang dùng chế độ đồng bộ dự phòng — bấm Làm mới nếu cần";
         }
       );
     }
