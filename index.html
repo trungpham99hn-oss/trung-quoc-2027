@@ -1264,7 +1264,7 @@
         <button class="quick-card clickable" id="quick-fx">
           <div>
             <div class="qc-label">Đổi nhanh tiền tệ</div>
-            <div class="qc-val">100 CNY ≈ 360k đ</div>
+            <div class="qc-val" id="quick-fx-val">100 CNY ≈ 395k đ</div>
           </div>
           <span style="font-size:22px;">💱</span>
         </button>
@@ -1554,13 +1554,22 @@
           <button type="button" class="chip fx-preset" data-val="960">960 ¥</button>
         </div>
         <div style="margin-top:12px;font-size:12.5px;color:var(--ink-muted);font-weight:600;">Thành tiền Việt Nam đồng (ước tính):</div>
-        <div class="fx-result" id="fx-vnd-out">360.000 ₫</div>
-        <div style="font-size:12px;color:var(--pine);margin-top:4px;" id="fx-per-person">Chia đều 6 người: 60.000 ₫ / người</div>
+        <div class="fx-result" id="fx-vnd-out">395.000 ₫</div>
+        <div style="font-size:12px;color:var(--pine);margin-top:4px;" id="fx-per-person">Chia đều 6 người: 65.833 ₫ / người</div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;flex-wrap:wrap;">
         <label for="fx-rate" style="font-weight:600;color:var(--ink-muted);">Tỷ giá 1 CNY (VND):</label>
-        <input type="number" inputmode="numeric" id="fx-rate" value="3600" style="width:120px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-family:inherit;font-weight:700;" />
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="number" inputmode="numeric" id="fx-rate" value="3950" style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-family:inherit;font-weight:700;" />
+          <button type="button" class="btn-amap" id="fx-live-btn" style="padding:7px 10px;min-height:36px;">🔄 Tỷ giá live</button>
+        </div>
       </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="chip fx-rate-preset" data-rate="3890" style="padding:5px 10px;min-height:32px;font-size:11.5px;">Liên NH ~3.890</button>
+        <button type="button" class="chip fx-rate-preset" data-rate="3950" style="padding:5px 10px;min-height:32px;font-size:11.5px;">VCB bán ~3.950</button>
+        <button type="button" class="chip fx-rate-preset" data-rate="4050" style="padding:5px 10px;min-height:32px;font-size:11.5px;">Thẻ/Alipay ~4.050</button>
+      </div>
+      <div id="fx-note" style="font-size:11.5px;color:var(--ink-muted);margin-top:8px;">Mặc định 3.950 ₫/tệ (theo tỷ giá bán ra VCB 25/12/2026 ≈ 3.947 ₫).</div>
     </div>
   </div>
 
@@ -2448,27 +2457,65 @@
     document.getElementById("quick-phrases")?.addEventListener("click", () => switchTab("phrases"));
 
     // Currency Converter Modal
+    const FX_DEFAULT_RATE = 3950;
+    const FX_RATE_KEY = "tq_fx_rate_2027_v2";
     const fxModal = document.getElementById("fx-modal");
     const fxCny = document.getElementById("fx-cny");
     const fxRate = document.getElementById("fx-rate");
     const fxOut = document.getElementById("fx-vnd-out");
     const fxPerPerson = document.getElementById("fx-per-person");
-    const savedRate = localStorage.getItem("tq_fx_rate_2027");
-    if (savedRate) fxRate.value = savedRate;
+    const fxNote = document.getElementById("fx-note");
+    const quickFxVal = document.getElementById("quick-fx-val");
+    const savedRate = localStorage.getItem(FX_RATE_KEY);
+    fxRate.value = savedRate || String(FX_DEFAULT_RATE);
 
     function calcFx() {
       const cny = parseFloat(fxCny.value) || 0;
-      const rate = parseFloat(fxRate.value) || 3600;
-      localStorage.setItem("tq_fx_rate_2027", String(rate));
+      const rate = parseFloat(fxRate.value) || FX_DEFAULT_RATE;
+      localStorage.setItem(FX_RATE_KEY, String(rate));
       const vnd = Math.round(cny * rate);
       const per6 = Math.round(vnd / 6);
       fxOut.textContent = vnd.toLocaleString("vi-VN") + " ₫";
       fxPerPerson.textContent = `Chia đều 6 người: ${per6.toLocaleString("vi-VN")} ₫ / người`;
+      if (quickFxVal) {
+        quickFxVal.textContent = `100 CNY ≈ ${Math.round(rate * 100 / 1000).toLocaleString("vi-VN")}k đ`;
+      }
     }
+    calcFx();
     fxCny.addEventListener("input", calcFx);
     fxRate.addEventListener("input", calcFx);
     document.querySelectorAll(".fx-preset").forEach(btn => {
       btn.addEventListener("click", () => { fxCny.value = btn.dataset.val; calcFx(); });
+    });
+    document.querySelectorAll(".fx-rate-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fxRate.value = btn.dataset.rate;
+        calcFx();
+        showToast(`Đã đặt tỷ giá ${Number(btn.dataset.rate).toLocaleString("vi-VN")} ₫/tệ`);
+      });
+    });
+    document.getElementById("fx-live-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("fx-live-btn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang lấy...";
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/CNY");
+        const data = await res.json();
+        if (data && data.rates && data.rates.VND) {
+          const live = Math.round(data.rates.VND);
+          fxRate.value = String(live);
+          calcFx();
+          if (fxNote) fxNote.textContent = `Tỷ giá thị trường trực tuyến: 1 CNY ≈ ${live.toLocaleString("vi-VN")} ₫ (mua tiền mặt/thẻ thường cao hơn ~1–3%).`;
+          showToast(`Đã cập nhật tỷ giá live: ${live.toLocaleString("vi-VN")} ₫/tệ`);
+        } else {
+          showToast("Không đọc được dữ liệu tỷ giá, giữ nguyên mức hiện tại.");
+        }
+      } catch (err) {
+        showToast("Không kết nối được mạng — bạn có thể nhập tay tỷ giá thực tế.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Tỷ giá live";
+      }
     });
     const openFx = () => { calcFx(); fxModal.classList.add("open"); };
     document.getElementById("open-fx-btn").addEventListener("click", openFx);
