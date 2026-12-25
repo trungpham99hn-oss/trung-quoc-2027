@@ -1372,7 +1372,7 @@
           <div class="rm-step"><span class="rm-badge">04/01</span><span>Ga Mậu Huyện → Tàu K6131 → <strong>Tùng Phan</strong> → <strong>Cửu Trại Câu</strong></span></div>
           <div class="rm-step"><span class="rm-badge">05/01</span><span>Tham quan trọn ngày trong <strong>Cửu Trại Câu</strong></span></div>
           <div class="rm-step"><span class="rm-badge">06–07/01</span><span>Tàu K6144 → <strong>Thành Đô</strong> (Phố cổ, Biến diện, Panda Base)</span></div>
-          <div class="rm-step"><span class="rm-badge">08–10/01</span><span>Bay TV9901 (CTU → SZX) → <strong>Thâm Quyến</strong> → Về Hà Nội</span></div>
+          <div class="rm-step"><span class="rm-badge">08–10/01</span><span>Bay TV9901 (CTU → SZX) → <strong>Hậu Nhai (làm việc)</strong> → <strong>Thâm Quyến</strong> → Về Hà Nội</span></div>
         </div>
         <div class="btn-row">
           <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
@@ -2129,14 +2129,14 @@
         id: 6,
         date: "08/01",
         weekday: "Thứ sáu",
-        shortCity: "Thâm Quyến",
+        shortCity: "Đông Quản & TQ",
         thumb: spotImg(35, 1),
-        route: "Thành Đô → Thâm Quyến",
-        summary: "TV9901 • 08:30–11:05 (Song Lưu T2 → Bảo An T3) / Phúc Điền",
+        route: "Thành Đô → Hậu Nhai (Làm việc) → Thâm Quyến",
+        summary: "TV9901 (08:30–11:05) • Sân bay đi thẳng Royaux1 IFEC Hậu Nhai → Chiều về Four Points & chơi tối",
         hotelIdx: 4,
         hotelLabel: "Nghỉ tại Four Points by Sheraton Shenzhen Futian CBD",
         spotIds: [35, 36],
-        alert: "Theo gói vé đã chọn, mỗi người có 1 kiện xách tay 7 kg và ký gửi 20 kg. Đặt xe đủ chỗ cho 6 khách và 6 vali. Chiều ưu tiên công việc, không mặc định có trình diễn ánh sáng ở Civic Center.",
+        alert: "Theo gói vé TV9901, mỗi người có 7 kg xách tay và 20 kg ký gửi. Từ sân bay Bảo An T3 (SZX) đi thẳng lên Hậu Nhai, Đông Quản (~45–60 phút) trước khi về Phúc Điền sẽ cực thuận đường — nhớ đặt xe đủ chỗ cho 6 khách + 6 vali đi cùng theo chặng SZX → IFEC Hậu Nhai → Four Points.",
         sections: [
           {
             title: "Sáng • Song Lưu → Bảo An (TV9901)",
@@ -2152,34 +2152,42 @@
               { time: "07:30–08:00", text: "Ăn sáng gần cửa ra máy bay nếu còn giờ." },
               { time: "08:00", text: "Có mặt tại cửa theo giờ ghi trên thẻ lên máy bay." },
               { time: "08:30–11:05", text: "Tibet Airlines TV9901 bay thẳng CTU → SZX." },
-              { time: "11:05–11:45", text: "Hạ cánh Bảo An T3, nhận hành lý và đón xe." },
-              { time: "11:45–12:45", text: "Xe về Four Points by Sheraton Shenzhen Futian CBD." },
-              { time: "12:45–14:00", text: "Gửi vali nếu chưa có phòng, ăn trưa gần nơi hẹn." }
+              { time: "11:05–11:45", text: "Hạ cánh Bảo An T3, nhận đủ 6 vali và gặp tài xế đón xe." }
             ]
           },
           {
-            title: "Chiều & tối • Phúc Điền",
+            title: "Trưa & Chiều • Làm việc tại Royaux1 Home Furnishings (IFEC Hậu Nhai)",
+            items: [
+              { time: "11:45–12:45", text: "Xe chở cả nhóm và hành lý đi thẳng từ sân bay Bảo An tới thị trấn Hậu Nhai (Houjie), Đông Quản (~45–60 phút)." },
+              { time: "12:45–13:30", text: "Ăn trưa nhanh ngay khu vực IFEC / Đại lộ Nội thất Hậu Nhai." },
+              { time: "13:30–16:30", text: "Làm việc tại Royaux1 Home Furnishings — Các gian hàng MD12-13, Phố Boutique, Trung tâm Triển lãm Nội thất Quốc tế (IFEC), Đại lộ Nội thất, thị trấn Hậu Nhai, Đông Quản, Quảng Đông." },
+              { time: "16:30–17:45", text: "Xong việc, lên xe quay về trung tâm Phúc Điền, Thâm Quyến (~60–75 phút giờ tan tầm)." },
+              { time: "17:45–18:30", text: "Nhận phòng tại Four Points by Sheraton Shenzhen Futian CBD, cất vali và nghỉ ngơi vệ sinh cá nhân." }
+            ]
+          },
+          {
+            title: "Tối • Ăn tối & Đi chơi tại Phúc Điền",
             spotIds: [35, 36],
             items: [
-              { time: "14:00–16:00", text: "Ưu tiên công việc và lịch hẹn của nhóm." },
-              { time: "16:30", text: "Nếu xong sớm và trời quang, lên Ping An Free Sky." },
-              { time: "18:30", text: "Ăn tối tại Phúc Điền." },
-              { time: "19:30", text: "Nếu thuận tiện, dạo quanh Civic Center." },
-              { time: "Buổi tối", text: "Về Four Points by Sheraton Shenzhen Futian CBD." }
+              { time: "18:30–19:30", text: "Ăn tối tại khu Phúc Điền hoặc COCO Park ngay gần khách sạn." },
+              { time: "19:30–21:00", text: "Đi chơi tối: nếu còn sớm và trời quang thì lên đài quan sát Ping An Free Sky (nếu muộn/mệt chuyển sang phương án B ngày 09/01), dạo quảng trường Civic Center ngắm phố đêm." },
+              { time: "Sau 21:00", text: "Về Four Points by Sheraton Shenzhen Futian CBD nghỉ ngơi." }
             ]
           }
         ],
         bonusSpots: [
-          { name: "COCO Park Phúc Điền", zh: "深圳福田星河COCO Park", note: "Trung tâm thương mại & phố ẩm thực sôi động ngay sát khách sạn Four Points (chỉ 1–2 trạm metro / đi bộ ngắn). Rất tiện ăn tối, uống trà sữa Heytea/Chagee sau giờ làm việc." }
+          { name: "COCO Park Phúc Điền", zh: "深圳福田星河COCO Park", note: "Trung tâm thương mại & phố ẩm thực sôi động ngay sát khách sạn Four Points (chỉ 1–2 trạm metro / đi bộ ngắn). Rất tiện ăn tối, uống trà sữa Heytea/Chagee sau khi xong việc ở Hậu Nhai." }
         ],
         photos: [
-          { spot: "Ping An Free Sky", tip: "Ưu tiên chiều 08/01 khi đã xong việc và trời quang. Đưa máy gần kính để tránh phản xạ." },
-          { spot: "Civic Center", tip: "Ngắm đường chân trời Phúc Điền từ quảng trường. Ảnh tham khảo có cả dịp đặc biệt, không bảo đảm có show ánh sáng." }
+          { spot: "Royaux1 Home Furnishings • IFEC Hậu Nhai", tip: "Chụp gian hàng MD12-13 (Phố Boutique) và các mẫu nội thất cần trao đổi. Xin phép trước khi quay phim chi tiết trong gian hàng." },
+          { spot: "Ping An Free Sky", tip: "Nếu về khách sạn sớm và trời quang thì đi tối 08/01; nếu về muộn để dành sang phương án B chiều 09/01. Đưa máy sát kính tránh bóng phản xạ." },
+          { spot: "Civic Center", tip: "Ngắm đường chân trời Phúc Điền từ quảng trường buổi tối. Không mặc định có trình diễn ánh sáng." }
         ],
-        foodNote: "Ăn trưa gần nơi hẹn. Tối về Phúc Điền tìm cơm thịt quay 烧味饭, canh hầm 炖汤 hoặc cháo 粥 gần khách sạn.",
+        foodNote: "Trưa ăn nhanh tại khu Hậu Nhai / IFEC (gần 名家居世博园). Tối về Phúc Điền tìm cơm thịt quay 烧味饭, canh hầm 炖汤 hoặc ăn tại COCO Park gần Four Points.",
         stops: [
-          { name: "Song Lưu • CTU", zh: "成都双流国际机场T2航站楼", img: "images/transit-ctu.jpg" },
-          { name: "Bảo An • SZX", zh: "深圳宝安国际机场T3航站楼", img: "images/transit-szx.jpg" },
+          { name: "Song Lưu • CTU (T2)", zh: "成都双流国际机场T2航站楼", img: "images/transit-ctu.jpg" },
+          { name: "Bảo An • SZX (T3)", zh: "深圳宝安国际机场T3航站楼", img: "images/transit-szx.jpg" },
+          { name: "Royaux1 • IFEC Hậu Nhai, Đông Quản (Gian MD12-13, Phố Boutique)", zh: "广东省东莞市厚街镇家具大道广东现代国际展览中心名家居世博园" },
           { name: "Four Points Futian CBD", zh: "深圳福田CBD福朋喜来登酒店" },
           { name: "Ping An Free Sky", zh: "深圳平安金融中心云际观光层", spotId: 35 },
           { name: "Civic Center", zh: "深圳市民中心", spotId: 36 }
@@ -2312,7 +2320,7 @@
       "05/01 • Cửu Trại Câu • Vé mùa thấp điểm 80 tệ và xe 80 tệ mỗi người lớn. Cả nhóm 960 tệ nếu cùng giá. Mang hộ chiếu gốc.",
       "06/01 • K6144 • Đối chiếu đủ 6 vé đã xuất. Vũ Hầu Từ trước 17:00, Shufeng Yayun dự kiến 20:00.",
       "07/01 • Panda Base • Vé sáng, kiểm tra cổng và xe điện (30 tệ/người). Thảo đường buổi chiều. Có mặt ở Hong Ding Yan lúc 18:00.",
-      "08/01 • TV9901 • Xe đón 05:30 đi Song Lưu T2. Theo gói đã chọn, 7 kg xách tay và 20 kg ký gửi mỗi người.",
+      "08/01 • TV9901 • Xe đón 05:30 đi Song Lưu T2 (7 kg xách tay + 20 kg ký gửi/người). Đặt xe đủ 6 người + 6 vali đón tại Bảo An T3 đi thẳng Royaux1 IFEC Hậu Nhai (Đông Quản) rồi chiều về Four Points.",
       "09/01 • Chọn ven vịnh hoặc Ping An. Chỉ mua vé đài quan sát khi đã rõ lịch làm việc và tầm nhìn.",
       "10/01 • CZ8469 • Xe đi Bảo An T3, dự kiến có mặt trước 10:55. Soát hộ chiếu và hành lý trước khi rời khách sạn."
     ];
