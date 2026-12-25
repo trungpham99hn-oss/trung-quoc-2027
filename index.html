@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tứ Xuyên &amp; Thâm Quyến • 02–10/01/2027</title>
-  <meta name="description" content="Lịch trình du lịch Trung Quốc 9 ngày 8 đêm (02–10/01/2027) cho nhóm 6 người: Đô Giang Yển, Tất Bằng Câu, Tùng Phan, Cửu Trại Câu, Thành Đô và Thâm Quyến. Kèm 42 điểm ảnh và 26 câu giao tiếp có phát âm tiếng Trung." />
+  <meta name="description" content="Lịch trình du lịch Trung Quốc 9 ngày 8 đêm (02–10/01/2027) cho nhóm 6 người (Thanh, Nghĩa, Trung, Trang, Huy, Huyền): Đô Giang Yển, Tất Bằng Câu, Tùng Phan, Cửu Trại Câu, Thành Đô và Thâm Quyến." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C43'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%90%BC%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,6 +25,8 @@
       --amber-bg: #FEF4DF;
       --amber-border: #F2D49B;
       --amber-ink: #7A4B08;
+      --sage-bg: #EEF6F2;
+      --sage-border: #C5E0D5;
       --border: #E6E0D4;
       --shadow-sm: 0 1px 3px rgba(17, 34, 30, 0.05), 0 1px 2px rgba(17, 34, 30, 0.03);
       --shadow-md: 0 8px 24px rgba(17, 34, 30, 0.08);
@@ -41,14 +44,14 @@
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
     }
 
     /* Header */
     .hero {
       background: linear-gradient(155deg, var(--pine-deep) 0%, var(--pine) 100%);
       color: #fff;
-      padding: 24px 18px 20px;
+      padding: 20px 16px 18px;
       position: relative;
       overflow: hidden;
     }
@@ -66,20 +69,20 @@
       z-index: 1;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 18px;
+      gap: 16px;
       align-items: center;
     }
     .hero-kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.78);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      font-size: clamp(1.55rem, 4.4vw, 2.25rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -88,9 +91,9 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: rgba(255,255,255,0.92);
     }
     .meta-chip {
@@ -101,26 +104,42 @@
       font-weight: 500;
       backdrop-filter: blur(4px);
     }
+    .meta-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .meta-btn:hover { background: rgba(255,255,255,0.32); }
     .hero-covers {
       display: grid;
-      grid-template-columns: repeat(3, 76px);
+      grid-template-columns: repeat(3, 74px);
       gap: 8px;
     }
     .hero-covers img {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       object-fit: cover;
       border-radius: 12px;
       border: 2px solid rgba(255,255,255,0.28);
       box-shadow: 0 6px 16px rgba(0,0,0,0.22);
     }
 
-    /* Sticky Top Nav */
+    /* Sticky Top Nav (Desktop) */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 248, 244, 0.94);
+      background: rgba(250, 248, 244, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -142,7 +161,7 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 9px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -157,11 +176,60 @@
       box-shadow: 0 2px 8px rgba(15, 76, 67, 0.25);
     }
 
+    /* Mobile Fixed Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(17, 34, 30, 0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      padding: 7px 2px 6px;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .bnav-btn .bn-ico { font-size: 18px; line-height: 1.1; }
+    .bnav-btn .bn-lbl { font-size: 10px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .bnav-btn.active { color: var(--pine); }
+    .bnav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--pine);
+    }
+
     /* Main Container */
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 18px 14px 28px;
+      padding: 16px 14px 28px;
     }
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
@@ -203,11 +271,39 @@
     }
     .alert-box strong { font-weight: 700; }
 
-    /* Search Bar */
-    .search-box {
-      position: relative;
+    .bonus-box {
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius);
+      padding: 16px;
       margin-bottom: 14px;
     }
+
+    /* Quick Utility Strip on Overview */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.15s; text-align: left; font-family: inherit; width: 100%; }
+    .quick-card.clickable:hover { border-color: var(--pine); transform: translateY(-1px); }
+    .qc-label { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .qc-val { font-size: 15px; font-weight: 700; color: var(--pine); margin-top: 2px; }
+
+    /* Search Bar */
+    .search-box { position: relative; margin-bottom: 14px; }
     .search-input {
       width: 100%;
       padding: 11px 14px 11px 38px;
@@ -272,15 +368,15 @@
     .ov-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
     .ov-arrow { color: var(--ink-subtle); font-size: 18px; }
 
-    /* Route Map SVG Card */
+    /* Route Map SVG + Mobile Stepper */
     .route-svg-wrap {
       background: var(--surface-soft);
       border-radius: 12px;
       padding: 14px;
       border: 1px solid var(--border);
       margin-bottom: 10px;
-      overflow-x: auto;
     }
+    .route-mobile-list { display: none; }
 
     /* Day Pills */
     .day-pills {
@@ -297,11 +393,12 @@
       border: 1px solid var(--border);
       background: var(--surface);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       cursor: pointer;
       font-family: inherit;
       text-align: center;
-      min-width: 76px;
+      min-width: 80px;
+      min-height: 46px;
       transition: all 0.15s;
     }
     .day-pill .dp-date { font-size: 12.5px; font-weight: 700; color: var(--terracotta); }
@@ -323,17 +420,19 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
-    .day-nav-btns { display: flex; gap: 6px; }
+    .day-nav-btns { display: flex; gap: 8px; }
     .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 9px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-ghost:not(:disabled):hover { background: var(--surface-soft); }
@@ -344,6 +443,7 @@
       grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
       gap: 10px;
       margin-top: 10px;
+      align-items: stretch;
     }
     .spot-tile {
       border: 1px solid var(--border);
@@ -355,6 +455,8 @@
       text-align: left;
       padding: 0;
       font-family: inherit;
+      display: flex;
+      flex-direction: column;
     }
     .spot-tile:hover {
       transform: translateY(-2px);
@@ -366,6 +468,7 @@
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+      flex-shrink: 0;
     }
     .spot-tile-label {
       padding: 7px 8px;
@@ -373,13 +476,17 @@
       font-weight: 700;
       color: var(--ink);
       line-height: 1.3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .spot-tile-count {
       display: block;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--pine);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     /* Timeline Sections */
@@ -473,26 +580,29 @@
     }
     .tl-desc { font-size: 14px; color: var(--ink); }
 
-    /* Action Buttons */
+    /* Action Buttons (40px+ tap-friendly height) */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
       margin-top: 8px;
     }
-    .btn-amap, .btn-trip, .btn-copy, .btn-show, .btn-speak {
+    .btn-amap, .btn-trip, .btn-copy, .btn-show, .btn-speak, .btn-driver {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 9px;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.15s;
+      white-space: nowrap;
     }
     .btn-amap {
       background: var(--pine-soft);
@@ -518,6 +628,12 @@
       border-color: rgba(194, 81, 45, 0.2);
     }
     .btn-show:hover { background: var(--terracotta); color: #fff; }
+    .btn-driver {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+    .btn-driver:hover { background: #D97706; color: #fff; border-color: #D97706; }
     .btn-speak {
       background: #EAF6F0;
       color: #0F5C44;
@@ -636,10 +752,7 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.15s, box-shadow 0.15s;
     }
-    .gallery-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
+    .gallery-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .gallery-img-wrap {
       position: relative;
       cursor: pointer;
@@ -687,19 +800,122 @@
     .gallery-zh { font-family: 'Noto Sans SC', sans-serif; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
     .gallery-tip { font-size: 12px; color: var(--ink-muted); margin-top: 5px; flex: 1; line-height: 1.4; }
 
+    /* Sub-tabs inside Prep/Hotels Tab */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sub-tab.active {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+      box-shadow: 0 2px 8px rgba(15, 76, 67, 0.2);
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    /* 6-Member Packing Selector */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .member-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 6px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s;
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .member-btn:hover { border-color: var(--pine); background: var(--pine-soft); }
+    .member-btn .mb-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .member-btn .mb-stat { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+    .member-btn.all-done .mb-stat { color: #0F766E; }
+    .member-btn.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      box-shadow: 0 3px 10px rgba(15, 76, 67, 0.24);
+    }
+    .member-btn.active .mb-name,
+    .member-btn.active .mb-stat { color: #fff; }
+
+    .pack-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 6px 11px;
+      border-radius: 9px;
+      margin: 14px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pack-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pack-add-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .pack-add-input:focus { border-color: var(--pine); }
+    .del-custom-btn {
+      border: none;
+      background: transparent;
+      color: var(--terracotta);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: auto;
+      border-radius: 6px;
+    }
+    .del-custom-btn:hover { background: var(--terracotta-soft); }
+
     /* Checklist */
     .check-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
     .check-item:last-child { border-bottom: none; }
     .check-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       margin-top: 2px;
       accent-color: var(--pine);
       cursor: pointer;
@@ -710,7 +926,7 @@
       color: var(--ink-subtle);
     }
     .progress-bar-bg {
-      height: 8px;
+      height: 9px;
       background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
@@ -736,7 +952,8 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 8px 13px;
+      min-height: 38px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
@@ -765,13 +982,13 @@
       font-weight: 700;
       color: var(--terracotta);
       background: var(--terracotta-soft);
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
     .speaker-circle {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1px solid rgba(15, 76, 67, 0.22);
       background: var(--pine-soft);
@@ -800,13 +1017,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: #fff;
       border-radius: 20px;
-      padding: 26px 22px;
+      padding: 24px 20px;
       max-width: 540px;
       width: 100%;
       text-align: center;
@@ -817,25 +1034,56 @@
     .modal-vi { font-size: 15px; color: var(--ink-muted); margin-bottom: 10px; font-weight: 600; }
     .modal-zh {
       font-family: 'Noto Sans SC', sans-serif;
-      font-size: clamp(1.7rem, 6vw, 2.45rem);
+      font-size: clamp(1.65rem, 6vw, 2.4rem);
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.35;
+      line-height: 1.38;
       margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .modal-pinyin {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--pine);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-style: italic;
     }
 
-    /* Lightbox Gallery Modal */
+    /* Currency Converter inside Modal */
+    .fx-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .fx-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .fx-input:focus { border-color: var(--pine); outline: none; }
+    .fx-result {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-top: 6px;
+    }
+
+    /* Lightbox Gallery Modal (Compact & Mobile-friendly) */
     .lightbox-card {
       background: #fff;
       border-radius: 18px;
-      padding: 18px;
-      max-width: 680px;
+      padding: 16px;
+      max-width: 660px;
       width: 100%;
       box-shadow: 0 24px 60px rgba(0,0,0,0.4);
       max-height: 92vh;
@@ -845,39 +1093,46 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
-    .lightbox-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .lightbox-grid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 10px;
-      cursor: zoom-in;
-      border: 2px solid transparent;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .lightbox-grid img.selected { border-color: var(--terracotta); }
     .lightbox-main {
       width: 100%;
-      max-height: 360px;
+      max-height: 44vh;
       object-fit: contain;
       background: #141c1a;
       border-radius: 12px;
       margin-bottom: 10px;
       display: block;
     }
+    .lightbox-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lb-thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 0;
+      background: var(--surface-soft);
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .lb-thumb-btn.selected { border-color: var(--terracotta); }
+    .lb-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 74px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--pine-deep);
@@ -902,15 +1157,50 @@
       gap: 12px;
     }
 
-    @media (max-width: 700px) {
-      .hero-inner { grid-template-columns: 1fr; }
+    /* Guide bullets */
+    .guide-list { padding-left: 18px; margin-top: 6px; font-size: 13.5px; color: var(--ink); }
+    .guide-list li { margin-bottom: 6px; }
+
+    @media (max-width: 720px) {
+      .nav-wrap { display: none; }
+      .bottom-nav { display: block; }
+      body { padding-bottom: 86px; }
+      .hero { padding: 16px 14px 14px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 10px; }
       .hero-covers { grid-template-columns: repeat(3, 1fr); }
-      .hero-covers img { width: 100%; height: 76px; }
+      .hero-covers img { width: 100%; height: 64px; }
       .overview-item { grid-template-columns: 52px 48px 1fr auto; gap: 9px; padding: 9px 10px; }
       .ov-thumb { width: 48px; height: 48px; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
-      .lightbox-grid { grid-template-columns: repeat(3, 1fr); }
+      .member-grid { grid-template-columns: repeat(3, 1fr); }
       .card { padding: 14px; }
+      .route-svg-wrap { display: none; }
+      .route-mobile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .rm-step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      .rm-badge {
+        background: var(--pine);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .lightbox-main { max-height: 36vh; }
     }
   </style>
 </head>
@@ -924,8 +1214,8 @@
         <div class="hero-meta">
           <span class="meta-chip">9 ngày • 8 đêm</span>
           <span class="meta-chip">👥 6 người • 3 phòng</span>
-          <span class="meta-chip">📸 42 điểm ảnh</span>
-          <span class="meta-chip">🕒 Giờ TQ = VN + 1h</span>
+          <span class="meta-chip" id="hero-clocks">🕒 VN --:-- • TQ --:--</span>
+          <button class="meta-btn" id="open-fx-btn">💱 Đổi tiền CNY</button>
         </div>
       </div>
       <div class="hero-covers" aria-hidden="true">
@@ -936,23 +1226,60 @@
     </div>
   </header>
 
+  <!-- Desktop Sticky Top Nav -->
   <nav class="nav-wrap" aria-label="Điều hướng chính">
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="overview">🗺️ Tổng quan</button>
       <button class="nav-tab" data-tab="itinerary">📅 Lịch trình 9 ngày</button>
       <button class="nav-tab" data-tab="gallery">🖼️ 42 điểm ảnh</button>
-      <button class="nav-tab" data-tab="food">🍜 Ăn &amp; Chụp</button>
-      <button class="nav-tab" data-tab="hotels">🏨 Khách sạn &amp; Vé</button>
-      <button class="nav-tab" data-tab="phrases">🔊 Câu giao tiếp (26)</button>
+      <button class="nav-tab" data-tab="food">🍜 Ăn uống</button>
+      <button class="nav-tab" data-tab="prep">🎒 Hành lý &amp; Vé</button>
+      <button class="nav-tab" data-tab="phrases">🔊 Giao tiếp (26)</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Fixed Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Điều hướng di động">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" data-tab="overview"><span class="bn-ico">🗺️</span><span class="bn-lbl">Tổng quan</span></button>
+      <button class="bnav-btn" data-tab="itinerary"><span class="bn-ico">📅</span><span class="bn-lbl">Lịch trình</span></button>
+      <button class="bnav-btn" data-tab="gallery"><span class="bn-ico">🖼️</span><span class="bn-lbl">42 Ảnh</span></button>
+      <button class="bnav-btn" data-tab="food"><span class="bn-ico">🍜</span><span class="bn-lbl">Ăn uống</span></button>
+      <button class="bnav-btn" data-tab="prep"><span class="bn-ico">🎒</span><span class="bn-lbl">Hành lý</span></button>
+      <button class="bnav-btn" data-tab="phrases"><span class="bn-ico">🔊</span><span class="bn-lbl">Giao tiếp</span></button>
     </div>
   </nav>
 
   <main class="container">
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel active">
+      <div class="quick-bar">
+        <button class="quick-card clickable" id="quick-packing">
+          <div>
+            <div class="qc-label">Checklist đồ 6 thành viên</div>
+            <div class="qc-val" id="quick-pack-stat">Thanh • Nghĩa • Trung...</div>
+          </div>
+          <span style="font-size:22px;">🎒</span>
+        </button>
+        <button class="quick-card clickable" id="quick-fx">
+          <div>
+            <div class="qc-label">Đổi nhanh tiền tệ</div>
+            <div class="qc-val">100 CNY ≈ 360k đ</div>
+          </div>
+          <span style="font-size:22px;">💱</span>
+        </button>
+        <button class="quick-card clickable" id="quick-phrases">
+          <div>
+            <div class="qc-label">Loa phát âm tiếng Trung</div>
+            <div class="qc-val">26 câu thông dụng</div>
+          </div>
+          <span style="font-size:22px;">🔊</span>
+        </button>
+      </div>
+
       <div class="card">
         <h2 class="section-title">Tóm tắt 9 ngày</h2>
-        <p class="section-sub">Chạm vào từng ngày để xem chi tiết giờ giấc, hình ảnh địa điểm, góc chụp, quán ăn và link Amap.</p>
+        <p class="section-sub">Chạm vào từng ngày để xem chi tiết giờ giấc, hình ảnh địa điểm, điểm dự phòng, góc chụp và link Amap.</p>
         <div class="overview-list" id="overview-list"></div>
         <div class="alert-box">
           <strong>Lưu ý chung:</strong> Giờ địa phương, Trung Quốc nhanh hơn Việt Nam <strong>1 giờ</strong>. Giờ di chuyển là dự trù, có thể điều chỉnh theo đường mùa đông. Kiểm tra vé, tình trạng mở cửa và thời tiết trước khi đi.
@@ -961,21 +1288,43 @@
 
       <div class="card">
         <h2 class="section-title">Sơ đồ các chặng ở Tứ Xuyên (02–07/01)</h2>
-        <p class="section-sub">Vị trí tương đối giữa các điểm (nét đứt nối các mốc, không phải đường lái xe thực tế).</p>
+        <p class="section-sub">Vị trí tương đối giữa các điểm chính trong hành trình Tứ Xuyên trước khi bay sang Thâm Quyến ngày 08/01.</p>
         <div class="route-svg-wrap">
-          <svg viewBox="0 0 540 240" width="100%" height="auto" style="max-height:240px;display:block;margin:0 auto;">
-            <path d="M 355 210 L 290 175 L 185 155 L 115 110 L 250 92 L 195 45 L 250 18 L 290 175"
-                  fill="none" stroke="#0F4C43" stroke-width="2" stroke-dasharray="5 5" opacity="0.7" />
-            <g font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#172321">
-              <circle cx="250" cy="18" r="6" fill="#C2512D"/><text x="262" y="22">Cửu Trại Câu (04–06/01)</text>
-              <circle cx="195" cy="45" r="5.5" fill="#0F4C43"/><text x="115" y="49">Tùng Phan</text>
-              <circle cx="250" cy="92" r="5.5" fill="#0F4C43"/><text x="262" y="96">Ga Mậu Huyện</text>
-              <circle cx="115" cy="110" r="6" fill="#C2512D"/><text x="22" y="102">Tất Bằng Câu</text><text x="22" y="117" font-size="11" fill="#52615E">(03/01)</text>
-              <circle cx="185" cy="155" r="6" fill="#C2512D"/><text x="82" y="159">Đô Giang Yển (02/01)</text>
-              <circle cx="290" cy="175" r="6" fill="#C2512D"/><text x="302" y="179">Thành Đô (06–08/01)</text>
-              <circle cx="355" cy="210" r="5.5" fill="#0F4C43"/><text x="367" y="214">Sân bay Thiên Phủ (TFU)</text>
+          <svg viewBox="0 0 600 250" style="width:100%;height:auto;max-height:250px;display:block;margin:0 auto;" role="img" aria-label="Sơ đồ tuyến Tứ Xuyên">
+            <path d="M 410 218 L 320 180 L 210 155 L 125 108 L 265 92 L 215 48 L 285 20 L 320 180"
+                  fill="none" stroke="#0F4C43" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.65" />
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#172321">
+              <circle cx="285" cy="20" r="6.5" fill="#C2512D"/>
+              <text x="298" y="25">Cửu Trại Câu (04–06/01)</text>
+
+              <circle cx="215" cy="48" r="5.5" fill="#0F4C43"/>
+              <text x="90" y="52">Tùng Phan (04/01)</text>
+
+              <circle cx="265" cy="92" r="5.5" fill="#0F4C43"/>
+              <text x="278" y="97">Ga Mậu Huyện</text>
+
+              <circle cx="125" cy="108" r="6.5" fill="#C2512D"/>
+              <text x="16" y="104">Tất Bằng Câu</text>
+              <text x="16" y="121" font-size="11.5" font-weight="600" fill="#52615E">(03/01)</text>
+
+              <circle cx="210" cy="155" r="6.5" fill="#C2512D"/>
+              <text x="48" y="160">Đô Giang Yển (02/01)</text>
+
+              <circle cx="320" cy="180" r="6.5" fill="#C2512D"/>
+              <text x="334" y="185">Thành Đô (06–08/01)</text>
+
+              <circle cx="410" cy="218" r="5.5" fill="#0F4C43"/>
+              <text x="424" y="223">Sân bay Thiên Phủ (TFU)</text>
             </g>
           </svg>
+        </div>
+        <div class="route-mobile-list" aria-label="Lộ trình Tứ Xuyên rút gọn">
+          <div class="rm-step"><span class="rm-badge">02/01</span><span>Sân bay Thiên Phủ (TFU) → <strong>Đô Giang Yển</strong></span></div>
+          <div class="rm-step"><span class="rm-badge">03/01</span><span>Đô Giang Yển → <strong>Tất Bằng Câu</strong> (núi tuyết)</span></div>
+          <div class="rm-step"><span class="rm-badge">04/01</span><span>Ga Mậu Huyện → Tàu K6131 → <strong>Tùng Phan</strong> → <strong>Cửu Trại Câu</strong></span></div>
+          <div class="rm-step"><span class="rm-badge">05/01</span><span>Tham quan trọn ngày trong <strong>Cửu Trại Câu</strong></span></div>
+          <div class="rm-step"><span class="rm-badge">06–07/01</span><span>Tàu K6144 → <strong>Thành Đô</strong> (Phố cổ, Biến diện, Panda Base)</span></div>
+          <div class="rm-step"><span class="rm-badge">08–10/01</span><span>Bay TV9901 (CTU → SZX) → <strong>Thâm Quyến</strong> → Về Hà Nội</span></div>
         </div>
         <div class="btn-row">
           <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
@@ -1017,11 +1366,11 @@
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
 
-    <!-- TAB 4: FOOD & CHECK-IN -->
+    <!-- TAB 4: FOOD -->
     <section id="tab-food" class="tab-panel">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="food-search" class="search-input" placeholder="Tìm món ăn, tên quán, địa điểm (VD: bò yak, vịt da ngọt, dim sum, Thành Đô)..." />
+        <input type="text" id="food-search" class="search-input" placeholder="Tìm món ăn, tên quán, khu vực (VD: bò yak, vịt da ngọt, dim sum, Thành Đô)..." />
       </div>
       <div class="filter-chips" id="food-filters">
         <button class="chip active" data-area="all">Tất cả</button>
@@ -1033,25 +1382,112 @@
       <div id="food-list"></div>
     </section>
 
-    <!-- TAB 5: HOTELS & TICKETS CHECKLIST -->
-    <section id="tab-hotels" class="tab-panel">
-      <div class="card">
-        <h2 class="section-title">Vé và xe cần kiểm tra (Checklist)</h2>
-        <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu trực tiếp trên máy của bạn (tự động lưu). Bảng này dùng để soát vé và xe, không xác nhận dịch vụ đã thanh toán.</p>
-        <div id="checklist-status" style="font-size:13px;font-weight:700;color:var(--pine);"></div>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" id="checklist-bar" style="width:0%"></div></div>
-        <div id="checklist-items"></div>
-        <div class="btn-row" style="margin-top:14px;">
-          <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
-          <a class="btn-amap" href="https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01" target="_blank" rel="noopener">🏔️ Cửu Trại Câu ↗</a>
-          <a class="btn-copy" href="https://www.panda.org.cn/en/" target="_blank" rel="noopener">🐼 Xe Panda Base ↗</a>
+    <!-- TAB 5: PREP (6-MEMBER PACKING + TICKETS + HOTELS + GUIDE) -->
+    <section id="tab-prep" class="tab-panel">
+      <div class="sub-tabs" id="prep-subtabs">
+        <button class="sub-tab active" data-sub="packing">🎒 Đồ 6 thành viên</button>
+        <button class="sub-tab" data-sub="tickets">🎫 Vé &amp; Xe (9)</button>
+        <button class="sub-tab" data-sub="hotels">🏨 5 Khách sạn</button>
+        <button class="sub-tab" data-sub="guide">🧭 Mẹo &amp; App TQ</button>
+      </div>
+
+      <!-- SUB-PANEL 1: PERSONAL PACKING CHECKLIST FOR 6 MEMBERS -->
+      <div id="sub-packing" class="sub-panel active">
+        <div class="card">
+          <h2 class="section-title">Checklist đồ mang đi cho từng thành viên</h2>
+          <p class="section-sub">Chọn tên của bạn bên dưới để tích kiểm tra đồ đã chuẩn bị (tự động lưu trên máy). Có thể tự thêm đồ riêng và bấm <strong>Copy gửi Zalo</strong> cho cả nhóm.</p>
+
+          <div class="member-grid" id="member-grid"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div id="pack-member-title" style="font-size:15px;font-weight:700;color:var(--pine);"></div>
+            <div id="pack-member-count" style="font-size:13px;font-weight:700;color:var(--terracotta);"></div>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="pack-bar" style="width:0%"></div></div>
+
+          <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+            <button class="btn-amap" id="pack-share-btn">📋 Copy tiến độ gửi Zalo</button>
+            <button class="btn-copy" id="pack-reset-btn">↺ Bỏ tích lại</button>
+          </div>
+
+          <div id="pack-items-container"></div>
+
+          <form class="pack-add-row" id="pack-add-form">
+            <input type="text" id="pack-add-input" class="pack-add-input" placeholder="Thêm đồ dùng riêng (VD: Laptop làm việc, thuốc riêng)..." />
+            <button type="submit" class="btn-amap">+ Thêm</button>
+          </form>
+
+          <div class="alert-box">
+            <strong>Lưu ý lưu trữ:</strong> Tiến độ tích chọn được lưu trực tiếp trên trình duyệt điện thoại của bạn. Sau khi kiểm đồ xong, mỗi thành viên bấm <strong>Copy tiến độ gửi Zalo</strong> để trưởng nhóm dễ soát cùng lúc cả 6 người.
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">8 đêm tại 5 khách sạn (02–10/01)</h2>
-        <p class="section-sub">6 người • Dự kiến 3 phòng mỗi đêm. Kiểm tra đúng chi nhánh, địa chỉ, tình trạng giữ phòng và giờ nhận phòng trên đơn. Gửi định vị cho tài xế trước khi đón.</p>
-        <div id="hotels-list"></div>
+      <!-- SUB-PANEL 2: TICKETS & TRANSPORT CHECKLIST -->
+      <div id="sub-tickets" class="sub-panel">
+        <div class="card">
+          <h2 class="section-title">Vé và xe cần kiểm tra (Checklist đoàn)</h2>
+          <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu sau khi nhận vé hoặc chốt xe với tài xế (tự động lưu).</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div id="checklist-status" style="font-size:13.5px;font-weight:700;color:var(--pine);"></div>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn-amap" id="ticket-copy-btn">📋 Copy báo nhóm</button>
+              <button class="btn-copy" id="ticket-reset-btn">↺ Đặt lại</button>
+            </div>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="checklist-bar" style="width:0%"></div></div>
+          <div id="checklist-items"></div>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn-trip" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">🚆 Tàu 12306 ↗</a>
+            <a class="btn-amap" href="https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01" target="_blank" rel="noopener">🏔️ Cửu Trại Câu ↗</a>
+            <a class="btn-copy" href="https://www.panda.org.cn/en/" target="_blank" rel="noopener">🐼 Xe Panda Base ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3: 5 HOTELS -->
+      <div id="sub-hotels" class="sub-panel">
+        <div class="card">
+          <h2 class="section-title">8 đêm tại 5 khách sạn (02–10/01)</h2>
+          <p class="section-sub">6 người • Dự kiến 3 phòng mỗi đêm. Bấm <strong>🚕 Đưa tài xế xem</strong> để hiện tên khách sạn cỡ lớn kèm loa đọc cho lái xe.</p>
+          <div id="hotels-list"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 4: SURVIVAL GUIDE & APPS -->
+      <div id="sub-guide" class="sub-panel">
+        <div class="card">
+          <h2 class="section-title">Cẩm nang &amp; App cần cài trước khi bay</h2>
+          <p class="section-sub">Tóm tắt nhanh những lưu ý quan trọng cho chuyến đi mùa đông Tây Tứ Xuyên kết hợp Thâm Quyến.</p>
+
+          <div class="item-row">
+            <div class="item-title">📱 6 Ứng dụng bắt buộc trên điện thoại</div>
+            <ul class="guide-list">
+              <li><strong>Alipay &amp; WeChat:</strong> Xác thực hộ chiếu và liên kết sẵn thẻ Visa/Mastercard ở Việt Nam để quét mã trả tiền ở mọi nơi (kể cả quán nhỏ, gọi món, metro).</li>
+              <li><strong>Amap (高德地图):</strong> Bản đồ chuẩn nhất ở Trung Quốc (bấm nút <em>Mở Amap</em> trên web là nhảy thẳng tới điểm).</li>
+              <li><strong>DiDi (có sẵn mini-app trong Alipay):</strong> Gọi xe 6 chỗ / 2 xe 4 chỗ cực tiện, tránh mặc cả.</li>
+              <li><strong>Meituan (美团):</strong> Dùng ngày 09/01 để kiểm tra và đặt drone giao hàng (<code>美团无人机</code>) ở Công viên Nhân Tài.</li>
+              <li><strong>eSIM du lịch Trung Quốc (hoặc Roaming):</strong> Chọn gói không bị chặn Zalo, Facebook, Google Maps, Gmail.</li>
+            </ul>
+          </div>
+
+          <div class="item-row">
+            <div class="item-title">🏔️ Lưu ý sốc độ cao &amp; Thời tiết tháng 1</div>
+            <ul class="guide-list">
+              <li><strong>Tất Bằng Câu (~3.000–3.600m) &amp; Tùng Phan (~2.850m):</strong> Đi chậm, giữ ấm đầu/cổ, uống nước ấm, hạn chế gội đầu quá muộn tối 03/01 nếu thấy nhức đầu nhẹ.</li>
+              <li><strong>Nhiệt độ chênh lệch lớn:</strong> Tây Tứ Xuyên (-5°C đến 8°C, có băng tuyết) vs Thâm Quyến (14°C đến 22°C, mát mẻ). Mặc nhiều lớp (áo giữ nhiệt + áo len + áo phao) để dễ cởi khi vào xe/nhà hàng có sưởi.</li>
+              <li><strong>Pin dự phòng khi bay nội địa (TV9901):</strong> Bắt buộc để hành lý xách tay, dung lượng ≤ 20.000 mAh và <strong>còn rõ chữ/thông số Wh</strong> trên vỏ (mờ chữ có thể bị thu ở an ninh sân bay TQ).</li>
+            </ul>
+          </div>
+
+          <div class="item-row">
+            <div class="item-title">🚨 Số khẩn cấp tại Trung Quốc</div>
+            <ul class="guide-list">
+              <li>Cảnh sát: <strong>110</strong> • Cấp cứu y tế: <strong>120</strong> • Cứu hỏa: <strong>119</strong></li>
+              <li>Hỗ trợ du lịch (có tiếng Anh): <strong>12301</strong> • Bảo hộ công dân Việt Nam (Bộ Ngoại giao): <strong>+84 981 84 84 84</strong></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1076,15 +1512,16 @@
         </div>
         <div id="phrases-list"></div>
         <div class="alert-box">
-          <strong>Mẹo phát âm:</strong> Tính năng loa sử dụng giọng đọc tiếng Trung tích hợp sẵn trên điện thoại/trình duyệt (không cần mạng). Nếu máy chưa có giọng tiếng Trung, bạn hãy bật chế độ <strong>Phóng to</strong> để đưa chữ Hán trực tiếp cho người bản địa xem nhé.
+          <strong>Mẹo phát âm:</strong> Tính năng loa sử dụng giọng đọc tiếng Trung tích hợp sẵn trên điện thoại/trình duyệt (hoạt động cả khi không có mạng). Nếu máy chưa cài giọng tiếng Trung, bạn chỉ cần bấm <strong>Phóng to</strong> để đưa chữ Hán trực tiếp cho người bản địa xem.
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Fullscreen Phrase Modal -->
-  <div class="modal-backdrop" id="phrase-modal" role="dialog" aria-modal="true" aria-label="Phóng to câu giao tiếp">
+  <!-- Fullscreen Phrase / Driver Card Modal -->
+  <div class="modal-backdrop" id="phrase-modal" role="dialog" aria-modal="true" aria-label="Phóng to chữ tiếng Trung">
     <div class="modal-card">
+      <div id="modal-tag" style="display:inline-block;font-size:11.5px;font-weight:700;color:var(--terracotta);background:var(--terracotta-soft);padding:3px 10px;border-radius:999px;margin-bottom:10px;"></div>
       <div class="modal-vi" id="modal-vi"></div>
       <div class="modal-zh" id="modal-zh"></div>
       <div class="modal-pinyin" id="modal-pinyin"></div>
@@ -1095,6 +1532,34 @@
         </button>
         <button class="btn-copy" id="modal-copy">📋 Copy chữ Trung</button>
         <button class="btn-amap" id="modal-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick CNY <-> VND Currency Converter Modal -->
+  <div class="modal-backdrop" id="fx-modal" role="dialog" aria-modal="true" aria-label="Quy đổi tiền tệ CNY sang VND">
+    <div class="modal-card" style="text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 class="section-title" style="margin:0;">💱 Đổi nhanh CNY ↔ VND</h3>
+        <button class="btn-ghost" id="fx-close">✕ Đóng</button>
+      </div>
+      <div class="fx-box">
+        <label style="font-size:12.5px;font-weight:700;color:var(--ink-muted);" for="fx-cny">Số tiền Nhân dân tệ (CNY / ¥)</label>
+        <input type="number" inputmode="decimal" id="fx-cny" class="fx-input" value="100" min="0" step="any" />
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="chip fx-preset" data-val="50">50 ¥</button>
+          <button type="button" class="chip fx-preset" data-val="100">100 ¥</button>
+          <button type="button" class="chip fx-preset" data-val="200">200 ¥</button>
+          <button type="button" class="chip fx-preset" data-val="500">500 ¥</button>
+          <button type="button" class="chip fx-preset" data-val="960">960 ¥</button>
+        </div>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--ink-muted);font-weight:600;">Thành tiền Việt Nam đồng (ước tính):</div>
+        <div class="fx-result" id="fx-vnd-out">360.000 ₫</div>
+        <div style="font-size:12px;color:var(--pine);margin-top:4px;" id="fx-per-person">Chia đều 6 người: 60.000 ₫ / người</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+        <label for="fx-rate" style="font-weight:600;color:var(--ink-muted);">Tỷ giá 1 CNY (VND):</label>
+        <input type="number" inputmode="numeric" id="fx-rate" value="3600" style="width:120px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-family:inherit;font-weight:700;" />
       </div>
     </div>
   </div>
@@ -1111,13 +1576,14 @@
         <button class="btn-ghost" id="spot-modal-close">✕ Đóng</button>
       </div>
       <img id="spot-modal-main" class="lightbox-main" src="" alt="" />
-      <div class="lightbox-grid" id="spot-modal-thumbs"></div>
+      <div class="lightbox-strip" id="spot-modal-thumbs"></div>
       <div id="spot-modal-tip" class="alert-box" style="margin-top:0;"></div>
-      <div class="btn-row" style="margin-top:12px;">
+      <div class="btn-row" style="margin-top:10px;">
         <a id="spot-modal-amap" class="btn-amap" href="#" target="_blank" rel="noopener">📍 Mở Amap</a>
-        <button id="spot-modal-copy" class="btn-copy">📋 Copy tên tiếng Trung</button>
-        <button id="spot-modal-prev" class="btn-ghost">← Điểm trước</button>
-        <button id="spot-modal-next" class="btn-ghost">Điểm sau →</button>
+        <button id="spot-modal-driver" class="btn-driver">🚕 Đưa tài xế xem</button>
+        <button id="spot-modal-copy" class="btn-copy">📋 Copy</button>
+        <button id="spot-modal-prev" class="btn-ghost">← Trước</button>
+        <button id="spot-modal-next" class="btn-ghost">Sau →</button>
       </div>
     </div>
   </div>
@@ -1244,6 +1710,9 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "Hiệu sách Zhongshuge Đô Giang Yển", zh: "都江堰钟书阁", note: "Hiệu sách gương vô cực cực nổi tiếng (tầng 2 Sunac Mall, cách phố cổ ~15 phút xe). Hợp ghé nếu trời mưa lạnh hoặc không kịp vào khu thủy lợi." }
+        ],
         photos: [
           { spot: "Quảng trường Yangtianwo", tip: "Hạ máy thấp, lùi đủ để lấy toàn thân gấu trúc và điện thoại. Nếu vào khu thủy lợi, ưu tiên góc sông trên lối thấp." },
           { spot: "Tây Nhai", tip: "Đặt đường đá ở giữa khung, lấy cửa gỗ hai bên. Tới Nam Kiều lúc chạng vạng để còn thấy mái cầu." },
@@ -1291,6 +1760,9 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "Làng cổ người Khương Đào Bình", zh: "四川理县桃坪羌寨", note: "Nằm ngay trên trục đường Đô Giang Yển → Huyện Lý → Tất Bằng Câu. Có thể dừng nhanh 25–30 phút chụp tháp đá cổ nếu xuất phát sớm và đường thông." }
+        ],
         photos: [
           { spot: "Long Vương Hải", tip: "Chọn lối ven hồ, đưa một nhánh cây vào góc trên. Khi mặt nước lặng, đặt đường bờ giữa ảnh để lấy bóng núi." },
           { spot: "Bàn Dương Hồ", tip: "Dùng lối gỗ làm đường dẫn về đỉnh núi. Chụp nhóm trên đoạn bằng, tránh chắn đường người đi bộ." },
@@ -1337,6 +1809,9 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "Show Cửu Trại Thiên Cổ Tình", zh: "九寨千古情景区", note: "Show biểu diễn văn hóa Tạng – Khương quy mô lớn gần khu cửa ngõ Cửu Trại Câu (kiểm tra lịch mở diễn mùa đông nếu tối 04/01 hoặc 05/01 nhóm còn khỏe)." }
+        ],
         photos: [
           { spot: "Tùng Châu Môn", tip: "Đứng ngoài cổng, chụp chính diện để thấy cả mái và tường thành. Chụp một ảnh nhóm trước khi đi sâu vào phố." },
           { spot: "Phố cổ", tip: "Từ trong vòm cổng nhìn ra, dùng khung đá bao quanh dãy nhà. Chọn một đoạn phố gần cổng để tiện quay lại xe." },
@@ -1381,6 +1856,9 @@
               { time: "17:30–20:00", text: "Ăn tối ở Bianbian, thu xếp vali và xác nhận xe đón lúc 08:15." }
             ]
           }
+        ],
+        bonusSpots: [
+          { name: "Trường Hải & Ngũ Sắc Trì (nhánh Tắc Tra Oa)", zh: "九寨沟五彩池", note: "Nếu xe nội khu điều phối sang nhánh bên trái trước hoặc nhóm còn nhiều thời gian buổi chiều, Ngũ Sắc Trì là hồ nước màu xanh ngọc cực đẹp ngay cả giữa mùa đông." }
         ],
         photos: [
           { spot: "Ngũ Hoa Hải", tip: "Chọn đoạn lan can nhìn chếch xuống để thấy màu nước và thân cây chìm. Chụp thêm một khung rộng có rừng phía xa." },
@@ -1466,6 +1944,9 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "Chùa Đại Từ (Dacisi)", zh: "成都大慈寺", note: "Nằm ngay cạnh khách sạn Atour Dacisi và Taikoo Li — có thể tản bộ vào sáng sớm hoặc lúc về khách sạn lấy đồ." }
+        ],
         photos: [
           { spot: "Vũ Hầu Từ", tip: "Ưu tiên lối tường đỏ dưới rặng trúc, cổng tròn và sân đền. Đến trước 17:00 để kịp vào." },
           { spot: "Cẩm Lý & Ngõ Rộng Ngõ Hẹp", tip: "Chụp các dãy đèn lồng lúc phố vừa lên đèn. Chỉ ghé Ngõ Rộng Ngõ Hẹp nếu còn giờ." },
@@ -1544,6 +2025,11 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "Công viên Nhân Dân & Trà quán Hạc Minh", zh: "成都人民公园鹤鸣茶社", note: "Trải nghiệm uống trà chén ghế tre chuẩn người Thành Đô (dự phòng thay thế nếu có thành viên không muốn đi bộ nhiều ở Thảo đường Đỗ Phủ)." },
+          { name: "Đông Giao Ký Ức (Dongjiao Memory)", zh: "成都东郊记忆", note: "Khu văn hóa sáng tạo có tường check-in chữ '成都' nổi tiếng, đầu tàu cổ và nhiều quán cà phê đẹp." },
+          { name: "Mua quà đặc sản & gấu trúc (Xuân Hy Lộ)", zh: "成都春熙路熊猫纪念品", note: "Tiện mua gấu bông, móc khóa gấu trúc và gia vị lẩu Tứ Xuyên đóng gói làm quà ngay khu IFS – Xuân Hy." }
+        ],
         photos: [
           { spot: "Panda Base", tip: "Giữ im lặng, tắt đèn flash và dùng tiêu cự dài. Nếu đông, rút ngắn phần chụp để kịp rời khu lúc 10:15." },
           { spot: "IFS, Xuân Hy & Taikoo Li", tip: "Góc ngoài phố thấy thân gấu leo tường. Tìm góc nhìn qua mái ngói Taikoo Li về các tòa nhà hiện đại." },
@@ -1606,6 +2092,9 @@
             ]
           }
         ],
+        bonusSpots: [
+          { name: "COCO Park Phúc Điền", zh: "深圳福田星河COCO Park", note: "Trung tâm thương mại & phố ẩm thực sôi động ngay sát khách sạn Four Points (chỉ 1–2 trạm metro / đi bộ ngắn). Rất tiện ăn tối, uống trà sữa Heytea/Chagee sau giờ làm việc." }
+        ],
         photos: [
           { spot: "Ping An Free Sky", tip: "Ưu tiên chiều 08/01 khi đã xong việc và trời quang. Đưa máy gần kính để tránh phản xạ." },
           { spot: "Civic Center", tip: "Ngắm đường chân trời Phúc Điền từ quảng trường. Ảnh tham khảo có cả dịp đặc biệt, không bảo đảm có show ánh sáng." }
@@ -1647,6 +2136,10 @@
               { time: "18:30–20:30", text: "B • Ăn gần khách sạn, về sớm thu xếp hành lý. Cả hai phương án đều nghỉ tại Four Points." }
             ]
           }
+        ],
+        bonusSpots: [
+          { name: "Thị trấn cổ Nam Đầu (Nantou Ancient Town)", zh: "深圳南头古城", note: "Nằm cùng quận Nam Sơn, kết hợp kiến trúc thành cổ hơn 1.700 năm với quán cà phê & cửa hàng sáng tạo hiện đại." },
+          { name: "MixC World & Showroom công nghệ (Huawei/DJI/Xiaomi)", zh: "深圳万象天地", note: "Khu phức hợp có tượng voi phun nước khổng lồ và các showroom công nghệ lớn (rất hợp gu đi cùng ngày Hoa Cường Bắc)." }
         ],
         photos: [
           { spot: "Hoa Cường Bắc", tip: "Chụp biển phố và các dãy cửa hiệu từ lối đi bộ. Xin phép trước khi quay trong cửa hàng." },
@@ -1729,7 +2222,7 @@
       { area: "Ăn dọc đường", date: "04/01", name: "Mì bò ở Tùng Phan", price: "Tìm theo từ khóa", zh: "松潘古城 牛肉面", amapKw: "松潘古城 牛肉面", dishes: "Mì bò gần cổng thành Tùng Phan hoặc sủi cảo 水饺" },
       { area: "Ăn dọc đường", date: "04–05/01", name: "Lẩu Tạng ở Bianbian", price: "Tìm theo từ khóa", zh: "九寨沟边边街 藏式火锅", amapKw: "九寨沟边边街 藏式火锅", dishes: "Lẩu Tạng 藏式土火锅, mì bò yak 牦牛肉面 trên phố Bianbian" },
       { area: "Ăn dọc đường", date: "05/01", name: "Điểm nghỉ trưa Cửu Trại Câu", price: "Trung tâm dịch vụ", zh: "九寨沟诺日朗服务中心", amapKw: "九寨沟诺日朗服务中心", dishes: "Điểm hẹn ăn trưa & trung chuyển trong khu" },
-      { area: "Ăn dọc đường", date: "08/01", name: "Cơm thịt quay Thâm Quyến", price: "Tìm theo từ khóa", zh: "深圳岗厦 烧味饭", amapKw: "深圳岗厦 烧味饭", dishes: "Khu Gangxia gần khách sạn Four Points" },
+      { area: "Ăn dọc đường", date: "08/01", name: "Cơm thịt quay & COCO Park", price: "Tìm theo từ khóa", zh: "深圳福田星河COCO Park 餐厅", amapKw: "深圳福田星河COCO Park", dishes: "Cơm thịt quay 烧味饭, canh hầm 炖汤, trà sữa Heytea/Chagee gần Four Points" },
       { area: "Ăn dọc đường", date: "09/01", name: "Dim sum sáng Thâm Quyến", price: "Tìm theo từ khóa", zh: "深圳岗厦 早茶", amapKw: "深圳岗厦 早茶", dishes: "Há cảo 虾饺, bánh cuốn 肠粉" },
       { area: "Ăn dọc đường", date: "09/01", name: "Ăn trưa tại MixC", price: "Tìm theo từ khóa", zh: "深圳湾万象城 餐厅", amapKw: "深圳湾万象城 餐厅", dishes: "Chọn quán có bàn đủ 6 người" },
       { area: "Ăn dọc đường", date: "10/01", name: "Cháo gần khách sạn", price: "Tìm theo từ khóa", zh: "深圳岗厦 粥", amapKw: "深圳岗厦 粥", dishes: "Cháo trứng bắc thảo 皮蛋瘦肉粥, bánh bao 包子" }
@@ -1747,9 +2240,64 @@
       "10/01 • CZ8469 • Xe đi Bảo An T3, dự kiến có mặt trước 10:55. Soát hộ chiếu và hành lý trước khi rời khách sạn."
     ];
 
-    // 26 practical travel phrases (original 6 + 20 new common phrases) with Mandarin Pinyin & TTS audio
+    // 6 Group Members & Packing List Template
+    const MEMBERS = ["Thanh", "Nghĩa", "Trung", "Trang", "Huy", "Huyền"];
+
+    const PACK_GROUPS = [
+      {
+        title: "🪪 Giấy tờ, Tiền & Kết nối (Bắt buộc)",
+        items: [
+          { id: "doc_passport", text: "Hộ chiếu gốc (còn hạn > 6 tháng) & Visa Trung Quốc" },
+          { id: "doc_tickets", text: "Ảnh lưu offline vé bay (3U3906, TV9901, CZ8469), vé tàu & 5 khách sạn" },
+          { id: "doc_pay", text: "Thẻ Visa/Mastercard đã liên kết sẵn Alipay & WeChat Pay" },
+          { id: "doc_cash", text: "Tiền mặt Nhân dân tệ (CNY) dự phòng (~500–1.000 tệ)" },
+          { id: "doc_esim", text: "eSIM / SIM du lịch Trung Quốc (vào được Zalo, Google)" }
+        ]
+      },
+      {
+        title: "❄️ Đồ mùa đông Tây Tứ Xuyên (02–07/01, có tuyết)",
+        items: [
+          { id: "win_jacket", text: "Áo phao dày / áo khoác gió chắn gió giữ nhiệt" },
+          { id: "win_thermal", text: "Áo & quần giữ nhiệt (Heattech / lót nỉ — 2 đến 3 bộ)" },
+          { id: "win_mid", text: "Áo len / áo nỉ mặc lớp giữa" },
+          { id: "win_shoes", text: "Giày thể thao / bốt đế bám đường chống trượt tuyết" },
+          { id: "win_acc", text: "Găng tay giữ ấm, mũ len, khăn quàng cổ, tất dày (4–5 đôi)" },
+          { id: "win_patch", text: "Miếng dán giữ nhiệt (dán thân & dán đế giày)" }
+        ]
+      },
+      {
+        title: "🌤️ Đồ Thâm Quyến & Cá nhân (08–10/01, 14–22°C)",
+        items: [
+          { id: "sz_light", text: "Áo dài tay / áo khoác mỏng (mặc ở Thâm Quyến & trong nhà có sưởi)" },
+          { id: "sz_work", text: "Trang phục lịch sự cho lịch làm việc chiều 08/01" },
+          { id: "sz_daily", text: "Đồ ngủ, đồ lót đủ 9 ngày" },
+          { id: "sz_swim", text: "Đồ bơi (nếu tắm khoáng nóng tại RelaxC Tất Bằng Câu tối 03/01)" }
+        ]
+      },
+      {
+        title: "🔌 Điện tử & Sạc",
+        items: [
+          { id: "el_apps", text: "Điện thoại cài đủ: Alipay, WeChat, Amap, DiDi, Meituan, Google Dịch" },
+          { id: "el_pb", text: "Pin dự phòng ≤ 20.000 mAh / 100Wh rõ thông số (để hành lý xách tay)" },
+          { id: "el_charger", text: "Củ sạc, dây sạc điện thoại, đầu chuyển ổ cắm (nếu cần)" },
+          { id: "el_cam", text: "Máy ảnh / thẻ nhớ dự phòng / gậy chụp nhóm (nếu mang)" }
+        ]
+      },
+      {
+        title: "💊 Thuốc men & Chăm sóc (Cao nguyên)",
+        items: [
+          { id: "med_alt", text: "Thuốc chống say độ cao / hoạt huyết / trà gừng (Tất Bằng Câu ~3.600m)" },
+          { id: "med_basic", text: "Thuốc cảm cúm, hạ sốt, đau đầu, đau bụng / men tiêu hóa & say xe" },
+          { id: "med_skin", text: "Son dưỡng môi, kem dưỡng ẩm, kem chống nắng & kính râm" },
+          { id: "med_hygiene", text: "Khăn giấy, khăn ướt, bàn chải & đồ vệ sinh cá nhân" },
+          { id: "med_luggage", text: "Cân lại vali ký gửi ≤ 20 kg & xách tay ≤ 7 kg (đúng gói vé TV9901)" }
+        ]
+      }
+    ];
+    const DEFAULT_PACK_COUNT = PACK_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+
+    // 26 practical travel phrases with Pinyin & TTS audio
     const PHRASES = [
-      // Di chuyển & Xe
       { cat: "Di chuyển & Xe", vi: "Chúng tôi có sáu người và hành lý. Xe có đủ chỗ không?", zh: "我们有六个人，还带着行李，车能坐得下吗？", pinyin: "Wǒmen yǒu liù ge rén, hái dài zhe xínglǐ, chē néng zuò de xià ma?" },
       { cat: "Di chuyển & Xe", vi: "Có người đi bộ khó, xin đón ở cổng gần nhất.", zh: "有人走路不方便，请到最近的门接我们。", pinyin: "Yǒu rén zǒulù bù fāngbiàn, qǐng dào zuìjìn de mén jiē wǒmen." },
       { cat: "Di chuyển & Xe", vi: "Chuyến xe cuối về cổng lúc mấy giờ?", zh: "回景区门口的末班车是几点？", pinyin: "Huí jǐngqū ménkǒu de mòbānchē shì jǐ diǎn?" },
@@ -1757,7 +2305,6 @@
       { cat: "Di chuyển & Xe", vi: "Xin hãy dừng xe ở phía trước.", zh: "请在前面停车。", pinyin: "Qǐng zài qiánmiàn tíngchē." },
       { cat: "Di chuyển & Xe", vi: "Xin mở cốp xe giúp tôi để lấy hành lý.", zh: "请帮我打开后备箱拿行李。", pinyin: "Qǐng bāng wǒ dǎkāi hòubèixiāng ná xínglǐ." },
 
-      // Ăn uống
       { cat: "Ăn uống", vi: "Có bàn cho sáu người không?", zh: "我们有六个人，请问有位子吗？", pinyin: "Wǒmen yǒu liù ge rén, qǐngwèn yǒu wèizi ma?" },
       { cat: "Ăn uống", vi: "Xin để ớt riêng.", zh: "辣椒请单独放。", pinyin: "Làjiāo qǐng dāndú fàng." },
       { cat: "Ăn uống", vi: "Xin cho ít cay / không cay nhé.", zh: "请少放辣，或者不要辣。", pinyin: "Qǐng shǎo fàng là, huòzhě bù yào là." },
@@ -1766,29 +2313,34 @@
       { cat: "Ăn uống", vi: "Tính tiền giúp tôi nhé.", zh: "服务员，买单！", pinyin: "Fúwùyuán, mǎidān!" },
       { cat: "Ăn uống", vi: "Tủ nhận đồ drone ở đâu?", zh: "请问无人机取餐柜在哪里？", pinyin: "Qǐngwèn wúrénjī qǔcān guì zài nǎlǐ?" },
 
-      // Khách sạn
       { cat: "Khách sạn", vi: "Chúng tôi đã đặt 3 phòng và muốn làm thủ tục nhận phòng.", zh: "我们预订了三间房，想办理入住。", pinyin: "Wǒmen yùdìng le sān jiān fáng, xiǎng bànlǐ rùzhù." },
       { cat: "Khách sạn", vi: "Chúng tôi có thể gửi hành lý ở đây một lát không?", zh: "我们可以先在这里寄存行李吗？", pinyin: "Wǒmen kěyǐ xiān zài zhèlǐ jìcún xínglǐ ma?" },
       { cat: "Khách sạn", vi: "Xin cho chúng tôi phòng không hút thuốc.", zh: "请给我们安排无烟房。", pinyin: "Qǐng gěi wǒmen ānpái wúyān fáng." },
       { cat: "Khách sạn", vi: "Mật khẩu Wi-Fi là gì vậy?", zh: "请问Wi-Fi密码是多少？", pinyin: "Qǐngwèn Wi-Fi mìmǎ shì duōshao?" },
 
-      // Mua sắm & Thanh toán
       { cat: "Mua sắm", vi: "Cái này bao nhiêu tiền?", zh: "请问这个多少钱？", pinyin: "Qǐngwèn zhège duōshao qián?" },
       { cat: "Mua sắm", vi: "Có thể thanh toán bằng Alipay hoặc WeChat không?", zh: "可以用支付宝或者微信付款吗？", pinyin: "Kěyǐ yòng Zhīfùbǎo huòzhě Wēixìn fùkuǎn ma?" },
       { cat: "Mua sắm", vi: "Có thể bớt chút được không?", zh: "可以便宜一点吗？", pinyin: "Kěyǐ piányi yìdiǎn ma?" },
 
-      // Sân bay & Tàu
       { cat: "Sân bay & Tàu", vi: "Xin hỏi cửa kiểm tra vé / lên tàu ở đâu?", zh: "请问检票口在哪里？", pinyin: "Qǐngwèn jiǎnpiàokǒu zài nǎlǐ?" },
       { cat: "Sân bay & Tàu", vi: "Chuyến bay / tàu của tôi có đúng giờ không?", zh: "请问这班车/航班准点吗？", pinyin: "Qǐngwèn zhè bānchē / hángbān zhǔndiǎn ma?" },
 
-      // Khẩn cấp & Sức khỏe
       { cat: "Khẩn cấp & Sức khỏe", vi: "Xin hỏi nhà vệ sinh ở đâu?", zh: "请问洗手间在哪里？", pinyin: "Qǐngwèn xǐshǒujiān zài nǎlǐ?" },
       { cat: "Khẩn cấp & Sức khỏe", vi: "Có bình oxy hoặc thuốc chống say độ cao không?", zh: "请问有氧气瓶或者抗高反的药吗？", pinyin: "Qǐngwèn yǒu yǎngqìpíng huòzhě kàng gāofǎn de yào ma?" },
 
-      // Giao tiếp chung
       { cat: "Giao tiếp chung", vi: "Xin lỗi, tôi không hiểu. Bạn nói chậm lại một chút được không?", zh: "不好意思，我听不懂，请说慢一点。", pinyin: "Bù hǎoyìsi, wǒ tīng bù dǒng, qǐng shuō màn yìdiǎn." },
       { cat: "Giao tiếp chung", vi: "Nhờ bạn chụp giúp cả nhóm một tấm ảnh được không?", zh: "麻烦帮我们拍一张合照，可以吗？", pinyin: "Máfan bāng wǒmen pāi yì zhāng hézhào, kěyǐ ma?" }
     ];
+
+    // Live Dual Clock (VN UTC+7 & CN UTC+8)
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz }).format(now);
+      const el = document.getElementById("hero-clocks");
+      if (el) el.textContent = `🕒 VN ${fmt("Asia/Ho_Chi_Minh")} • TQ ${fmt("Asia/Shanghai")}`;
+    }
+    updateClocks();
+    setInterval(updateClocks, 30000);
 
     // Toast & Copy
     const toastEl = document.getElementById("toast");
@@ -1797,24 +2349,29 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
-    function copyText(text) {
+    function copyText(text, customMsg) {
+      const doneMsg = customMsg || ("Đã copy: " + text);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Đã copy: " + text));
+        navigator.clipboard.writeText(text).then(() => showToast(doneMsg)).catch(() => fallbackCopy(text, doneMsg));
       } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Đã copy: " + text);
+        fallbackCopy(text, doneMsg);
       }
     }
+    function fallbackCopy(text, doneMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(doneMsg);
+    }
 
-    // Speech Synthesis (TTS) for Chinese phrases
+    // Speech Synthesis (TTS) for Chinese with safe timeout & fallback hint
     let activeSpeakBtn = null;
+    let speakResetTimer = null;
     function getChineseVoice() {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
       return voices.find(v => v.lang === "zh-CN")
@@ -1826,6 +2383,7 @@
       window.speechSynthesis.onvoiceschanged = () => getChineseVoice();
     }
     function clearSpeakingState() {
+      clearTimeout(speakResetTimer);
       if (activeSpeakBtn) {
         activeSpeakBtn.classList.remove("speaking");
         activeSpeakBtn = null;
@@ -1833,7 +2391,7 @@
     }
     window.speakZh = function(text, btnEl) {
       if (!("speechSynthesis" in window)) {
-        showToast("Thiết bị này không hỗ trợ phát âm tự động. Hãy bấm Phóng to!");
+        showToast("Trình duyệt không hỗ trợ phát âm. Hãy bấm Phóng to để đưa chữ Hán xem!");
         return;
       }
       if (activeSpeakBtn && activeSpeakBtn === btnEl && window.speechSynthesis.speaking) {
@@ -1844,11 +2402,16 @@
       window.speechSynthesis.cancel();
       clearSpeakingState();
 
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = getChineseVoice();
+      if (voices.length > 0 && !zhVoice) {
+        showToast("Máy chưa cài giọng tiếng Trung — hãy bấm Phóng to đưa chữ Hán xem nhé!");
+      }
+
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "zh-CN";
       utter.rate = 0.88;
       utter.pitch = 1.0;
-      const zhVoice = getChineseVoice();
       if (zhVoice) utter.voice = zhVoice;
 
       utter.onstart = () => {
@@ -1856,27 +2419,100 @@
           btnEl.classList.add("speaking");
           activeSpeakBtn = btnEl;
         }
+        clearTimeout(speakResetTimer);
+        speakResetTimer = setTimeout(clearSpeakingState, 9000);
       };
       utter.onend = clearSpeakingState;
       utter.onerror = () => {
         clearSpeakingState();
-        showToast("Không phát được âm thanh tiếng Trung trên trình duyệt này.");
+        showToast("Không phát được giọng tiếng Trung trên máy này — hãy dùng nút Phóng to!");
       };
       window.speechSynthesis.speak(utter);
     };
 
-    // Main Tab Switching
+    // Main Tab Switching (syncs both desktop nav & mobile bottom nav)
     const navTabs = document.querySelectorAll(".nav-tab");
+    const bnavBtns = document.querySelectorAll(".bnav-btn");
     const panels = document.querySelectorAll(".tab-panel");
     function switchTab(tabName) {
       navTabs.forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
+      bnavBtns.forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
       panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     navTabs.forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
-    document.getElementById("ov-jump-gallery")?.addEventListener("click", () => switchTab("gallery"));
+    bnavBtns.forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
 
-    // Spot Lightbox Modal
+    document.getElementById("ov-jump-gallery")?.addEventListener("click", () => switchTab("gallery"));
+    document.getElementById("quick-packing")?.addEventListener("click", () => { switchTab("prep"); switchPrepSub("packing"); });
+    document.getElementById("quick-phrases")?.addEventListener("click", () => switchTab("phrases"));
+
+    // Currency Converter Modal
+    const fxModal = document.getElementById("fx-modal");
+    const fxCny = document.getElementById("fx-cny");
+    const fxRate = document.getElementById("fx-rate");
+    const fxOut = document.getElementById("fx-vnd-out");
+    const fxPerPerson = document.getElementById("fx-per-person");
+    const savedRate = localStorage.getItem("tq_fx_rate_2027");
+    if (savedRate) fxRate.value = savedRate;
+
+    function calcFx() {
+      const cny = parseFloat(fxCny.value) || 0;
+      const rate = parseFloat(fxRate.value) || 3600;
+      localStorage.setItem("tq_fx_rate_2027", String(rate));
+      const vnd = Math.round(cny * rate);
+      const per6 = Math.round(vnd / 6);
+      fxOut.textContent = vnd.toLocaleString("vi-VN") + " ₫";
+      fxPerPerson.textContent = `Chia đều 6 người: ${per6.toLocaleString("vi-VN")} ₫ / người`;
+    }
+    fxCny.addEventListener("input", calcFx);
+    fxRate.addEventListener("input", calcFx);
+    document.querySelectorAll(".fx-preset").forEach(btn => {
+      btn.addEventListener("click", () => { fxCny.value = btn.dataset.val; calcFx(); });
+    });
+    const openFx = () => { calcFx(); fxModal.classList.add("open"); };
+    document.getElementById("open-fx-btn").addEventListener("click", openFx);
+    document.getElementById("quick-fx").addEventListener("click", openFx);
+    document.getElementById("fx-close").addEventListener("click", () => fxModal.classList.remove("open"));
+    fxModal.addEventListener("click", (e) => { if (e.target === fxModal) fxModal.classList.remove("open"); });
+
+    // Phrase & Driver Card Modal
+    const modal = document.getElementById("phrase-modal");
+    const modalTag = document.getElementById("modal-tag");
+    const modalVi = document.getElementById("modal-vi");
+    const modalZh = document.getElementById("modal-zh");
+    const modalPinyin = document.getElementById("modal-pinyin");
+    const modalSpeak = document.getElementById("modal-speak");
+    let currentModalZh = "";
+
+    window.openPhraseModal = function(i) {
+      const p = PHRASES[i];
+      modalTag.textContent = p.cat;
+      modalVi.textContent = p.vi;
+      modalZh.textContent = p.zh;
+      modalPinyin.textContent = p.pinyin;
+      currentModalZh = p.zh;
+      modal.classList.add("open");
+    };
+    window.openDriverModal = function(labelVi, zhAddr) {
+      const sentence = `请带我们去：${zhAddr}`;
+      modalTag.textContent = "🚕 Đưa tài xế / DiDi xem";
+      modalVi.textContent = `Xin đưa chúng tôi đến: ${labelVi}`;
+      modalZh.textContent = sentence;
+      modalPinyin.textContent = "Qǐng dài wǒmen qù: " + zhAddr;
+      currentModalZh = zhAddr;
+      modal.classList.add("open");
+    };
+    modalSpeak.addEventListener("click", () => speakZh(modalZh.textContent, modalSpeak));
+    document.getElementById("modal-close").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearSpeakingState();
+      modal.classList.remove("open");
+    });
+    document.getElementById("modal-copy").addEventListener("click", () => copyText(currentModalZh));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Spot Lightbox Modal (Compact 1-row 6-thumb strip with accessible buttons)
     const spotModal = document.getElementById("spot-modal");
     const spotModalMeta = document.getElementById("spot-modal-meta");
     const spotModalTitle = document.getElementById("spot-modal-title");
@@ -1885,6 +2521,7 @@
     const spotModalThumbs = document.getElementById("spot-modal-thumbs");
     const spotModalTip = document.getElementById("spot-modal-tip");
     const spotModalAmap = document.getElementById("spot-modal-amap");
+    const spotModalDriver = document.getElementById("spot-modal-driver");
     const spotModalCopy = document.getElementById("spot-modal-copy");
     let currentSpotId = 1;
 
@@ -1898,19 +2535,22 @@
       spotModalTip.innerHTML = `<strong>Gợi ý chụp:</strong> ${s.tip}`;
       spotModalAmap.href = amapUrl(s.zh);
       spotModalCopy.onclick = () => copyText(s.zh);
+      spotModalDriver.onclick = () => { spotModal.classList.remove("open"); openDriverModal(s.name, s.zh); };
 
       spotModalMain.src = spotImg(s.id, 1);
       spotModalMain.alt = s.name;
 
       spotModalThumbs.innerHTML = [1, 2, 3, 4, 5, 6].map(j => `
-        <img src="${spotImg(s.id, j)}" alt="${s.name} ảnh ${j}" class="${j === 1 ? 'selected' : ''}" data-idx="${j}" />
+        <button type="button" class="lb-thumb-btn ${j === 1 ? 'selected' : ''}" aria-label="Xem ảnh ${j} của ${s.name}" data-src="${spotImg(s.id, j)}">
+          <img src="${spotImg(s.id, j)}" alt="${s.name} ảnh ${j}" />
+        </button>
       `).join("");
 
-      spotModalThumbs.querySelectorAll("img").forEach(img => {
-        img.addEventListener("click", () => {
-          spotModalThumbs.querySelectorAll("img").forEach(x => x.classList.remove("selected"));
-          img.classList.add("selected");
-          spotModalMain.src = img.src;
+      spotModalThumbs.querySelectorAll(".lb-thumb-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          spotModalThumbs.querySelectorAll(".lb-thumb-btn").forEach(x => x.classList.remove("selected"));
+          btn.classList.add("selected");
+          spotModalMain.src = btn.dataset.src;
         });
       });
 
@@ -1945,7 +2585,7 @@
       ovList.appendChild(btn);
     });
 
-    // Render Itinerary Day Pills & Detail
+    // Render Itinerary Day Pills (with auto-center scroll) & Detail
     let currentDay = 0;
     const pillsEl = document.getElementById("day-pills");
     const detailEl = document.getElementById("day-detail");
@@ -1963,6 +2603,14 @@
           renderDay();
         });
       });
+      const activePill = pillsEl.querySelector(".day-pill.active");
+      if (activePill && activePill.scrollIntoView) {
+        activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    }
+
+    function escJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function renderDay() {
@@ -2014,10 +2662,29 @@
               const sp = getSpot(sid);
               return `<button class="spot-tile" onclick="openSpotModal(${sp.id})">
                 <img src="${spotImg(sp.id, 1)}" alt="${sp.name}" loading="lazy" />
-                <div class="spot-tile-label">${sp.name}<span class="spot-tile-count">Xem 6 ảnh ›</span></div>
+                <div class="spot-tile-label"><span>${sp.name}</span><span class="spot-tile-count">Xem 6 ảnh ›</span></div>
               </button>`;
             }).join("")}
           </div>
+        </div>
+      ` : "";
+
+      const bonusHtml = d.bonusSpots && d.bonusSpots.length ? `
+        <div class="bonus-box">
+          <h3 class="section-title" style="font-size:1.08rem;color:var(--pine);">✨ Địa điểm gợi ý thêm / Dự phòng (${d.date})</h3>
+          <p class="section-sub" style="margin-bottom:8px;">Tiện đường nếu nhóm dư thời gian hoặc muốn đổi phương án linh hoạt (không bắt buộc theo lịch chính).</p>
+          ${d.bonusSpots.map(b => `
+            <div class="item-row" style="border-color:var(--sage-border);">
+              <div class="item-title">${b.name}</div>
+              <div class="item-zh">${b.zh}</div>
+              <div class="item-note">${b.note}</div>
+              <div class="btn-row">
+                <a class="btn-amap" href="${amapUrl(b.zh)}" target="_blank" rel="noopener">📍 Mở Amap</a>
+                <button class="btn-driver" onclick="openDriverModal('${escJs(b.name)}', '${escJs(b.zh)}')">🚕 Đưa tài xế xem</button>
+                <button class="btn-copy" onclick="copyText('${escJs(b.zh)}')">📋 Copy</button>
+              </div>
+            </div>
+          `).join("")}
         </div>
       ` : "";
 
@@ -2045,6 +2712,7 @@
               <div class="item-zh">${h.zh}</div>
             </div>
             <div class="btn-row" style="margin-top:0;">
+              <button class="btn-driver" onclick="openDriverModal('${escJs(h.name)}', '${escJs(h.zh)}')">🚕 Tài xế</button>
               <a class="btn-trip" href="${h.trip}" target="_blank" rel="noopener">🏨 Trip.com</a>
               <a class="btn-amap" href="${amapUrl(h.zh)}" target="_blank" rel="noopener">📍 Amap</a>
             </div>
@@ -2056,6 +2724,7 @@
         </div>
 
         ${spotStripHtml}
+        ${bonusHtml}
 
         <div class="grid-2">
           <div class="card">
@@ -2081,7 +2750,7 @@
 
         <div class="card">
           <h3 class="section-title" style="font-size:1.1rem;">📍 Điểm đón &amp; bản đồ Amap (${d.date})</h3>
-          <p class="section-sub">Chạm <strong>ảnh</strong> để xem bộ 6 ảnh, bấm <strong>Mở Amap</strong> hoặc <strong>Copy</strong> tên tiếng Trung dán vào DiDi/Amap.</p>
+          <p class="section-sub">Chạm <strong>ảnh</strong> để xem bộ 6 ảnh, bấm <strong>🚕 Tài xế</strong> để phóng to kèm loa đọc, hoặc <strong>Mở Amap</strong>.</p>
           <div>
             ${d.stops.map((s, idx) => {
               const mapHref = s.google
@@ -2102,8 +2771,9 @@
                     <div class="item-zh">${s.zh}</div>
                     <div class="btn-row">
                       <a class="btn-amap" href="${mapHref}" target="_blank" rel="noopener">${mapLabel}</a>
+                      ${!s.google ? `<button class="btn-driver" onclick="openDriverModal('${escJs(s.name)}', '${escJs(s.zh)}')">🚕 Tài xế</button>` : ""}
                       ${s.spotId ? `<button class="btn-show" onclick="openSpotModal(${s.spotId})">🖼️ 6 ảnh</button>` : ""}
-                      <button class="btn-copy" onclick="copyText('${s.zh.replace(/'/g, "\\'")}')">📋 Copy</button>
+                      <button class="btn-copy" onclick="copyText('${escJs(s.zh)}')">📋 Copy</button>
                     </div>
                   </div>
                 </div>
@@ -2147,8 +2817,8 @@
             <div class="gallery-zh">${s.zh}</div>
             <div class="gallery-tip">${s.tip}</div>
             <div class="btn-row" style="margin-top:8px;">
-              <button class="btn-show" style="padding:5px 9px;font-size:12px;" onclick="openSpotModal(${s.id})">🖼️ 6 ảnh</button>
-              <a class="btn-amap" style="padding:5px 9px;font-size:12px;" href="${amapUrl(s.zh)}" target="_blank" rel="noopener">Amap ↗</a>
+              <button class="btn-show" style="padding:6px 10px;min-height:36px;" onclick="openSpotModal(${s.id})">🖼️ 6 ảnh</button>
+              <a class="btn-amap" style="padding:6px 10px;min-height:36px;" href="${amapUrl(s.zh)}" target="_blank" rel="noopener">Amap ↗</a>
             </div>
           </div>
         </div>
@@ -2193,7 +2863,8 @@
           <div class="item-note">${f.dishes}</div>
           <div class="btn-row">
             <a class="btn-amap" href="${amapUrl(f.amapKw)}" target="_blank" rel="noopener">📍 Mở Amap</a>
-            <button class="btn-copy" onclick="copyText('${f.zh.replace(/'/g, "\\'")}')">📋 Copy tên quán</button>
+            <button class="btn-driver" onclick="openDriverModal('${escJs(f.name)}', '${escJs(f.amapKw)}')">🚕 Đưa tài xế xem</button>
+            <button class="btn-copy" onclick="copyText('${escJs(f.zh)}')">📋 Copy</button>
           </div>
         </div>
       `).join("") + `</div>`;
@@ -2209,7 +2880,170 @@
     foodSearchEl.addEventListener("input", renderFood);
     renderFood();
 
-    // Render Checklist (with localStorage)
+    // Prep Sub-tabs
+    const prepSubTabs = document.querySelectorAll("#prep-subtabs .sub-tab");
+    const prepSubPanels = document.querySelectorAll("#tab-prep .sub-panel");
+    function switchPrepSub(sub) {
+      prepSubTabs.forEach(t => t.classList.toggle("active", t.dataset.sub === sub));
+      prepSubPanels.forEach(p => p.classList.toggle("active", p.id === "sub-" + sub));
+    }
+    prepSubTabs.forEach(t => t.addEventListener("click", () => switchPrepSub(t.dataset.sub)));
+
+    // 6-MEMBER PERSONAL PACKING CHECKLIST
+    const PACK_STORAGE_KEY = "tq_trip_member_packing_2027_v1";
+    const ACTIVE_MEMBER_KEY = "tq_trip_active_member_2027_v1";
+    let packData = JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || "{}");
+    let activeMember = localStorage.getItem(ACTIVE_MEMBER_KEY) || MEMBERS[0];
+    if (!MEMBERS.includes(activeMember)) activeMember = MEMBERS[0];
+
+    function ensureMemberState(name) {
+      if (!packData[name]) packData[name] = { checked: {}, custom: [] };
+      if (!packData[name].checked) packData[name].checked = {};
+      if (!Array.isArray(packData[name].custom)) packData[name].custom = [];
+      return packData[name];
+    }
+    function savePackData() {
+      localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(packData));
+    }
+    function getMemberProgress(name) {
+      const st = ensureMemberState(name);
+      const total = DEFAULT_PACK_COUNT + st.custom.length;
+      let done = 0;
+      PACK_GROUPS.forEach(g => g.items.forEach(it => { if (st.checked[it.id]) done++; }));
+      st.custom.forEach(c => { if (st.checked[c.id]) done++; });
+      return { done, total };
+    }
+
+    const memberGridEl = document.getElementById("member-grid");
+    const packTitleEl = document.getElementById("pack-member-title");
+    const packCountEl = document.getElementById("pack-member-count");
+    const packBarEl = document.getElementById("pack-bar");
+    const packContainerEl = document.getElementById("pack-items-container");
+    const quickPackStatEl = document.getElementById("quick-pack-stat");
+
+    function renderPacking() {
+      memberGridEl.innerHTML = MEMBERS.map(name => {
+        const { done, total } = getMemberProgress(name);
+        const allDone = done === total && total > 0;
+        return `
+          <button type="button" class="member-btn ${name === activeMember ? 'active' : ''} ${allDone ? 'all-done' : ''}" data-member="${name}">
+            <span class="mb-name">${name}</span>
+            <span class="mb-stat">${allDone ? '✓ Đủ đồ' : `${done}/${total}`}</span>
+          </button>
+        `;
+      }).join("");
+
+      memberGridEl.querySelectorAll(".member-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMember = btn.dataset.member;
+          localStorage.setItem(ACTIVE_MEMBER_KEY, activeMember);
+          renderPacking();
+        });
+      });
+
+      const st = ensureMemberState(activeMember);
+      const { done, total } = getMemberProgress(activeMember);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      packTitleEl.textContent = `👤 Đồ cá nhân của ${activeMember}`;
+      packCountEl.textContent = done === total ? `✅ Đã chuẩn bị đủ ${done}/${total} món!` : `Đã có ${done}/${total} món (${pct}%)`;
+      packBarEl.style.width = `${pct}%`;
+      if (quickPackStatEl) {
+        quickPackStatEl.textContent = `${activeMember}: ${done}/${total} món`;
+      }
+
+      let html = PACK_GROUPS.map(g => {
+        const gDone = g.items.filter(it => st.checked[it.id]).length;
+        return `
+          <div class="pack-group-title">
+            <span>${g.title}</span>
+            <span>${gDone}/${g.items.length}</span>
+          </div>
+          ${g.items.map(it => `
+            <label class="check-item ${st.checked[it.id] ? 'done' : ''}">
+              <input type="checkbox" class="pack-cb" data-id="${it.id}" ${st.checked[it.id] ? 'checked' : ''} />
+              <span class="check-text" style="font-size:14px;">${it.text}</span>
+            </label>
+          `).join("")}
+        `;
+      }).join("");
+
+      if (st.custom.length) {
+        const cDone = st.custom.filter(c => st.checked[c.id]).length;
+        html += `
+          <div class="pack-group-title">
+            <span>⭐ Đồ riêng ${activeMember} tự thêm</span>
+            <span>${cDone}/${st.custom.length}</span>
+          </div>
+          ${st.custom.map(c => `
+            <div class="check-item ${st.checked[c.id] ? 'done' : ''}" style="align-items:center;">
+              <input type="checkbox" class="pack-cb" data-id="${c.id}" ${st.checked[c.id] ? 'checked' : ''} />
+              <span class="check-text" style="font-size:14px;flex:1;">${c.text}</span>
+              <button type="button" class="del-custom-btn" data-del="${c.id}" title="Xóa mục này" aria-label="Xóa ${c.text}">✕</button>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      packContainerEl.innerHTML = html;
+
+      packContainerEl.querySelectorAll(".pack-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          st.checked[cb.dataset.id] = cb.checked;
+          savePackData();
+          renderPacking();
+        });
+      });
+      packContainerEl.querySelectorAll(".del-custom-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.del;
+          st.custom = st.custom.filter(x => x.id !== id);
+          delete st.checked[id];
+          savePackData();
+          renderPacking();
+        });
+      });
+    }
+
+    document.getElementById("pack-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("pack-add-input");
+      const val = input.value.trim();
+      if (!val) return;
+      const st = ensureMemberState(activeMember);
+      st.custom.push({ id: "c_" + Date.now(), text: val });
+      savePackData();
+      input.value = "";
+      renderPacking();
+      showToast(`Đã thêm vào danh sách của ${activeMember}`);
+    });
+
+    document.getElementById("pack-share-btn").addEventListener("click", () => {
+      const st = ensureMemberState(activeMember);
+      const { done, total } = getMemberProgress(activeMember);
+      const missing = [];
+      PACK_GROUPS.forEach(g => g.items.forEach(it => { if (!st.checked[it.id]) missing.push("• " + it.text); }));
+      st.custom.forEach(c => { if (!st.checked[c.id]) missing.push("• " + c.text); });
+      let msg = `🎒 Checklist hành lý của ${activeMember}: ${done}/${total} món`;
+      if (missing.length === 0) {
+        msg += "\n✅ Đã chuẩn bị đầy đủ tất cả đồ dùng!";
+      } else {
+        msg += `\n⬜ Còn thiếu (${missing.length} món):\n` + missing.join("\n");
+      }
+      copyText(msg, `Đã copy tiến độ của ${activeMember} — dán gửi Zalo nhé!`);
+    });
+
+    document.getElementById("pack-reset-btn").addEventListener("click", () => {
+      if (!confirm(`Bỏ tích toàn bộ danh sách đồ của ${activeMember}?`)) return;
+      const st = ensureMemberState(activeMember);
+      st.checked = {};
+      savePackData();
+      renderPacking();
+      showToast(`Đã làm mới danh sách của ${activeMember}`);
+    });
+    renderPacking();
+
+    // Render Tickets Checklist
     const STORAGE_KEY = "tq_trip_checklist_2027_v2";
     let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const checkItemsEl = document.getElementById("checklist-items");
@@ -2236,9 +3070,20 @@
         });
       });
     }
+    document.getElementById("ticket-copy-btn").addEventListener("click", () => {
+      const doneCount = CHECKLIST.filter((_, i) => checkedState[i]).length;
+      const lines = CHECKLIST.map((t, i) => `${checkedState[i] ? "✅" : "⬜"} ${t}`);
+      copyText(`🎫 Tiến độ vé & xe đoàn 6 người (${doneCount}/${CHECKLIST.length}):\n` + lines.join("\n"), "Đã copy tiến độ vé & xe gửi nhóm!");
+    });
+    document.getElementById("ticket-reset-btn").addEventListener("click", () => {
+      if (!confirm("Bỏ tích toàn bộ danh sách vé và xe?")) return;
+      checkedState = {};
+      localStorage.setItem(STORAGE_KEY, "{}");
+      renderChecklist();
+    });
     renderChecklist();
 
-    // Render Hotels
+    // Render Hotels (with Driver Card button)
     document.getElementById("hotels-list").innerHTML = HOTELS.map(h => `
       <div class="item-row">
         <div class="item-head">
@@ -2248,9 +3093,10 @@
         <div class="item-zh">${h.zh}</div>
         <div class="item-note" style="color:var(--ink-muted);font-size:13px;">${h.note}</div>
         <div class="btn-row">
-          <a class="btn-trip" href="${h.trip}" target="_blank" rel="noopener">🏨 Xem trên Trip.com ↗</a>
-          <a class="btn-amap" href="${amapUrl(h.zh)}" target="_blank" rel="noopener">📍 Tìm trên Amap ↗</a>
-          <button class="btn-copy" onclick="copyText('${h.zh.replace(/'/g, "\\'")}')">📋 Copy địa chỉ</button>
+          <button class="btn-driver" onclick="openDriverModal('${escJs(h.name)}', '${escJs(h.zh)}')">🚕 Đưa tài xế xem</button>
+          <a class="btn-trip" href="${h.trip}" target="_blank" rel="noopener">🏨 Trip.com ↗</a>
+          <a class="btn-amap" href="${amapUrl(h.zh)}" target="_blank" rel="noopener">📍 Amap ↗</a>
+          <button class="btn-copy" onclick="copyText('${escJs(h.zh)}')">📋 Copy</button>
         </div>
       </div>
     `).join("");
@@ -2259,12 +3105,6 @@
     let activePhraseCat = "all";
     const phrasesListEl = document.getElementById("phrases-list");
     const phraseSearchEl = document.getElementById("phrase-search");
-    const modal = document.getElementById("phrase-modal");
-    const modalVi = document.getElementById("modal-vi");
-    const modalZh = document.getElementById("modal-zh");
-    const modalPinyin = document.getElementById("modal-pinyin");
-    const modalSpeak = document.getElementById("modal-speak");
-    let currentModalZh = "";
 
     const speakerSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
 
@@ -2290,10 +3130,10 @@
             <div class="item-pinyin">${p.pinyin}</div>
             <div class="btn-row">
               <button class="btn-show" onclick="openPhraseModal(${p.idx})">🔍 Phóng to</button>
-              <button class="btn-copy" onclick="copyText('${p.zh.replace(/'/g, "\\'")}')">📋 Copy</button>
+              <button class="btn-copy" onclick="copyText('${escJs(p.zh)}')">📋 Copy</button>
             </div>
           </div>
-          <button class="speaker-circle" title="Phát giọng tiếng Trung" aria-label="Phát âm: ${p.vi}" onclick="speakZh('${p.zh.replace(/'/g, "\\'")}', this)">
+          <button class="speaker-circle" title="Phát giọng tiếng Trung" aria-label="Phát âm: ${p.vi}" onclick="speakZh('${escJs(p.zh)}', this)">
             ${speakerSvg}
           </button>
         </div>
@@ -2311,28 +3151,12 @@
     phraseSearchEl.addEventListener("input", renderPhrases);
     renderPhrases();
 
-    window.openPhraseModal = function(i) {
-      const p = PHRASES[i];
-      modalVi.textContent = p.vi;
-      modalZh.textContent = p.zh;
-      modalPinyin.textContent = p.pinyin;
-      currentModalZh = p.zh;
-      modal.classList.add("open");
-    };
-    modalSpeak.addEventListener("click", () => speakZh(currentModalZh, modalSpeak));
-    document.getElementById("modal-close").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      clearSpeakingState();
-      modal.classList.remove("open");
-    });
-    document.getElementById("modal-copy").addEventListener("click", () => copyText(currentModalZh));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-
     // Keyboard navigation for modals
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         modal.classList.remove("open");
         spotModal.classList.remove("open");
+        fxModal.classList.remove("open");
       } else if (spotModal.classList.contains("open")) {
         if (e.key === "ArrowLeft" && currentSpotId > 1) openSpotModal(currentSpotId - 1);
         if (e.key === "ArrowRight" && currentSpotId < PHOTO_SPOTS.length) openSpotModal(currentSpotId + 1);
