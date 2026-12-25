@@ -1129,6 +1129,54 @@
       display: block;
     }
 
+    /* Live Sync & Auth Bar */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+      flex-shrink: 0;
+    }
+    .sync-dot.pending { background: #D97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
+    .sync-dot.error { background: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2); }
+    .sync-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .sync-fallback {
+      margin-top: 8px;
+      padding: 9px 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--amber-ink);
+      display: none;
+    }
+    .sync-fallback.open { display: block; }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1395,12 +1443,24 @@
       <div id="sub-packing" class="sub-panel active">
         <div class="card">
           <h2 class="section-title">Checklist đồ mang đi cho từng thành viên</h2>
-          <p class="section-sub">Chọn tên của bạn bên dưới để tích kiểm tra đồ đã chuẩn bị (tự động lưu trên máy). Có thể tự thêm đồ riêng và bấm <strong>Copy gửi Zalo</strong> cho cả nhóm.</p>
+          <p class="section-sub">Chọn tên của bạn bên dưới để xem hoặc tích đồ đã chuẩn bị. Mọi thay đổi được <strong>đồng bộ trực tiếp</strong> để cả 6 thành viên cùng xem ngay lập tức.</p>
+
+          <div class="sync-bar" id="pack-sync-bar">
+            <div>
+              <div class="sync-status"><span class="sync-dot pending" id="pack-sync-dot"></span><span id="pack-sync-label">Đang kết nối đồng bộ trực tiếp...</span></div>
+              <div class="sync-meta" id="pack-auth-meta">Ai mở web cũng xem được • Đăng nhập Google 1 lần để tích &amp; lưu chung</div>
+            </div>
+            <button type="button" class="btn-amap" id="pack-auth-btn" style="min-height:36px;padding:6px 11px;">🔐 Đăng nhập Google</button>
+          </div>
+          <div class="sync-fallback" id="pack-auth-fallback" role="alert"></div>
 
           <div class="member-grid" id="member-grid"></div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div id="pack-member-title" style="font-size:15px;font-weight:700;color:var(--pine);"></div>
+            <div>
+              <div id="pack-member-title" style="font-size:15px;font-weight:700;color:var(--pine);"></div>
+              <div id="pack-member-updated" style="font-size:12px;color:var(--ink-muted);"></div>
+            </div>
             <div id="pack-member-count" style="font-size:13px;font-weight:700;color:var(--terracotta);"></div>
           </div>
           <div class="progress-bar-bg"><div class="progress-bar-fill" id="pack-bar" style="width:0%"></div></div>
@@ -1413,12 +1473,12 @@
           <div id="pack-items-container"></div>
 
           <form class="pack-add-row" id="pack-add-form">
-            <input type="text" id="pack-add-input" class="pack-add-input" placeholder="Thêm đồ dùng riêng (VD: Laptop làm việc, thuốc riêng)..." />
+            <input type="text" id="pack-add-input" class="pack-add-input" maxlength="120" placeholder="Thêm đồ dùng riêng (VD: Laptop làm việc, thuốc riêng)..." />
             <button type="submit" class="btn-amap">+ Thêm</button>
           </form>
 
           <div class="alert-box">
-            <strong>Lưu ý lưu trữ:</strong> Tiến độ tích chọn được lưu trực tiếp trên trình duyệt điện thoại của bạn. Sau khi kiểm đồ xong, mỗi thành viên bấm <strong>Copy tiến độ gửi Zalo</strong> để trưởng nhóm dễ soát cùng lúc cả 6 người.
+            <strong>Đồng bộ chung cho cả 6 người:</strong> Khi <strong>Thanh</strong> tích đồ xong, 5 thành viên còn lại mở link web sẽ thấy tiến độ của Thanh cập nhật ngay theo thời gian thực. Bấm <strong>Copy tiến độ gửi Zalo</strong> bất cứ lúc nào nếu muốn tóm tắt gửi vào nhóm chat.
           </div>
         </div>
       </div>
@@ -1427,7 +1487,14 @@
       <div id="sub-tickets" class="sub-panel">
         <div class="card">
           <h2 class="section-title">Vé và xe cần kiểm tra (Checklist đoàn)</h2>
-          <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu sau khi nhận vé hoặc chốt xe với tài xế (tự động lưu).</p>
+          <p class="section-sub">6 hộ chiếu • 6 vali. Đánh dấu sau khi nhận vé hoặc chốt xe với tài xế — <strong>tự động đồng bộ chung cho cả đoàn</strong>.</p>
+          <div class="sync-bar">
+            <div>
+              <div class="sync-status"><span class="sync-dot pending" id="ticket-sync-dot"></span><span id="ticket-sync-label">Đang kết nối đồng bộ trực tiếp...</span></div>
+              <div class="sync-meta" id="ticket-updated-meta">Chưa có cập nhật nào</div>
+            </div>
+            <button type="button" class="btn-amap" id="ticket-auth-btn" style="min-height:36px;padding:6px 11px;">🔐 Đăng nhập Google</button>
+          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div id="checklist-status" style="font-size:13.5px;font-weight:700;color:var(--pine);"></div>
             <div class="btn-row" style="margin-top:0;">
@@ -1599,6 +1666,7 @@
 
   <div class="toast" id="toast">Đã sao chép!</div>
 
+  <script src="firebase-sync.js"></script>
   <script>
     const amapUrl = (kw) => `https://uri.amap.com/search?keyword=${encodeURIComponent(kw)}&callnative=1&src=ChinaTrip`;
 
@@ -2250,7 +2318,16 @@
     ];
 
     // 6 Group Members & Packing List Template
-    const MEMBERS = ["Thanh", "Nghĩa", "Trung", "Trang", "Huy", "Huyền"];
+    const MEMBER_PROFILES = [
+      { id: "thanh", name: "Thanh" },
+      { id: "nghia", name: "Nghĩa" },
+      { id: "trung", name: "Trung" },
+      { id: "trang", name: "Trang" },
+      { id: "huy", name: "Huy" },
+      { id: "huyen", name: "Huyền" }
+    ];
+    const MEMBERS = MEMBER_PROFILES.map(m => m.name);
+    const MEMBER_ID_BY_NAME = Object.fromEntries(MEMBER_PROFILES.map(m => [m.name, m.id]));
 
     const PACK_GROUPS = [
       {
@@ -2936,22 +3013,37 @@
     }
     prepSubTabs.forEach(t => t.addEventListener("click", () => switchPrepSub(t.dataset.sub)));
 
-    // 6-MEMBER PERSONAL PACKING CHECKLIST
-    const PACK_STORAGE_KEY = "tq_trip_member_packing_2027_v1";
+    // 6-MEMBER PERSONAL PACKING CHECKLIST + GROUP TICKETS (REAL-TIME CLOUD SYNC)
     const ACTIVE_MEMBER_KEY = "tq_trip_active_member_2027_v1";
-    let packData = JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || "{}");
+    let packData = {};
+    let ticketDoc = { ownerId: "", checked: {}, updatedByName: "", updatedAt: null };
     let activeMember = localStorage.getItem(ACTIVE_MEMBER_KEY) || MEMBERS[0];
     if (!MEMBERS.includes(activeMember)) activeMember = MEMBERS[0];
+    let currentAuthUser = null;
+    let packSyncReady = false;
+    let ticketSyncReady = false;
 
     function ensureMemberState(name) {
-      if (!packData[name]) packData[name] = { checked: {}, custom: [] };
-      if (!packData[name].checked) packData[name].checked = {};
+      if (!packData[name]) {
+        packData[name] = { ownerId: "", checked: {}, custom: [], updatedByName: "", updatedAt: null };
+      }
+      if (!packData[name].checked || typeof packData[name].checked !== "object") packData[name].checked = {};
       if (!Array.isArray(packData[name].custom)) packData[name].custom = [];
       return packData[name];
     }
-    function savePackData() {
-      localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(packData));
+
+    function formatUpdatedMeta(docObj) {
+      if (!docObj || !docObj.updatedByName) return "Chưa có ai cập nhật";
+      let timeStr = "";
+      if (docObj.updatedAt && typeof docObj.updatedAt.toDate === "function") {
+        const dt = docObj.updatedAt.toDate();
+        timeStr = " • " + new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
+        }).format(dt);
+      }
+      return `Cập nhật gần nhất bởi ${docObj.updatedByName}${timeStr}`;
     }
+
     function getMemberProgress(name) {
       const st = ensureMemberState(name);
       const total = DEFAULT_PACK_COUNT + st.custom.length;
@@ -2963,10 +3055,111 @@
 
     const memberGridEl = document.getElementById("member-grid");
     const packTitleEl = document.getElementById("pack-member-title");
+    const packUpdatedEl = document.getElementById("pack-member-updated");
     const packCountEl = document.getElementById("pack-member-count");
     const packBarEl = document.getElementById("pack-bar");
     const packContainerEl = document.getElementById("pack-items-container");
     const quickPackStatEl = document.getElementById("quick-pack-stat");
+    const packSyncDotEl = document.getElementById("pack-sync-dot");
+    const packSyncLabelEl = document.getElementById("pack-sync-label");
+    const packAuthMetaEl = document.getElementById("pack-auth-meta");
+    const packAuthBtnEl = document.getElementById("pack-auth-btn");
+    const packAuthFallbackEl = document.getElementById("pack-auth-fallback");
+
+    const checkItemsEl = document.getElementById("checklist-items");
+    const checkStatusEl = document.getElementById("checklist-status");
+    const checkBarEl = document.getElementById("checklist-bar");
+    const ticketSyncDotEl = document.getElementById("ticket-sync-dot");
+    const ticketSyncLabelEl = document.getElementById("ticket-sync-label");
+    const ticketUpdatedMetaEl = document.getElementById("ticket-updated-meta");
+    const ticketAuthBtnEl = document.getElementById("ticket-auth-btn");
+
+    function showAuthFallback(standaloneUrl, code) {
+      if (!packAuthFallbackEl) return;
+      const hint = code === "auth/unauthorized-domain"
+        ? "Tên miền đang khởi tạo xác thực (thử tải lại sau vài giây) hoặc mở trực tiếp trình duyệt:"
+        : "Trình duyệt đang chặn cửa sổ đăng nhập Google. Bấm mở trực tiếp trên trình duyệt để đăng nhập:";
+      packAuthFallbackEl.innerHTML = `${hint} <a href="${standaloneUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--pine);text-decoration:underline;">Mở trên trình duyệt để đăng nhập (Open in Browser to Sign In) ↗</a>`;
+      packAuthFallbackEl.classList.add("open");
+    }
+
+    function updateAuthUI() {
+      const label = currentAuthUser
+        ? `Đăng xuất (${(currentAuthUser.displayName || currentAuthUser.email || "Google").split(" ")[0]})`
+        : "🔐 Đăng nhập Google";
+      if (packAuthBtnEl) packAuthBtnEl.textContent = label;
+      if (ticketAuthBtnEl) ticketAuthBtnEl.textContent = label;
+      if (packAuthMetaEl) {
+        packAuthMetaEl.textContent = currentAuthUser
+          ? `Đã đăng nhập: ${currentAuthUser.displayName || currentAuthUser.email} • Mọi thay đổi tự động lưu chung cho cả 6 người`
+          : "Ai mở web cũng xem được • Bấm tích hoặc đăng nhập Google 1 lần để lưu chung";
+      }
+      if (currentAuthUser && packAuthFallbackEl) {
+        packAuthFallbackEl.classList.remove("open");
+      }
+    }
+
+    async function handleAuthButtonClick() {
+      if (!window.TripCloudSync) return;
+      if (currentAuthUser) {
+        await window.TripCloudSync.signOutUser();
+        showToast("Đã đăng xuất tài khoản Google");
+      } else {
+        try {
+          await window.TripCloudSync.signIn(showAuthFallback);
+          showToast("Đăng nhập thành công — giờ bạn có thể tích & đồng bộ trực tiếp!");
+        } catch (err) {
+          showToast("Chưa hoàn tất đăng nhập Google.");
+        }
+      }
+    }
+    packAuthBtnEl?.addEventListener("click", handleAuthButtonClick);
+    ticketAuthBtnEl?.addEventListener("click", handleAuthButtonClick);
+
+    async function persistMemberState(name, nextChecked, nextCustom) {
+      if (!window.TripCloudSync) return false;
+      const memberId = MEMBER_ID_BY_NAME[name];
+      if (!memberId) return false;
+      const st = ensureMemberState(name);
+      try {
+        const ok = await window.TripCloudSync.saveMemberChecklist(
+          memberId,
+          name,
+          nextChecked,
+          nextCustom,
+          st.ownerId || "",
+          showAuthFallback
+        );
+        return ok;
+      } catch (err) {
+        const msg = err && err.message ? err.message : "";
+        if (msg.includes("permission") || msg.includes("insufficient")) {
+          showToast(`Danh sách của ${name} chỉ chủ sở hữu (${name}) hoặc trưởng nhóm mới chỉnh được!`);
+        } else {
+          showToast("Cần đăng nhập Google để lưu và đồng bộ cho cả nhóm!");
+        }
+        return false;
+      }
+    }
+
+    async function persistTicketState(nextChecked) {
+      if (!window.TripCloudSync) return false;
+      try {
+        return await window.TripCloudSync.saveTicketChecklist(nextChecked, ticketDoc.ownerId || "", showAuthFallback);
+      } catch (err) {
+        const msg = err && err.message ? err.message : "";
+        if (msg.includes("permission") || msg.includes("insufficient")) {
+          showToast("Chỉ trưởng nhóm hoặc người tạo mới chỉnh được checklist vé & xe!");
+        } else {
+          showToast("Cần đăng nhập Google để lưu checklist vé & xe cho cả đoàn!");
+        }
+        return false;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function renderPacking() {
       memberGridEl.innerHTML = MEMBERS.map(name => {
@@ -2993,6 +3186,7 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
 
       packTitleEl.textContent = `👤 Đồ cá nhân của ${activeMember}`;
+      if (packUpdatedEl) packUpdatedEl.textContent = formatUpdatedMeta(st);
       packCountEl.textContent = done === total ? `✅ Đã chuẩn bị đủ ${done}/${total} món!` : `Đã có ${done}/${total} món (${pct}%)`;
       packBarEl.style.width = `${pct}%`;
       if (quickPackStatEl) {
@@ -3024,9 +3218,9 @@
           </div>
           ${st.custom.map(c => `
             <div class="check-item ${st.checked[c.id] ? 'done' : ''}" style="align-items:center;">
-              <input type="checkbox" class="pack-cb" data-id="${c.id}" ${st.checked[c.id] ? 'checked' : ''} />
-              <span class="check-text" style="font-size:14px;flex:1;">${c.text}</span>
-              <button type="button" class="del-custom-btn" data-del="${c.id}" title="Xóa mục này" aria-label="Xóa ${c.text}">✕</button>
+              <input type="checkbox" class="pack-cb" data-id="${escapeHtml(c.id)}" ${st.checked[c.id] ? 'checked' : ''} />
+              <span class="check-text" style="font-size:14px;flex:1;">${escapeHtml(c.text)}</span>
+              <button type="button" class="del-custom-btn" data-del="${escapeHtml(c.id)}" title="Xóa mục này" aria-label="Xóa ${escapeHtml(c.text)}">✕</button>
             </div>
           `).join("")}
         `;
@@ -3035,34 +3229,42 @@
       packContainerEl.innerHTML = html;
 
       packContainerEl.querySelectorAll(".pack-cb").forEach(cb => {
-        cb.addEventListener("change", () => {
-          st.checked[cb.dataset.id] = cb.checked;
-          savePackData();
-          renderPacking();
+        cb.addEventListener("change", async () => {
+          const nextChecked = { ...st.checked, [cb.dataset.id]: cb.checked };
+          const ok = await persistMemberState(activeMember, nextChecked, st.custom);
+          if (!ok) {
+            cb.checked = !cb.checked;
+            renderPacking();
+          }
         });
       });
       packContainerEl.querySelectorAll(".del-custom-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const id = btn.dataset.del;
-          st.custom = st.custom.filter(x => x.id !== id);
-          delete st.checked[id];
-          savePackData();
-          renderPacking();
+          const nextCustom = st.custom.filter(x => x.id !== id);
+          const nextChecked = { ...st.checked };
+          delete nextChecked[id];
+          await persistMemberState(activeMember, nextChecked, nextCustom);
         });
       });
     }
 
-    document.getElementById("pack-add-form").addEventListener("submit", (e) => {
+    document.getElementById("pack-add-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("pack-add-input");
-      const val = input.value.trim();
+      const val = input.value.trim().slice(0, 120);
       if (!val) return;
       const st = ensureMemberState(activeMember);
-      st.custom.push({ id: "c_" + Date.now(), text: val });
-      savePackData();
-      input.value = "";
-      renderPacking();
-      showToast(`Đã thêm vào danh sách của ${activeMember}`);
+      if (st.custom.length >= 30) {
+        showToast("Mỗi thành viên tối đa 30 món tự thêm.");
+        return;
+      }
+      const nextCustom = [...st.custom, { id: "c_" + Date.now(), text: val }];
+      const ok = await persistMemberState(activeMember, st.checked, nextCustom);
+      if (ok) {
+        input.value = "";
+        showToast(`Đã lưu & đồng bộ vào danh sách của ${activeMember}`);
+      }
     });
 
     document.getElementById("pack-share-btn").addEventListener("click", () => {
@@ -3080,55 +3282,108 @@
       copyText(msg, `Đã copy tiến độ của ${activeMember} — dán gửi Zalo nhé!`);
     });
 
-    document.getElementById("pack-reset-btn").addEventListener("click", () => {
+    document.getElementById("pack-reset-btn").addEventListener("click", async () => {
       if (!confirm(`Bỏ tích toàn bộ danh sách đồ của ${activeMember}?`)) return;
       const st = ensureMemberState(activeMember);
-      st.checked = {};
-      savePackData();
-      renderPacking();
-      showToast(`Đã làm mới danh sách của ${activeMember}`);
+      const ok = await persistMemberState(activeMember, {}, st.custom);
+      if (ok) showToast(`Đã làm mới danh sách của ${activeMember}`);
     });
     renderPacking();
 
-    // Render Tickets Checklist
-    const STORAGE_KEY = "tq_trip_checklist_2027_v2";
-    let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    const checkItemsEl = document.getElementById("checklist-items");
-    const checkStatusEl = document.getElementById("checklist-status");
-    const checkBarEl = document.getElementById("checklist-bar");
-
+    // Render Tickets Checklist (Real-time synced)
     function renderChecklist() {
-      const doneCount = CHECKLIST.filter((_, i) => checkedState[i]).length;
+      const checkedState = ticketDoc.checked || {};
+      const doneCount = CHECKLIST.filter((_, i) => checkedState[String(i)]).length;
       checkStatusEl.textContent = `Đã xác nhận ${doneCount}/${CHECKLIST.length} mục`;
       checkBarEl.style.width = `${Math.round((doneCount / CHECKLIST.length) * 100)}%`;
+      if (ticketUpdatedMetaEl) ticketUpdatedMetaEl.textContent = formatUpdatedMeta(ticketDoc);
 
       checkItemsEl.innerHTML = CHECKLIST.map((text, i) => `
-        <label class="check-item ${checkedState[i] ? 'done' : ''}">
-          <input type="checkbox" data-idx="${i}" ${checkedState[i] ? 'checked' : ''} />
+        <label class="check-item ${checkedState[String(i)] ? 'done' : ''}">
+          <input type="checkbox" data-idx="${i}" ${checkedState[String(i)] ? 'checked' : ''} />
           <span class="check-text" style="font-size:14px;">${text}</span>
         </label>
       `).join("");
 
       checkItemsEl.querySelectorAll("input[type='checkbox']").forEach(cb => {
-        cb.addEventListener("change", () => {
-          checkedState[cb.dataset.idx] = cb.checked;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
-          renderChecklist();
+        cb.addEventListener("change", async () => {
+          const nextChecked = { ...checkedState, [String(cb.dataset.idx)]: cb.checked };
+          const ok = await persistTicketState(nextChecked);
+          if (!ok) {
+            cb.checked = !cb.checked;
+            renderChecklist();
+          }
         });
       });
     }
     document.getElementById("ticket-copy-btn").addEventListener("click", () => {
-      const doneCount = CHECKLIST.filter((_, i) => checkedState[i]).length;
-      const lines = CHECKLIST.map((t, i) => `${checkedState[i] ? "✅" : "⬜"} ${t}`);
+      const checkedState = ticketDoc.checked || {};
+      const doneCount = CHECKLIST.filter((_, i) => checkedState[String(i)]).length;
+      const lines = CHECKLIST.map((t, i) => `${checkedState[String(i)] ? "✅" : "⬜"} ${t}`);
       copyText(`🎫 Tiến độ vé & xe đoàn 6 người (${doneCount}/${CHECKLIST.length}):\n` + lines.join("\n"), "Đã copy tiến độ vé & xe gửi nhóm!");
     });
-    document.getElementById("ticket-reset-btn").addEventListener("click", () => {
-      if (!confirm("Bỏ tích toàn bộ danh sách vé và xe?")) return;
-      checkedState = {};
-      localStorage.setItem(STORAGE_KEY, "{}");
-      renderChecklist();
+    document.getElementById("ticket-reset-btn").addEventListener("click", async () => {
+      if (!confirm("Bỏ tích toàn bộ danh sách vé và xe của đoàn?")) return;
+      const ok = await persistTicketState({});
+      if (ok) showToast("Đã đặt lại checklist vé & xe");
     });
     renderChecklist();
+
+    // Attach Real-time Listeners via TripCloudSync
+    if (window.TripCloudSync) {
+      window.TripCloudSync.onAuthChange((user) => {
+        currentAuthUser = user || null;
+        updateAuthUI();
+      });
+
+      window.TripCloudSync.subscribeMemberChecklists(
+        (docsById) => {
+          MEMBER_PROFILES.forEach((m) => {
+            const d = docsById[m.id];
+            if (d) {
+              packData[m.name] = {
+                ownerId: d.ownerId || "",
+                checked: d.checked && typeof d.checked === "object" ? d.checked : {},
+                custom: Array.isArray(d.customItems) ? d.customItems : [],
+                updatedByName: d.updatedByName || "",
+                updatedAt: d.updatedAt || null,
+              };
+            } else {
+              packData[m.name] = { ownerId: "", checked: {}, custom: [], updatedByName: "", updatedAt: null };
+            }
+          });
+          packSyncReady = true;
+          if (packSyncDotEl) packSyncDotEl.className = "sync-dot";
+          if (packSyncLabelEl) packSyncLabelEl.textContent = "Đang đồng bộ trực tiếp giữa cả 6 thành viên";
+          renderPacking();
+        },
+        () => {
+          if (packSyncDotEl) packSyncDotEl.className = "sync-dot error";
+          if (packSyncLabelEl) packSyncLabelEl.textContent = "Tạm mất kết nối đồng bộ — thử tải lại trang";
+        }
+      );
+
+      window.TripCloudSync.subscribeTicketChecklist(
+        (docData) => {
+          ticketDoc = docData
+            ? {
+                ownerId: docData.ownerId || "",
+                checked: docData.checked && typeof docData.checked === "object" ? docData.checked : {},
+                updatedByName: docData.updatedByName || "",
+                updatedAt: docData.updatedAt || null,
+              }
+            : { ownerId: "", checked: {}, updatedByName: "", updatedAt: null };
+          ticketSyncReady = true;
+          if (ticketSyncDotEl) ticketSyncDotEl.className = "sync-dot";
+          if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Đang đồng bộ trực tiếp cho cả đoàn";
+          renderChecklist();
+        },
+        () => {
+          if (ticketSyncDotEl) ticketSyncDotEl.className = "sync-dot error";
+          if (ticketSyncLabelEl) ticketSyncLabelEl.textContent = "Tạm mất kết nối đồng bộ — thử tải lại trang";
+        }
+      );
+    }
 
     // Render Hotels (with Driver Card button)
     document.getElementById("hotels-list").innerHTML = HOTELS.map(h => `

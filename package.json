@@ -1,0 +1,18 @@
+{
+  "name": "trung-quoc-2027",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lich trinh du lich Tu Xuyen & Tham Quyen 02-10/01/2027 voi dong bo checklist thoi gian thuc cho 6 thanh vien",
+  "scripts": {
+    "build": "bun build src/firebase-sync.js --outfile=firebase-sync.js --target=browser --minify",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "firebase": "^11.3.1",
+    "eslint": "^9.0.0",
+    "@firebase/eslint-plugin-security-rules": "0.0.2"
+  }
+}

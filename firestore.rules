@@ -1,0 +1,143 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection memberChecklists (ID: one of thanh, nghia, trung, trang, huy, huyen)
+//    - ownerId: string (required, immutable after create, size 1..128)
+//    - memberName: string (required, immutable, matches canonical Vietnamese name for memberId, size 1..20)
+//    - checked: map (required, size <= 60)
+//    - customItems: list (required, size <= 30)
+//    - updatedByUid: string (required, must equal request.auth.uid, size 1..128)
+//    - updatedByName: string (required, size 1..80)
+//    - updatedAt: timestamp (required)
+// 2. Collection groupChecklists (ID: tickets)
+//    - ownerId: string (required, immutable after create, size 1..128)
+//    - checked: map (required, size <= 20)
+//    - updatedByUid: string (required, must equal request.auth.uid, size 1..128)
+//    - updatedByName: string (required, size 1..80)
+//    - updatedAt: timestamp (required)
+//
+// Access Matrix:
+// - memberChecklists/{memberId}:
+//   - get, list: public read (explicitly requested shared 6-member trip visibility, zero PII) restricted to the 6 whitelisted memberIds
+//   - create: authenticated user (ownerId == request.auth.uid && updatedByUid == request.auth.uid)
+//   - update: document owner (resource.data.ownerId == request.auth.uid) or bootstrapped trip organizer admin; ownerId and memberName immutable
+//   - delete: denied
+// - groupChecklists/{docId}:
+//   - get, list: public read (explicitly requested shared group ticket visibility, zero PII) restricted to docId == 'tickets'
+//   - create: authenticated user (ownerId == request.auth.uid && updatedByUid == request.auth.uid)
+//   - update: document owner (resource.data.ownerId == request.auth.uid) or bootstrapped trip organizer admin; ownerId immutable
+//   - delete: denied
+// - All other paths: denied by default
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'soc247.gemini1@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidMemberId(memberId) {
+      return memberId in ['thanh', 'nghia', 'trung', 'trang', 'huy', 'huyen'];
+    }
+
+    function matchesCanonicalMemberName(memberId, memberName) {
+      return (memberId == 'thanh' && memberName == 'Thanh')
+        || (memberId == 'nghia' && memberName == 'Nghĩa')
+        || (memberId == 'trung' && memberName == 'Trung')
+        || (memberId == 'trang' && memberName == 'Trang')
+        || (memberId == 'huy' && memberName == 'Huy')
+        || (memberId == 'huyen' && memberName == 'Huyền');
+    }
+
+    function isValidMemberChecklist(memberId, data) {
+      return hasRequiredFields(data, ['ownerId', 'memberName', 'checked', 'customItems', 'updatedByUid', 'updatedByName', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'memberName', 'checked', 'customItems', 'updatedByUid', 'updatedByName', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.memberName is string
+        && data.memberName.size() >= 1
+        && data.memberName.size() <= 20
+        && matchesCanonicalMemberName(memberId, data.memberName)
+        && data.checked is map
+        && data.checked.size() <= 60
+        && data.customItems is list
+        && data.customItems.size() <= 30
+        && data.updatedByUid is string
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByUid.size() <= 128
+        && data.updatedByName is string
+        && data.updatedByName.size() >= 1
+        && data.updatedByName.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroupChecklist(data) {
+      return hasRequiredFields(data, ['ownerId', 'checked', 'updatedByUid', 'updatedByName', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'checked', 'updatedByUid', 'updatedByName', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.checked is map
+        && data.checked.size() <= 20
+        && data.updatedByUid is string
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByUid.size() <= 128
+        && data.updatedByName is string
+        && data.updatedByName.size() >= 1
+        && data.updatedByName.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    match /memberChecklists/{memberId} {
+      allow get: if isValidMemberId(memberId);
+      allow list: if false;
+      allow create: if isAuthenticated()
+        && isValidMemberId(memberId)
+        && isValidMemberChecklist(memberId, request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isAuthenticated()
+        && isValidMemberId(memberId)
+        && isValidMemberChecklist(memberId, request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'memberName'])
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow delete: if false;
+    }
+
+    match /groupChecklists/{docId} {
+      allow get: if docId == 'tickets';
+      allow list: if false;
+      allow create: if isAuthenticated()
+        && docId == 'tickets'
+        && isValidGroupChecklist(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isAuthenticated()
+        && docId == 'tickets'
+        && isValidGroupChecklist(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
